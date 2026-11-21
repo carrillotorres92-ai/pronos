@@ -1,0 +1,8 @@
+# capturas de las revisiones de diseño
+public/.hallmark/
+.hallmark/
+# variables locales (nunca subir llaves)
+.env
+*.env
+supabase/.temp/
+supabase/.branches/
