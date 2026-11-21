@@ -1,0 +1,80 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronósticos de Fútbol</title>
+<meta name="description" content="Partidos, probabilidades, momios justos, parlays y resultados del modelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="container top__in">
+    <a class="wordmark" href="./">Pronósticos de Fútbol</a>
+    <nav class="tabs" aria-label="Vistas">
+      <a href="?vista=partidos" data-vista="partidos">Partidos</a>
+      <a href="?vista=analisis" data-vista="analisis">Análisis</a>
+      <a href="?vista=parlays" data-vista="parlays">Parlays</a>
+      <a href="?vista=resultados" data-vista="resultados">Resultados</a>
+    </nav>
+    <div class="top__der"><a href="cuenta.html">Mi cuenta</a><button class="linkbtn" type="button" data-salir>Salir</button></div>
+  </div>
+</header>
+
+<main id="main" class="container pagina">
+  <p class="aviso franja" data-demo hidden>Modo demo: datos reales del modelo guardados en este equipo, sin cuentas ni pagos conectados.</p>
+
+  <section data-panel="partidos" aria-labelledby="h-partidos">
+    <h1 class="titulo" id="h-partidos">Partidos</h1>
+    <div class="controles">
+      <div class="campo"><label for="f-liga">Liga</label><select id="f-liga" class="selector"><option value="">Todas las ligas</option></select></div>
+      <div class="campo"><label for="f-dia">Día</label><select id="f-dia" class="selector"><option value="">Próximos 7 días</option></select></div>
+      <p class="meta" data-conteo aria-live="polite"></p>
+    </div>
+    <div class="partidos">
+      <div class="tablewrap" data-lista>
+        <div class="esqueleto" aria-label="Cargando partidos"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <aside class="pantalla ficha" data-ficha aria-live="polite">
+        <p class="nota">Elige un partido de la lista para ver su ficha: el 1X2, los goles esperados y cada mercado con su momio justo.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section data-panel="analisis" aria-labelledby="h-analisis" hidden>
+    <h1 class="titulo" id="h-analisis">Análisis</h1>
+    <div class="controles">
+      <div class="campo"><label for="a-liga">Liga</label><select id="a-liga" class="selector"></select></div>
+      <div class="campo"><label for="a-enc">Encuentro</label><select id="a-enc" class="selector"></select></div>
+    </div>
+    <div data-analisis><div class="esqueleto" aria-label="Cargando análisis"><span></span><span></span><span></span></div></div>
+  </section>
+
+  <section data-panel="parlays" aria-labelledby="h-parlays" hidden>
+    <h1 class="titulo" id="h-parlays">Parlays del día</h1>
+    <p class="nota franja">Cinco selecciones por combinación, una por partido, de lo que empieza en las próximas 36 horas.</p>
+    <div class="parlays" data-parlays><div class="esqueleto"><span></span><span></span><span></span></div></div>
+  </section>
+
+  <section data-panel="resultados" aria-labelledby="h-resultados" hidden>
+    <h1 class="titulo" id="h-resultados">Resultados</h1>
+    <div class="partidos">
+      <div>
+        <h2 class="nota franja">Ayer: lo que dijo el modelo y lo que pasó</h2>
+        <div class="tablewrap" data-ayer><div class="esqueleto"><span></span><span></span><span></span></div></div>
+      </div>
+      <div class="pantalla ficha">
+        <h2>Error por liga</h2>
+        <p class="nota">RPS de lo publicado antes de cada partido. Menos es mejor.</p>
+        <div class="tablewrap" data-rendimiento><div class="esqueleto"><span></span><span></span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

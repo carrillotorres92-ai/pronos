@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi cuenta: Pronósticos de Fútbol</title>
+<meta name="description" content="Tu plan, tu prueba gratis de parlays y el acceso a los pronósticos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="container top__in">
+    <a class="wordmark" href="./">Pronósticos de Fútbol</a>
+    <nav class="tabs" aria-label="Secciones"><a href="app.html">Pronósticos</a><a href="cuenta.html" aria-current="page">Mi cuenta</a></nav>
+    <div class="top__der"><span data-correo></span><button class="linkbtn" type="button" data-salir>Salir</button></div>
+  </div>
+</header>
+<main id="main" class="container pagina cuenta">
+  <p class="aviso" data-aviso hidden aria-live="polite"></p>
+
+  <section class="seccion" aria-labelledby="h-plan">
+    <h1 class="titulo" id="h-plan">Mi plan</h1>
+    <dl class="estado pantalla">
+      <div><dt>Plan</dt><dd data-plan>Cargando…</dd></div>
+      <div><dt>Estado</dt><dd data-estado>Cargando…</dd></div>
+      <div><dt>Vigente hasta</dt><dd data-vence>Cargando…</dd></div>
+    </dl>
+  </section>
+
+  <section class="seccion" aria-labelledby="h-elige" data-elegir>
+    <h2 class="titulo" id="h-elige">Elige tu plan</h2>
+    <ul class="planes" role="list">
+      <li class="cart" data-cart="mensual">
+        <div class="cart__screen scr-green"><span class="cart__num">$149</span><span>MXN por 30 días</span></div>
+        <p class="cart__plate">30 días</p>
+        <button class="btn btn--primary" type="button" data-plan-btn="mensual">Pagar 30 días</button>
+      </li>
+      <li class="cart" data-cart="quincenal">
+        <div class="cart__screen scr-blue"><span class="cart__num">$99</span><span>MXN por 15 días</span></div>
+        <p class="cart__plate">15 días</p>
+        <button class="btn btn--quiet" type="button" data-plan-btn="quincenal">Pagar 15 días</button>
+      </li>
+    </ul>
+    <p class="ayuda" data-plan-ayuda aria-live="polite"></p>
+  </section>
+
+  <section class="seccion" aria-labelledby="h-activo" data-activo hidden>
+    <h2 class="titulo" id="h-activo">Listo para jugar</h2>
+    <div class="controles">
+      <a class="btn btn--primary" href="app.html">Ir a los pronósticos</a>
+      <button class="btn btn--quiet" type="button" data-portal>Administrar mi plan</button>
+    </div>
+    <p class="ayuda" data-portal-ayuda aria-live="polite"></p>
+  </section>
+
+  <section class="seccion" id="prueba" aria-labelledby="h-prueba">
+    <h2 class="titulo" id="h-prueba">1 prueba gratis</h2>
+    <p class="nota">Tres combinaciones de parlay del día, de riesgo bajo, medio y alto. Una sola vez por cuenta.</p>
+    <div class="controles"><button class="btn btn--quiet" type="button" data-prueba>Ver mis 3 parlays</button></div>
+    <p class="ayuda" data-prueba-ayuda aria-live="polite"></p>
+    <div class="parlays" data-parlays></div>
+  </section>
+</main>
+<script type="module" src="js/cuenta.js"></script>
+</body>
+</html>

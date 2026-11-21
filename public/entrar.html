@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar: Pronósticos de Fútbol</title>
+<meta name="description" content="Entra o crea tu cuenta para ver los pronósticos, el análisis y la prueba gratis de parlays.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top"><div class="container top__in"><a class="wordmark" href="./">Pronósticos de Fútbol</a></div></header>
+<main id="main" class="container pagina">
+  <div class="caja pantalla">
+    <h1 class="titulo">Jugador 1</h1>
+    <p class="aviso" data-demo hidden>Modo demo: las cuentas todavía no están conectadas. Puedes recorrer los pronósticos con datos reales del modelo.</p>
+    <div class="selector-tabs" role="tablist" aria-label="Entrar o crear cuenta">
+      <button type="button" role="tab" id="t-entrar" aria-selected="true" aria-controls="f-entrar">Entrar</button>
+      <button type="button" role="tab" id="t-crear" aria-selected="false" aria-controls="f-crear" tabindex="-1">Crear cuenta</button>
+    </div>
+    <form class="pila" id="f-entrar" role="tabpanel" aria-labelledby="t-entrar" novalidate>
+      <div class="campo"><label for="e-correo">Correo</label><input id="e-correo" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+      <div class="campo"><label for="e-clave">Contraseña</label><input id="e-clave" name="password" type="password" autocomplete="current-password" required minlength="8"></div>
+      <button class="btn btn--primary" type="submit">Entrar</button>
+      <button class="linkbtn" type="button" data-recuperar>Olvidé mi contraseña</button>
+      <p class="ayuda" aria-live="polite"></p>
+    </form>
+    <form class="pila" id="f-crear" role="tabpanel" aria-labelledby="t-crear" hidden novalidate>
+      <div class="campo"><label for="c-correo">Correo</label><input id="c-correo" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+      <div class="campo"><label for="c-clave">Contraseña, 8 caracteres o más</label><input id="c-clave" name="password" type="password" autocomplete="new-password" required minlength="8"></div>
+      <label class="nota"><input type="checkbox" name="edad" required> Tengo 18 años o más</label>
+      <button class="btn btn--primary" type="submit">Crear cuenta</button>
+      <p class="ayuda" aria-live="polite"></p>
+    </form>
+    <button class="btn btn--quiet" type="button" data-demo-entrar hidden>Entrar a la demo</button>
+  </div>
+</main>
+<script type="module" src="js/entrar.js"></script>
+</body>
+</html>
