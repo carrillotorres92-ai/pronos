@@ -97,7 +97,8 @@ class Reales:
         if f.empty:
             return None
         r = f.iloc[0]
-        return {"titular": bool(r.starter), "g": float(r.g), "sot": float(r.sot), "sv": float(r.get("sv", 0) or 0)}
+        return {"titular": bool(r.starter), "g": float(r.g), "sot": float(r.sot), "sv": float(r.get("sv", 0) or 0),
+                "sh": float(r.get("sh", 0) or 0)}
 
     def usa(self, pid):
         if self._usa is None:
@@ -213,8 +214,11 @@ def _futbol(s, R):
             ok = j["g"] > 0
         else:
             m = re.match(rf".+: (\d) o más tiros a puerta$", tt)
+            m_sh = re.match(rf".+: (\d) o más tiros$", tt)  # 30-nov-2026: tiros totales
             if m:
                 ok = j["sot"] >= int(m.group(1))
+            elif m_sh:
+                ok = j["sh"] >= int(m_sh.group(1))
             else:
                 m = re.match(rf".+: (más|menos) de {NUM} atajadas$", tt)
                 if m:
