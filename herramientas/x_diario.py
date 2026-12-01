@@ -19,8 +19,9 @@ from zoneinfo import ZoneInfo
 
 WEB = Path(__file__).resolve().parents[1]
 D = WEB / "public" / "datos-demo"
-PY = r"C:\Users\cesar\AppData\Local\Python\bin\python.exe"
-CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+# 30-nov-2026: en la nube (tarea diaria de Pronos-Fut, nube/TAREA.md) se pasan otras rutas por variable de entorno
+PY = os.environ.get("XDIARIO_PYTHON", r"C:\Users\cesar\AppData\Local\Python\bin\python.exe")
+CHROME = os.environ.get("XDIARIO_CHROME", r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 MX = ZoneInfo("America/Mexico_City")
 LIGAS_USA = {"NCAAM": "NCAA varonil", "NCAAW": "NCAA femenil", "LMP": "Liga Mexicana del Pacífico"}
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]

@@ -1,0 +1,18 @@
+[
+ {
+  "clave": "resultados",
+  "hora_publicar": "2026-11-30T10:00:00-06:00",
+  "texto": "📊 Resultados de ayer · domingo 29-nov\n\n⚽ Fútbol: 39 de 47 aciertos (83%)\n🏀🏒 Otros deportes: 91 de 131 (69%)\nNBA 5/10 · NFL 7/10 · NHL 1/2 · LMP 4/5 · NCAA 74/104\n\nSon mis lecturas de probabilidad, no garantías. +18.",
+  "imagen": "/home/user/pronos/herramientas/x_diario/2026-11-30/resultados.png",
+  "alt": "Resultados del domingo 29 de noviembre: fútbol 39 de 47; otros deportes 91 de 131.",
+  "peso_x": 219
+ },
+ {
+  "clave": "otros",
+  "hora_publicar": "2026-11-30T10:10:00-06:00",
+  "texto": "🏀🏒 Picks de otros deportes · lunes 30-nov\n\n· NCAA femenil: southern: menos de 58.5 65%\n· NHL: más de 5.5 63%\n· NBA: new Orleans Pelicans +2.5 62%\n\nLos 4 en la imagen. Horario del centro de México.\nSon mis lecturas de probabilidad, no garantías. +18.",
+  "imagen": "/home/user/pronos/herramientas/x_diario/2026-11-30/otros.png",
+  "alt": "Picks de otros deportes del lunes 30 de noviembre: 4 juegos con probabilidad y momio justo.",
+  "peso_x": 251
+ }
+]
