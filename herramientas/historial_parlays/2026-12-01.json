@@ -1,0 +1,350 @@
+{
+ "fecha": "2026-12-01",
+ "futbol": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Ponferradina – Andorra",
+    "liga": "Copa del Rey",
+    "fecha": "2026-12-01",
+    "hora": "13:00",
+    "seleccion": "Andorra: menos de 2.5 goles",
+    "prob": 0.8878,
+    "momio_justo": 1.13,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "cajas": [
+     [
+      "Resultado",
+      "Ponferradina o empate",
+      0.6709
+     ],
+     [
+      "Goles",
+      "Menos de 3.5 goles",
+      0.8375
+     ],
+     [
+      "Córners",
+      "Menos de 9.5 córners",
+      0.6524
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7916
+     ]
+    ],
+    "nota": "El modelo espera 0.5 goles de Ponferradina y 1.6 de Andorra.",
+    "dep": "futbol",
+    "mercado": "Andorra: menos de 2.5 goles",
+    "partido_id": "CDR|Ponferradina|Andorra|2026-12-01",
+    "local": "Ponferradina",
+    "visitante": "Andorra"
+   },
+   {
+    "partido": "Albacete – Las Palmas",
+    "liga": "Copa del Rey",
+    "fecha": "2026-12-01",
+    "hora": "13:00",
+    "seleccion": "Albacete +1.5 (hándicap asiático)",
+    "prob": 0.8643,
+    "momio_justo": 1.16,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Resultado",
+      "Albacete o empate",
+      0.7159
+     ],
+     [
+      "Goles",
+      "Albacete: más de 0.5 goles",
+      0.8224
+     ],
+     [
+      "Córners",
+      "Más de 7.5 córners",
+      0.6282
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7893
+     ]
+    ],
+    "nota": "El modelo espera 1.6 goles de Albacete y 1.5 de Las Palmas.",
+    "dep": "futbol",
+    "mercado": "Albacete +1.5 (hándicap asiático)",
+    "partido_id": "CDR|Albacete|Las Palmas|2026-12-01",
+    "local": "Albacete",
+    "visitante": "Las Palmas"
+   },
+   {
+    "partido": "CD Extremadura – Betis",
+    "liga": "Copa del Rey",
+    "fecha": "2026-12-01",
+    "hora": "14:00",
+    "seleccion": "Betis: más de 0.5 goles",
+    "prob": 0.9105,
+    "momio_justo": 1.1,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "cajas": [
+     [
+      "Resultado",
+      "Betis o empate",
+      0.904
+     ],
+     [
+      "Goles",
+      "Más de 1.5 goles",
+      0.8547
+     ],
+     [
+      "Córners",
+      "Menos de 9.5 córners",
+      0.6297
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8054
+     ]
+    ],
+    "nota": "El modelo espera 0.6 goles de CD Extremadura y 2.8 de Betis.",
+    "dep": "futbol",
+    "mercado": "Betis: más de 0.5 goles",
+    "partido_id": "CDR|CD Extremadura|Betis|2026-12-01",
+    "local": "CD Extremadura",
+    "visitante": "Betis"
+   },
+   {
+    "partido": "Numancia – Athletic Club",
+    "liga": "Copa del Rey",
+    "fecha": "2026-12-01",
+    "hora": "14:00",
+    "seleccion": "Athletic Club o empate",
+    "prob": 0.8963,
+    "momio_justo": 1.12,
+    "cuota": null,
+    "grupo": "Doble oportunidad",
+    "cajas": [
+     [
+      "Resultado",
+      "Gana Athletic Club",
+      0.7116
+     ],
+     [
+      "Goles",
+      "Numancia: menos de 1.5 goles",
+      0.8872
+     ],
+     [
+      "Córners",
+      "Más de 7.5 córners",
+      0.6003
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8151
+     ]
+    ],
+    "nota": "El modelo espera 0.5 goles de Numancia y 2.3 de Athletic Club.",
+    "dep": "futbol",
+    "mercado": "Athletic Club o empate",
+    "partido_id": "CDR|Numancia|Ath Bilbao|2026-12-01",
+    "local": "Numancia",
+    "visitante": "Athletic Club"
+   },
+   {
+    "partido": "Huesca – Girona",
+    "liga": "Copa del Rey",
+    "fecha": "2026-12-01",
+    "hora": "12:30",
+    "seleccion": "Huesca +2.5 (hándicap asiático)",
+    "prob": 0.9076,
+    "momio_justo": 1.1,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Resultado",
+      "Girona o empate",
+      0.7499
+     ],
+     [
+      "Goles",
+      "Girona: menos de 2.5 goles",
+      0.8044
+     ],
+     [
+      "Córners",
+      "Más de 7.5 córners",
+      0.6114
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7808
+     ]
+    ],
+    "nota": "El modelo espera 1.1 goles de Huesca y 1.5 de Girona.",
+    "dep": "futbol",
+    "mercado": "Huesca +2.5 (hándicap asiático)",
+    "partido_id": "CDR|Huesca|Girona|2026-12-01",
+    "local": "Huesca",
+    "visitante": "Girona"
+   }
+  ],
+  "prob": 0.5683,
+  "momio_justo": 1.76
+ },
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Iowa @ Drake",
+    "liga": "NCAAW",
+    "fecha": "2026-12-01",
+    "hora": "18:00",
+    "seleccion": "Gana Iowa",
+    "prob": 0.9291,
+    "momio_justo": 1.08,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Iowa -16.5 (hándicap)",
+      0.6109
+     ],
+     [
+      "Total",
+      "Más de 135.5",
+      0.6174
+     ],
+     [
+      "Por equipo",
+      "Iowa: más de 76.5",
+      0.6419
+     ]
+    ],
+    "nota": "Iowa va por su 6.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "Gana Iowa",
+    "partido_id": "ncaaw-20261201-iowa-drke",
+    "local": "Drake",
+    "visitante": "Iowa"
+   },
+   {
+    "partido": "Norfolk State @ Iowa State",
+    "liga": "NCAAW",
+    "fecha": "2026-12-01",
+    "hora": "11:00",
+    "seleccion": "Gana Iowa State",
+    "prob": 0.912,
+    "momio_justo": 1.1,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Iowa State -15.5 (hándicap)",
+      0.5929
+     ],
+     [
+      "Total",
+      "Más de 127.5",
+      0.6159
+     ],
+     [
+      "Por equipo",
+      "Iowa State: más de 71.5",
+      0.6469
+     ]
+    ],
+    "nota": "Iowa State, amplio favorito en casa",
+    "dep": "usa",
+    "mercado": "Gana Iowa State",
+    "partido_id": "ncaaw-20261201-norf-isu",
+    "local": "Iowa State",
+    "visitante": "Norfolk State"
+   },
+   {
+    "partido": "Vancouver Canucks @ Washington Capitals",
+    "liga": "NHL",
+    "fecha": "2026-12-01",
+    "hora": "18:00",
+    "seleccion": "Washington Capitals +1.5 (hándicap)",
+    "prob": 0.8363,
+    "momio_justo": 1.2,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Washington Capitals",
+      0.7238
+     ],
+     [
+      "Hándicap",
+      "Vancouver Canucks +1.5 (hándicap)",
+      0.5792
+     ],
+     [
+      "Total",
+      "Más de 5.5",
+      0.667
+     ]
+    ],
+    "nota": "Vancouver Canucks busca cortar 4 derrotas seguidas",
+    "dep": "usa",
+    "mercado": "Washington Capitals +1.5 (hándicap)",
+    "partido_id": "nhl-20261201-van-wsh",
+    "local": "Washington Capitals",
+    "visitante": "Vancouver Canucks"
+   },
+   {
+    "partido": "San Jose Sharks @ New Jersey Devils",
+    "liga": "NHL",
+    "fecha": "2026-12-01",
+    "hora": "18:30",
+    "seleccion": "New Jersey Devils +1.5 (hándicap)",
+    "prob": 0.8193,
+    "momio_justo": 1.22,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana New Jersey Devils",
+      0.6864
+     ],
+     [
+      "Hándicap",
+      "San Jose Sharks +1.5 (hándicap)",
+      0.614
+     ],
+     [
+      "Total",
+      "Más de 5.5",
+      0.6294
+     ]
+    ],
+    "nota": "New Jersey Devils va por su 5.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "New Jersey Devils +1.5 (hándicap)",
+    "partido_id": "nhl-20261201-sjs-njd",
+    "local": "New Jersey Devils",
+    "visitante": "San Jose Sharks"
+   }
+  ],
+  "prob": 0.5806,
+  "momio_justo": 1.72
+ }
+}

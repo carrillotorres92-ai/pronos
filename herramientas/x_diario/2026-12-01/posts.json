@@ -1,0 +1,26 @@
+[
+ {
+  "clave": "resultados",
+  "hora_publicar": "2026-12-01T10:00:00-06:00",
+  "texto": "📊 Resultados de ayer · lunes 30-nov\n\n⚽ Fútbol: 7 de 7 aciertos (100%)\n🏀🏒 Otros deportes: 27 de 39 (69%)\nNBA 5/7 · NFL 0/1 · NHL 5/6 · NCAA 17/25\n\nSon mis lecturas de probabilidad, no garantías. +18.",
+  "imagen": "/home/user/pronos/herramientas/x_diario/2026-12-01/resultados.png",
+  "alt": "Resultados del lunes 30 de noviembre: fútbol 7 de 7; otros deportes 27 de 39.",
+  "peso_x": 202
+ },
+ {
+  "clave": "futbol",
+  "hora_publicar": "2026-12-01T10:05:00-06:00",
+  "texto": "⚽ Picks de fútbol · martes 1-dic\n\n· Gimnástica Torrelavega: menos de 1.5 goles 84%\n· Ponferradina–Andorra: menos de 3.5 goles 84%\n\nLos 11 en la imagen. Horario del centro de México.\nSon mis lecturas de probabilidad, no garantías. +18.",
+  "imagen": "/home/user/pronos/herramientas/x_diario/2026-12-01/futbol.png",
+  "alt": "Picks de fútbol del martes 1 de diciembre: mejor pronóstico de 11 partidos con probabilidad y momio justo.",
+  "peso_x": 235
+ },
+ {
+  "clave": "otros",
+  "hora_publicar": "2026-12-01T10:10:00-06:00",
+  "texto": "🏀🏒 Picks de otros deportes · martes 1-dic\n\n· NCAA femenil: gana Stetson 82%\n· NCAA varonil: gana NC State 78%\n· NHL: colorado Avalanche +1.5 78%\n\nLos 12 en la imagen. Horario del centro de México.\nSon mis lecturas de probabilidad, no garantías. +18.",
+  "imagen": "/home/user/pronos/herramientas/x_diario/2026-12-01/otros.png",
+  "alt": "Picks de otros deportes del martes 1 de diciembre: 12 juegos con probabilidad y momio justo.",
+  "peso_x": 251
+ }
+]
