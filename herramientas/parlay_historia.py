@@ -105,7 +105,69 @@ display:flex;justify-content:space-between;align-items:center}
 .prob b{font-family:'Jersey 15';font-weight:400;font-size:40px;color:var(--px)}
 .pixi{display:block;margin:0 auto 10px;image-rendering:pixelated}
 .relleno{flex:1}
+.resto{border:3px solid var(--bg3);background:var(--bg2);padding:18px 26px;margin-bottom:22px;display:grid;
+grid-template-columns:1fr auto;align-items:center;gap:2px 16px}
+.resto span{font-size:26px;color:var(--ink2)}.resto b{font-family:'Jersey 15';font-weight:400;font-size:56px;color:var(--p1);grid-row:span 2}
+.resto p{font-size:21px;color:var(--mut)}
+.hora{font-family:'Jersey 15';font-size:40px;color:var(--ink);line-height:1}
 """
+
+
+def resto(fecha, dep, excluir):
+    """(aciertos, total) del mejor pronóstico de cada partido de esa fecha fuera del parlay (resultados de la web)."""
+    if dep == "futbol":
+        filas = [x for x in (_leer(D / "resultados.json", []) or []) if x.get("fecha") == fecha and x.get("principal")
+                 and x["principal"].get("estado") in ("acierto", "fallo") and x.get("partido_id") not in excluir]
+        return sum(x["principal"]["estado"] == "acierto" for x in filas), len(filas)
+    filas = [x for x in (_leer(D / "usa" / "resultados.json", []) or []) if x.get("fecha") == fecha
+             and x.get("rec_acierto") is not None and x.get("id") not in excluir]
+    return sum(int(x["rec_acierto"]) for x in filas), len(filas)
+
+
+def picks(fecha, out):
+    """Picks del día = selecciones del parlay de riesgo bajo guardado hoy (no se publican los demás)."""
+    guardado = _leer(HIST / f"{fecha}.json")
+    if not guardado:
+        print(f"no hay parlay guardado del {fecha}: no se arman los picks")
+        return []
+    titulos = {"futbol": ("Fútbol", "⚽", "futbol"), "usa": ("Otros deportes", "🏀🏒", "otros")}
+    res = []
+    for dep in ("futbol", "usa"):
+        p = guardado.get(dep)
+        if not p:
+            continue
+        sels = sorted(p["selecciones"], key=lambda s: s.get("hora") or "99")
+        nombre, emoji, archivo = titulos[dep]
+        filas = "".join(
+            f'<div class="fila"><div><div class="meta">{e(s["liga"])}</div><div class="par">{e(s["partido"])}</div>'
+            f'<div class="pick">{e(s["seleccion"])} · {round(s["prob"] * 100)}%</div></div>'
+            f'<div class="der hora">{e(s.get("hora") or "")}</div></div>' for s in sels)
+        img = (HERR.parent / "public" / "media" / "pixi-pick-del-dia.png").resolve().as_uri()
+        cuerpo = (f'<img class="pixi" src="{img}" width="168" height="204" alt="">'
+                  f'<h1>Parlay del día</h1><div class="sub">{nombre} · riesgo bajo · {_fecha_txt(fecha)}</div>'
+                  f'<div class="lista">{filas}</div>'
+                  f'<div class="prob"><span>Probabilidad del parlay</span><b>{round(p["prob"] * 100)}% · momio justo {p["momio_justo"]}</b></div>'
+                  f'<div class="relleno"></div>'
+                  f'<div class="resto"><span>Mañana, los resultados</span><b>{len(sels)}</b><p>selecciones · horario del centro de México</p></div>')
+        h = out / f"picks_{archivo}.html"
+        h.write_text(f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Jersey+15&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>{CSS_HISTORIA}</style></head><body>
+<div class="cab"><div class="marca">PIXELPICKS<b>MX</b></div><div class="fecha">{_fecha_txt(fecha)}</div></div>
+{cuerpo}
+<div class="pie">{CIERRE}</div>
+</body></html>""", encoding="utf-8")
+        png = out / f"picks_{archivo}.png"
+        _render(h, png)
+        lineas = [f"· {s.get('hora') or ''} {s['partido']}: {s['seleccion']} ({round(s['prob'] * 100)}%)" for s in sels]
+        texto = (f"{emoji} Parlay del día · {nombre} · riesgo bajo · {_fecha_txt(fecha)}\n\n" + "\n".join(lineas)
+                 + f"\n\nProbabilidad del parlay {round(p['prob'] * 100)}% · momio justo {p['momio_justo']}"
+                 + f"\nHorario del centro de México.\n{CIERRE}")
+        res.append({"clave": f"picks_{archivo}", "imagen": str(png), "texto": texto,
+                    "alt": f"Parlay de riesgo bajo de {nombre.lower()} del {_fecha_txt(fecha)}: {len(sels)} selecciones con su probabilidad."})
+        print(f"{png.name}: {len(sels)} selecciones")
+    (out / "picks.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    return res
 
 
 def _render(html_path, png_path):
@@ -141,6 +203,11 @@ def historia(fecha, out):
             veredicto, clase, pixi = "¡Se cumplió!", "ok", "pixi-se-cumplio.png"
         nombre, emoji, archivo = titulos[dep]
         icono = {"acierto": ("✓", "ok"), "fallo": ("✗", "no"), "anulada": ("–", "pend"), "pendiente": ("…", "pend")}
+        # 1-dic-2026: aciertos del resto de la jornada (mejor pronóstico de cada partido que NO está en el parlay),
+        # solo como total: no se muestran esos picks
+        r_ok, r_tot = resto(fecha, dep, {s.get("partido_id") for s in sels})
+        resto_html = (f'<div class="resto"><span>Resto de la jornada</span><b>{r_ok} de {r_tot}</b>'
+                      f'<p>aciertos con nuestro mejor pronóstico en los demás partidos</p></div>') if r_tot else ""
         filas = "".join(
             f'<div class="fila"><div><div class="meta">{e(s["liga"])}</div><div class="par">{e(s["partido"])}'
             f'{" · <span class=marc>" + e(s["marcador"]) + "</span>" if s.get("marcador") else ""}</div>'
@@ -153,7 +220,7 @@ def historia(fecha, out):
                   f'<div class="n {clase}">{ok}/{total}</div></div>'
                   f'<div class="lista">{filas}</div>'
                   f'<div class="prob"><span>Probabilidad del parlay</span><b>{round(p["prob"] * 100)}% · momio justo {p["momio_justo"]}</b></div>'
-                  f'<div class="relleno"></div>')
+                  f'<div class="relleno"></div>{resto_html}')
         h = out / f"historia_{archivo}.html"
         h.write_text(f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Jersey+15&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -167,7 +234,7 @@ def historia(fecha, out):
         lineas = [f"{'✅' if s['estado'] == 'acierto' else '❌' if s['estado'] == 'fallo' else '⏳' if s['estado'] == 'pendiente' else '➖'} "
                   f"{s['seleccion']}" for s in sels]
         texto = (f"{emoji} Parlay de ayer · {nombre} · riesgo bajo\n{veredicto} {ok}/{total}\n\n" + "\n".join(lineas)
-                 + f"\n\n{CIERRE}")
+                 + (f"\n\n📊 Resto de la jornada: {r_ok} de {r_tot} aciertos" if r_tot else "") + f"\n\n{CIERRE}")
         res.append({"clave": f"historia_{archivo}", "imagen": str(png), "texto": texto,
                     "alt": f"Parlay de riesgo bajo de {nombre.lower()} del {_fecha_txt(fecha)}: {ok} de {total} selecciones acertadas, {veredicto.lower().strip('¡!')}."})
         print(f"{png.name}: {veredicto} {ok}/{total}")
@@ -181,6 +248,7 @@ if __name__ == "__main__":
     sp.add_parser("guardar")
     h = sp.add_parser("historia")
     h.add_argument("--fecha")
+    sp.add_parser("picks")
     a = ap.parse_args()
     if a.cmd == "guardar":
         guardar()
@@ -188,4 +256,7 @@ if __name__ == "__main__":
         ahora = datetime.now(MX).date()
         out = HERR / "x_diario" / ahora.isoformat()
         out.mkdir(parents=True, exist_ok=True)
-        historia(a.fecha or (ahora - timedelta(days=1)).isoformat(), out)
+        if a.cmd == "picks":
+            picks(ahora.isoformat(), out)
+        else:
+            historia(a.fecha or (ahora - timedelta(days=1)).isoformat(), out)
