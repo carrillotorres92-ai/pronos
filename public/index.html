@@ -1,24 +1,28 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pronósticos de Fútbol: el momio justo de cada partido</title>
-<meta name="description" content="Probabilidad y momio justo de cada partido de 15 ligas y copas, con análisis por partido. Suscripción por 30 o 15 días.">
+<title>PixelPicksMx: el pick justo para cada partido</title>
+<meta name="description" content="Probabilidad y momio justo de cada partido de 20 ligas y copas, con análisis por partido. Fútbol desde $99 MXN por 7 días; VIP con NBA, NFL, NHL, MLB, Liga Mexicana del Pacífico y NCAA. 1 parlay gratis.">
+<link rel="icon" href="media/pixelpicks-isotipo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#13163a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Jersey+15&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/portada.js"></script>
+<script type="module" src="js/deslizar.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 
 <header class="hud">
   <div class="container hud__in">
-    <a class="wordmark" href="./" aria-label="Pronósticos de Fútbol, inicio">Pronósticos de Fútbol</a>
+    <a class="wordmark" href="./" aria-label="PixelPicksMx, inicio"><img class="wordmark__iso" src="media/pixelpicks-isotipo.svg" alt="" width="28" height="28"><span class="wordmark__txt">PixelPicks</span><span class="wordmark__mx">MX</span></a>
     <nav class="hud__nav" aria-label="Secciones">
       <a href="#ligas">Ligas</a>
-      <a href="#records">Récords</a>
+      <a href="#records">Resultados</a>
       <a href="#precios">Precios</a>
       <a href="entrar.html">Entrar</a>
     </nav>
@@ -30,25 +34,50 @@
   <section class="hero">
     <div class="container hero__in">
       <div class="hero__copy">
-        <h1 class="titulo">El momio justo de cada partido.</h1>
-        <p class="lead">15 ligas y copas, con su análisis partido por partido.</p>
+        <h1 class="titulo">El pick justo para cada partido.</h1>
+        <p class="lead">20 ligas y copas, con su análisis partido por partido.</p>
         <div class="hero__acciones">
           <a class="btn btn--primary" href="cuenta.html">Suscribirme</a>
-          <a class="btn btn--quiet" href="cuenta.html#prueba">Probar 3 parlays gratis</a>
+          <a class="btn btn--quiet" href="cuenta.html#prueba">Probar 1 parlay gratis</a>
         </div>
       </div>
-      <figure class="pantalla vs" data-slot="vs" data-kind="product" data-alt="Captura de los pronósticos: la ficha de un partido con su barra de probabilidades">
-        <figcaption class="vs__cuando">LaLiga, 21 de noviembre de 2026</figcaption>
-        <p class="vs__equipos"><span>Real Madrid</span><span class="vs__vs">vs</span><span>Celta de Vigo</span></p>
-        <div class="hp" role="img" aria-label="Real Madrid 82 por ciento, empate 12 por ciento, Celta de Vigo 6 por ciento">
-          <span class="p1" style="--w: 82%"></span><span class="px" style="--w: 12%"></span><span class="p2" style="--w: 6%"></span>
-        </div>
-        <div class="hp__lab" aria-hidden="true"><span>Real Madrid <b>82%</b></span><span>Empate <b>12%</b></span><span>Celta <b>6%</b></span></div>
-        <dl class="vs__figs">
-          <div><dt>Momio justo</dt><dd>1.21</dd></div>
-          <div><dt>Pagaba la casa</dt><dd>1.16</dd></div>
-        </dl>
+      <div class="hero__muestra">
+      <section class="cintilla" data-cintilla hidden aria-labelledby="h-cintilla">
+        <h2 class="sr-only" id="h-cintilla">Resultados destacados del día anterior</h2>
+      </section>
+      <figure class="pantalla video-recorrido">
+        <video src="media/recorrido.mp4" poster="media/recorrido.jpg" autoplay muted loop playsinline preload="metadata"
+          aria-label="Recorrido de 50 segundos por lo que incluye la suscripción" data-recorrido></video>
       </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="que" aria-labelledby="h-que">
+    <div class="container">
+      <div class="cabeza cabeza--lado">
+        <div class="con-pixi"><img class="pixi" src="media/pixi-analizando.png" width="224" height="272" alt="" aria-hidden="true"><h2 class="titulo" id="h-que">Más que números</h2></div>
+        <p class="lead">Te decimos qué puede pasar en cada partido y, sobre todo, por qué.</p>
+      </div>
+      <ul class="que" role="list">
+        <li class="pantalla que__item">
+          <h3>Probabilidades claras</h3>
+          <p>Para cada partido calculamos qué tan probable es cada resultado: quién gana, cuántos goles habrá, tarjetas, tiros y córners. Y te damos el momio justo, para que sepas si lo que paga la casa de verdad vale la pena.</p>
+        </li>
+        <li class="pantalla que__item">
+          <h3>Análisis y contexto</h3>
+          <p>Los números no lo cuentan todo. Cada partido trae su análisis: cómo llegan los equipos, quién no juega, qué se juegan en la tabla y qué podría cambiar el guion. Así decides con toda la información, no solo con un porcentaje.</p>
+        </li>
+        <li class="pantalla que__item">
+          <h3>Un modelo que no descansa</h3>
+          <p>Detrás hay un modelo estadístico de verdad: combina el historial de cada equipo, su forma reciente, los tiros que genera y lo que espera el mercado. Se actualiza todos los días con resultados y noticias para darte la estimación más certera posible.</p>
+          <p class="que__formulas"><span>Lo que usamos:</span> modelo de Dixon-Coles para los goles, modelo de tiros a puerta, rating Elo, distribuciones de Poisson y binomial negativa para goles, tarjetas, tiros y córners, y el método de Shin para quitar el margen de las casas. En NBA, NFL, NHL, MLB y NCAA, rating Elo con ratings de ataque y defensa ajustados por descanso.</p>
+        </li>
+        <li class="pantalla que__item">
+          <h3>Ideas listas para usar</h3>
+          <p>Parlays recomendados por nivel de riesgo, un generador para armar los tuyos con tus ligas favoritas y el registro de lo que se cumplió, para que veas los resultados con tus propios ojos.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -65,98 +94,89 @@
         <li><a class="cart cart--link" href="app.html?liga=Bundesliga"><div class="cart__screen scr-brown"><span class="cart__pais">Alemania</span><span>Ver partidos</span></div><p class="cart__plate">Bundesliga</p></a></li>
         <li><a class="cart cart--link" href="app.html?liga=Ligue+1"><div class="cart__screen scr-blue"><span class="cart__pais">Francia</span><span>Ver partidos</span></div><p class="cart__plate">Ligue 1</p></a></li>
       </ul>
-      <p class="nota">Y nueve competiciones más, de la Champions a la MLS.</p>
+      <p class="nota">Y catorce más, de la Champions al Brasileirão, Argentina, Turquía, Bélgica y Austria.</p>
+      <h3 class="titulo titulo--sub">Con VIP, también</h3>
+      <ul class="carts" role="list">
+        <li><a class="cart cart--link" href="app.html?dep=usa&amp;liga=NBA"><div class="cart__screen scr-orange"><span class="cart__pais">Basquetbol</span><span>Solo VIP</span></div><p class="cart__plate">NBA</p></a></li>
+        <li><a class="cart cart--link" href="app.html?dep=usa&amp;liga=NFL"><div class="cart__screen scr-brown"><span class="cart__pais">Futbol americano</span><span>Solo VIP</span></div><p class="cart__plate">NFL</p></a></li>
+        <li><a class="cart cart--link" href="app.html?dep=usa&amp;liga=NHL"><div class="cart__screen scr-blue"><span class="cart__pais">Hockey</span><span>Solo VIP</span></div><p class="cart__plate">NHL</p></a></li>
+        <li><a class="cart cart--link" href="app.html?dep=usa&amp;liga=MLB"><div class="cart__screen scr-red"><span class="cart__pais">Beisbol</span><span>Solo VIP</span></div><p class="cart__plate">MLB</p></a></li>
+        <li><a class="cart cart--link" href="app.html?dep=usa&amp;liga=LMP"><div class="cart__screen scr-orange"><span class="cart__pais">Beisbol mexicano</span><span>Solo VIP</span></div><p class="cart__plate">LMP</p></a></li>
+        <li><a class="cart cart--link" href="app.html?dep=usa&amp;liga=NCAAM"><div class="cart__screen scr-green"><span class="cart__pais">Universitario</span><span>Solo VIP</span></div><p class="cart__plate">NCAA</p></a></li>
+      </ul>
     </div>
   </section>
 
   <section class="sec" id="records" aria-labelledby="h-records">
     <div class="container records">
       <div class="cabeza cabeza--lado">
-        <h2 class="titulo" id="h-records">Tabla de récords</h2>
-        <p class="lead">La barra: lo que dijo el modelo. El marco: lo que pasó.</p>
+        <div class="con-pixi"><img class="pixi" src="media/pixi-se-cumplio.png" width="224" height="272" alt="" aria-hidden="true"><h2 class="titulo" id="h-records">Nuestros resultados</h2></div>
+        <p class="lead" data-records-lead>Algunos de nuestros resultados del día de ayer.</p>
       </div>
       <div class="pantalla records__tabla tablewrap" tabindex="0" role="region" aria-labelledby="h-records">
         <table>
-          <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col" class="mini">1X2 antes</th><th scope="col" class="num">Final</th><th scope="col">Lo que pasó tenía</th></tr></thead>
-          <tbody>
-            <tr><td data-label="Fecha" class="nw">21 nov</td><th scope="row">Lazio vs Lecce</th><td class="mini"><div class="hp" role="img" aria-label="Antes del partido: Lazio 70%, empate 19%, Lecce 12%. Pasó: gana Lazio."><span class="p1 hit" style="--w: 69.5%"></span><span class="px" style="--w: 18.9%"></span><span class="p2" style="--w: 11.6%"></span></div></td><td data-label="Final" class="num fig nw">3-0</td><td data-label="Lo que pasó tenía">70%, Lazio</td></tr>
-            <tr><td data-label="Fecha" class="nw">21 nov</td><th scope="row">Como vs Cagliari</th><td class="mini"><div class="hp" role="img" aria-label="Antes del partido: Como 73%, empate 17%, Cagliari 10%. Pasó: gana Como."><span class="p1 hit" style="--w: 73.0%"></span><span class="px" style="--w: 17.1%"></span><span class="p2" style="--w: 9.9%"></span></div></td><td data-label="Final" class="num fig nw">2-0</td><td data-label="Lo que pasó tenía">73%, Como</td></tr>
-            <tr><td data-label="Fecha" class="nw">21 nov</td><th scope="row">Alavés vs Deportivo</th><td class="mini"><div class="hp" role="img" aria-label="Antes del partido: Alavés 43%, empate 28%, Deportivo 28%. Pasó: gana Alavés."><span class="p1 hit" style="--w: 43.1%"></span><span class="px" style="--w: 28.5%"></span><span class="p2" style="--w: 28.4%"></span></div></td><td data-label="Final" class="num fig nw">3-1</td><td data-label="Lo que pasó tenía">43%, Alavés</td></tr>
-            <tr><td data-label="Fecha" class="nw">21 nov</td><th scope="row">Manchester City vs Fulham</th><td class="mini"><div class="hp" role="img" aria-label="Antes del partido: Manchester City 69%, empate 18%, Fulham 13%. Pasó: empate."><span class="p1" style="--w: 68.8%"></span><span class="px hit" style="--w: 18.1%"></span><span class="p2" style="--w: 13.2%"></span></div></td><td data-label="Final" class="num fig nw">1-1</td><td data-label="Lo que pasó tenía">18%, empate</td></tr>
-            <tr><td data-label="Fecha" class="nw">20 nov</td><th scope="row">Tijuana vs Atlante</th><td class="mini"><div class="hp" role="img" aria-label="Antes del partido: Tijuana 60%, empate 21%, Atlante 19%. Pasó: gana Tijuana."><span class="p1 hit" style="--w: 59.8%"></span><span class="px" style="--w: 21.4%"></span><span class="p2" style="--w: 18.7%"></span></div></td><td data-label="Final" class="num fig nw">1-0</td><td data-label="Lo que pasó tenía">60%, Tijuana</td></tr>
-            <tr><td data-label="Fecha" class="nw">20 nov</td><th scope="row">Juárez vs Atlas</th><td class="mini"><div class="hp" role="img" aria-label="Antes del partido: Juárez 28%, empate 27%, Atlas 45%. Pasó: empate."><span class="p1" style="--w: 28.4%"></span><span class="px hit" style="--w: 26.6%"></span><span class="p2" style="--w: 45.0%"></span></div></td><td data-label="Final" class="num fig nw">3-3</td><td data-label="Lo que pasó tenía">27%, empate</td></tr>
-            <tr><td data-label="Fecha" class="nw">20 nov</td><th scope="row">Bayern Múnich vs Colonia</th><td class="mini"><div class="hp" role="img" aria-label="Antes del partido: Bayern Múnich 90%, empate 7%, Colonia 4%. Pasó: empate."><span class="p1" style="--w: 89.9%"></span><span class="px hit" style="--w: 6.6%"></span><span class="p2" style="--w: 3.6%"></span></div></td><td data-label="Final" class="num fig nw">1-1</td><td data-label="Lo que pasó tenía">7%, empate</td></tr>
-          </tbody>
+          <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col" class="mini">1X2 antes</th><th scope="col" class="num">Final</th><th scope="col">Pronóstico cumplido</th><th scope="col">Qué pasó</th></tr></thead>
+          <tbody data-records></tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="casa" aria-labelledby="h-casa">
-    <div class="container">
-      <div class="cabeza">
-        <h2 class="titulo" id="h-casa">Lo que cobra la casa</h2>
-        <p class="lead">Momio justo contra lo que pagaba la casa el 21 de noviembre.</p>
-      </div>
-      <div class="pantalla tablewrap tienda" tabindex="0" role="region" aria-labelledby="h-casa">
-        <table>
-          <thead><tr><th scope="col">Selección</th><th scope="col" class="num">Probabilidad</th><th scope="col" class="num">Momio justo</th><th scope="col" class="num">Pagaba la casa</th><th scope="col" class="num">Se quedaba la casa</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Gana Real Madrid</th><td data-label="Probabilidad" class="num fig">82%</td><td data-label="Momio justo" class="num fig">1.21</td><td data-label="Pagaba la casa" class="num fig">1.16</td><td data-label="Se quedaba la casa" class="num fig oro">4%</td></tr>
-            <tr><th scope="row">Gana Feyenoord</th><td data-label="Probabilidad" class="num fig">80%</td><td data-label="Momio justo" class="num fig">1.25</td><td data-label="Pagaba la casa" class="num fig">1.19</td><td data-label="Se quedaba la casa" class="num fig oro">5%</td></tr>
-            <tr><th scope="row">Gana Roma</th><td data-label="Probabilidad" class="num fig">74%</td><td data-label="Momio justo" class="num fig">1.36</td><td data-label="Pagaba la casa" class="num fig">1.28</td><td data-label="Se quedaba la casa" class="num fig oro">6%</td></tr>
-            <tr><th scope="row">Gana Napoli</th><td data-label="Probabilidad" class="num fig">65%</td><td data-label="Momio justo" class="num fig">1.55</td><td data-label="Pagaba la casa" class="num fig">1.47</td><td data-label="Se quedaba la casa" class="num fig oro">5%</td></tr>
-            <tr><th scope="row">Gana Arsenal</th><td data-label="Probabilidad" class="num fig">61%</td><td data-label="Momio justo" class="num fig">1.65</td><td data-label="Pagaba la casa" class="num fig">1.57</td><td data-label="Se quedaba la casa" class="num fig oro">5%</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
 
-  <section class="sec sec--banda" id="precision" aria-labelledby="h-precision">
-    <div class="container precision">
-      <div class="cabeza cabeza--lado">
-        <h2 class="titulo" id="h-precision">Error del pronóstico</h2>
-        <p class="lead">RPS en 2,711 partidos de seis ligas. Menos barra, menos error.</p>
-      </div>
-      <dl class="barras" aria-label="Gráfica del error de probabilidad: las casas 0.198, este modelo 0.203, solo la historia de cada liga 0.230">
-        <div><dt>Las casas</dt><dd><span class="barra" style="--w: 86%"></span><b>0.198</b></dd></div>
-        <div><dt>Este modelo</dt><dd><span class="barra barra--yo" style="--w: 88%"></span><b>0.203</b></dd></div>
-        <div><dt>Solo la historia de cada liga</dt><dd><span class="barra" style="--w: 100%"></span><b>0.230</b></dd></div>
-      </dl>
-    </div>
-  </section>
 
   <section class="sec" id="precios" aria-labelledby="h-precios">
     <div class="container">
       <div class="cabeza">
-        <h2 class="titulo" id="h-precios">Elige tu cartucho</h2>
+        <div class="con-pixi"><img class="pixi" src="media/pixi-hola.png" width="224" height="272" alt="" aria-hidden="true"><h2 class="titulo" id="h-precios">Elige tu cartucho</h2></div>
       </div>
       <ul class="carts carts--planes" role="list">
-        <li class="cart cart--sel">
-          <div class="cart__screen scr-green"><span class="cart__num">$149</span><span>MXN por 30 días</span></div>
-          <p class="cart__plate">30 días</p>
-          <a class="btn btn--primary" href="cuenta.html?plan=mensual">Elegir 30 días</a>
-        </li>
         <li class="cart">
-          <div class="cart__screen scr-blue"><span class="cart__num">$99</span><span>MXN por 15 días</span></div>
-          <p class="cart__plate">15 días</p>
-          <a class="btn btn--quiet" href="cuenta.html?plan=quincenal">Elegir 15 días</a>
-        </li>
-        <li class="cart">
-          <div class="cart__screen scr-orange"><span class="cart__num">1</span><span>prueba gratis</span></div>
+          <div class="cart__screen scr-orange"><span class="cart__num">1</span><span>parlay gratis</span><span class="cart__solo">De fútbol</span></div>
           <p class="cart__plate">Prueba gratis</p>
           <a class="btn btn--quiet" href="cuenta.html#prueba">Probar gratis</a>
         </li>
+        <li class="cart">
+          <div class="cart__screen scr-blue"><span class="cart__num">$99</span><span>MXN por 7 días</span><span class="cart__solo">Solo ligas de fútbol</span></div>
+          <p class="cart__plate">Básica</p>
+          <a class="btn btn--quiet" href="cuenta.html?plan=basica">Elegir básica</a>
+        </li>
+        <li class="cart">
+          <div class="cart__screen scr-green"><span class="cart__num">$149</span><span>MXN por 15 días</span><span class="cart__solo">Solo ligas de fútbol</span></div>
+          <p class="cart__plate">Avanzada</p>
+          <a class="btn btn--quiet" href="cuenta.html?plan=avanzada">Elegir avanzada</a>
+        </li>
+        <li class="cart cart--sel">
+          <div class="cart__screen scr-red"><span class="cart__num">$250</span><span>MXN por 30 días</span><span class="cart__solo">Fútbol + NBA, NFL, NHL, MLB, LMP y NCAA</span></div>
+          <p class="cart__plate">VIP</p>
+          <a class="btn btn--primary" href="cuenta.html?plan=vip">Elegir VIP</a>
+        </li>
       </ul>
+      <div class="pantalla tablewrap comparativa" tabindex="0" role="region" aria-labelledby="h-compara">
+        <table>
+          <caption id="h-compara">Qué incluye cada plan</caption>
+          <thead><tr><th scope="col"><span class="sr-only">Función</span></th><th scope="col">Prueba<span class="sin-movil"> gratis</span></th><th scope="col">Básica</th><th scope="col">Avanzada</th><th scope="col" class="destaca">VIP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pronósticos de 20 ligas y copas de fútbol</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica"><span class="si" aria-label="Incluido">✓</span></td><td data-label="Avanzada"><span class="si" aria-label="Incluido">✓</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
+            <tr><th scope="row">Mercados por partido: goles, tarjetas, tiros y córners</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica"><span class="si" aria-label="Incluido">✓</span></td><td data-label="Avanzada"><span class="si" aria-label="Incluido">✓</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
+            <tr><th scope="row">Pronósticos por jugador</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica"><span class="si" aria-label="Incluido">✓</span></td><td data-label="Avanzada"><span class="si" aria-label="Incluido">✓</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
+            <tr><th scope="row">Análisis de cada partido</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica"><span class="si" aria-label="Incluido">✓</span></td><td data-label="Avanzada"><span class="si" aria-label="Incluido">✓</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
+            <tr><th scope="row">Recomendaciones de la casa: parlays por nivel de riesgo</th><td data-label="Prueba">1 parlay de fútbol</td><td data-label="Básica"><span class="si" aria-label="Incluido">✓</span></td><td data-label="Avanzada"><span class="si" aria-label="Incluido">✓</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
+            <tr><th scope="row">Resultados de los últimos 7 días, con lo que se cumplió</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica"><span class="si" aria-label="Incluido">✓</span></td><td data-label="Avanzada"><span class="si" aria-label="Incluido">✓</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
+            <tr><th scope="row">Generador de parlays (3 combinaciones de 5)</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica">Hasta 4 ligas de fútbol</td><td data-label="Avanzada">Todas las ligas de fútbol</td><td data-label="VIP">Todas, de todos los deportes</td></tr>
+            <tr><th scope="row">NBA, NFL, NHL, MLB, LMP y NCAA</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Avanzada"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
+            <tr><th scope="row">Duración</th><td data-label="Prueba">Una vez</td><td data-label="Básica">7 días</td><td data-label="Avanzada">15 días</td><td data-label="VIP">30 días</td></tr>
+            <tr><th scope="row">Precio</th><td data-label="Prueba">Gratis</td><td data-label="Básica">$99 MXN</td><td data-label="Avanzada">$149 MXN</td><td data-label="VIP">$250 MXN</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="pie">
   <div class="container pie__in">
-    <p class="wordmark">Pronósticos de Fútbol</p>
-    <nav aria-label="Pie de página"><a href="#ligas">Ligas</a><a href="#records">Récords</a><a href="#precios">Precios</a><a href="entrar.html">Entrar</a><a href="cuenta.html">Mi cuenta</a></nav>
+    <p class="wordmark" aria-label="PixelPicksMx"><img class="wordmark__iso" src="media/pixelpicks-isotipo.svg" alt="" width="28" height="28"><span class="wordmark__txt">PixelPicks</span><span class="wordmark__mx">MX</span></p>
+    <nav aria-label="Pie de página"><a href="#ligas">Ligas</a><a href="#records">Resultados</a><a href="#precios">Precios</a><a href="entrar.html">Entrar</a><a href="cuenta.html">Mi cuenta</a></nav>
     <p class="pie__legal">Solo mayores de 18. Son probabilidades, no consejo de apuesta.</p>
   </div>
 </footer>

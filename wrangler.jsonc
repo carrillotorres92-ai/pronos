@@ -1,0 +1,11 @@
+{
+  // Worker "webpronos": sirve como archivos estáticos el contenido de dist/ (lo arma herramientas/preparar_publicacion.py).
+  // Publicar: npx.cmd wrangler deploy   (desde la carpeta web)
+  "name": "webpronos",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "none",
+    "html_handling": "auto-trailing-slash"
+  }
+}

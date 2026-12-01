@@ -1,8 +1,8 @@
-// Crea la sesión de pago de Stripe Checkout para el plan elegido (mensual o quincenal).
+﻿// Crea la sesión de pago de Stripe Checkout para el plan elegido (básica, avanzada o VIP).
 // Llamada desde cuenta.html con la sesión del usuario. Devuelve { url } para redirigir.
-import { admin, cors, json, PRECIOS, stripe, urlSitio, usuario } from "../_shared/comun.ts";
+import { admin, cors, json, PRECIOS, stripe, urlSitio, usuario, manejar } from "../_shared/comun.ts";
 
-Deno.serve(async (req) => {
+Deno.serve(manejar(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
 
@@ -11,7 +11,7 @@ Deno.serve(async (req) => {
 
   const { plan } = await req.json().catch(() => ({}));
   const precio = PRECIOS[plan as string];
-  if (!precio) return json({ error: "Plan desconocido. Elige mensual o quincenal." }, 400);
+  if (!precio) return json({ error: "Plan desconocido. Elige básica, avanzada o VIP." }, 400);
 
   const db = admin();
   const st = stripe();
@@ -22,6 +22,15 @@ Deno.serve(async (req) => {
   }
 
   let cliente = fila?.stripe_customer as string | undefined;
+  if (cliente) {
+    // El cliente guardado pudo crearse con otra clave (otra cuenta o modo de Stripe) o haberse borrado:
+    // si Stripe ya no lo encuentra, se crea uno nuevo en lugar de fallar con «No such customer».
+    const existe = await st.customers.retrieve(cliente).then((c) => !(c as { deleted?: boolean }).deleted).catch((e) => {
+      if ((e as { code?: string })?.code === "resource_missing" || /no such customer/i.test((e as Error)?.message ?? "")) return false;
+      throw e;
+    });
+    if (!existe) cliente = undefined;
+  }
   if (!cliente) {
     const c = await st.customers.create({ email: user.email, metadata: { user_id: user.id } });
     cliente = c.id;
@@ -40,4 +49,4 @@ Deno.serve(async (req) => {
     cancel_url: urlSitio("/cuenta.html?pago=cancelado"),
   });
   return json({ url: sesion.url });
-});
+}));

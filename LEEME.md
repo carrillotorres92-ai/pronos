@@ -1,4 +1,4 @@
-﻿# Sitio de suscripción en 8 bits
+# Sitio de suscripción en 8 bits
 
 Sitio propio con cuentas de usuario y suscripción para el dashboard de pronósticos. Los cálculos se siguen haciendo
 en tu PC con Claude Code; el sitio solo muestra los datos a quien tiene un plan activo.
@@ -39,17 +39,18 @@ Las cuentas las creas tú; nunca me pases contraseñas ni llaves secretas por el
 2. SQL Editor > New query > pega todo `supabase/schema.sql` > Run.
 3. Authentication > Providers > Email: activado, con «Confirm email».
 4. Authentication > URL Configuration: Site URL = la dirección de tu sitio (paso 3).
-5. Project Settings > API: copia la **Project URL** y la llave **anon public** a `public/js/config.js`.
-   La llave **service_role** es secreta: va solo en las variables del paso 4, nunca en el sitio.
+5. Project Settings > API: copia la **Project URL** (https://<tu-proyecto>.supabase.co) y la llave **publishable** (`sb_publishable_...`) a `public/js/config.js`.
+   Las llaves **secret** (`sb_secret_...`) y **service_role** son secretas: van solo en las variables del paso 5, nunca en el sitio.
 
 ### 2. Stripe (cobros)
 
 1. Crea la cuenta en stripe.com y verifica tu negocio en México. Antes de activarla, revisa que sus condiciones
    permitan vender pronósticos deportivos; si no, la alternativa es Mercado Pago y hay que adaptar las funciones.
-2. Productos > «Pronósticos de Fútbol» con dos precios recurrentes en MXN:
-   - $149 cada 30 días (intervalo personalizado; el código interno del plan es «mensual»).
-   - $99 cada 15 días (intervalo personalizado; código «quincenal»).
-   Copia el id de cada precio (`price_...`).
+2. Catálogo de productos > «Pronósticos de Fútbol» con tres precios recurrentes en MXN (periodo personalizado en días):
+   - Básica: $50 cada 7 días (código interno `basica`).
+   - Avanzada: $99 cada 15 días (código `avanzada`).
+   - VIP: $150 cada 30 días (código `vip`).
+   Copia el id de cada precio (`price_...`). La prueba gratis (1 parlay) no pasa por Stripe.
 3. Configuración > Portal de clientes: actívalo (cambiar de plan, cancelar, actualizar tarjeta).
 4. Desarrolladores > Webhooks > Añadir destino:
    `https://<tu-proyecto>.supabase.co/functions/v1/stripe-webhook`, con los eventos
@@ -66,19 +67,21 @@ Las cuentas las creas tú; nunca me pases contraseñas ni llaves secretas por el
 
 ### 4. Funciones del servidor
 
-Instala la CLI de Supabase (`npm i -g supabase`), luego, desde la carpeta `web`:
+La CLI de Supabase se usa con `npx` (no se instala con `npm i -g`, Supabase no lo permite). Desde la carpeta `web`:
 
 ```powershell
-supabase login
-supabase link --project-ref <tu-proyecto>
-supabase secrets set SITIO_URL=https://tu-dominio.com STRIPE_SECRET_KEY=sk_test_... STRIPE_WEBHOOK_SECRET=whsec_... STRIPE_PRICE_MENSUAL=price_... STRIPE_PRICE_QUINCENAL=price_...
-supabase functions deploy crear-checkout
-supabase functions deploy portal
-supabase functions deploy prueba-parlay
-supabase functions deploy stripe-webhook --no-verify-jwt
+npx.cmd supabase login
+npx.cmd supabase link --project-ref <tu-proyecto>
+npx.cmd supabase secrets set SITIO_URL=https://tu-dominio.com STRIPE_SECRET_KEY=sk_test_... STRIPE_WEBHOOK_SECRET=whsec_... STRIPE_PRICE_BASICA=price_... STRIPE_PRICE_AVANZADA=price_... STRIPE_PRICE_VIP=price_...
+npx.cmd supabase functions deploy crear-checkout --no-verify-jwt --use-api
+npx.cmd supabase functions deploy portal --no-verify-jwt --use-api
+npx.cmd supabase functions deploy prueba-parlay --no-verify-jwt --use-api
+npx.cmd supabase functions deploy stripe-webhook --no-verify-jwt --use-api
 ```
 
 `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` ya las pone Supabase dentro de las funciones.
+
+Todas van con `--no-verify-jwt`: los proyectos nuevos firman las sesiones con llaves ES256 que la verificación automática de Supabase rechaza. Cada función comprueba la sesión por su cuenta (`auth.getUser`), así que sigue protegida.
 
 ### 5. El puente con Claude Code
 
@@ -100,8 +103,7 @@ de publicar el dashboard de claude.ai. Es un cambio en la tarea programada y nec
 ## Textos del sitio
 
 El sitio no menciona el dashboard ni los horarios de actualización: publicar_web.py quita del análisis las claves que
-hablan de actualizaciones, y la página no muestra la hora de publicación. Precios: «$149 MXN por 30 días», «$99 MXN por
-15 días» y «1 prueba gratis».
+hablan de actualizaciones, y la página no muestra la hora de publicación. Planes: Básica ($50 MXN por 7 días), Avanzada ($99 MXN por 15 días), VIP ($150 MXN por 30 días) y 1 parlay gratis.
 
 ## Reglas que ya trae
 

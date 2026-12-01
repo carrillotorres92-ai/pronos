@@ -1,0 +1,26 @@
+[
+ {
+  "clave": "resultados",
+  "hora_publicar": "2026-11-29T10:00:00-06:00",
+  "texto": "📊 Resultados de ayer · sábado 28-nov\n\n⚽ Fútbol: 41 de 49 aciertos (84%)\n🏀🏒 Otros deportes: 101 de 157 (64%)\nNBA 2/5 · NHL 9/13 · LMP 1/5 · NCAA 89/134\n\nSon mis lecturas de probabilidad, no garantías. +18.",
+  "imagen": "C:\\Users\\cesar\\Documents\\Pronosticos Futbol\\web\\herramientas\\x_diario\\2026-11-29\\resultados.png",
+  "alt": "Resultados del sábado 28 de noviembre: fútbol 41 de 49; otros deportes 101 de 157.",
+  "peso_x": 208
+ },
+ {
+  "clave": "futbol",
+  "hora_publicar": "2026-11-29T10:05:00-06:00",
+  "texto": "⚽ Picks de fútbol · domingo 29-nov\n\n· Rosario Central: más de 0.5 goles 85%\n· Borussia Dortmund: más de 0.5 goles 84%\n· Corinthians o empate 83%\n\nLos 17 en la imagen. Horario del centro de México.\nSon mis lecturas de probabilidad, no garantías. +18.",
+  "imagen": "C:\\Users\\cesar\\Documents\\Pronosticos Futbol\\web\\herramientas\\x_diario\\2026-11-29\\futbol.png",
+  "alt": "Picks de fútbol del domingo 29 de noviembre: mejor pronóstico de 17 partidos con probabilidad y momio justo.",
+  "peso_x": 250
+ },
+ {
+  "clave": "otros",
+  "hora_publicar": "2026-11-29T10:10:00-06:00",
+  "texto": "🏀🏒 Picks de otros deportes · domingo 29-nov\n\n· NCAA femenil: gana Virginia 81%\n· NBA: gana Portland Trail Blazers 80%\n· NCAA varonil: gana Yale 78%\n\nLos 12 en la imagen. Horario del centro de México.\nSon mis lecturas de probabilidad, no garantías. +18.",
+  "imagen": "C:\\Users\\cesar\\Documents\\Pronosticos Futbol\\web\\herramientas\\x_diario\\2026-11-29\\otros.png",
+  "alt": "Picks de otros deportes del domingo 29 de noviembre: 12 juegos con probabilidad y momio justo.",
+  "peso_x": 254
+ }
+]

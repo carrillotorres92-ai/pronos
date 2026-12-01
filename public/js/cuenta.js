@@ -1,11 +1,13 @@
 ﻿import { DEMO, usuario, suscripcion, funcion, salir, pruebaDemo, fechaCorta } from './supa.js';
 import { dibujarParlays } from './parlays.js';
+import { proteger } from './proteger.js';
 
 const $ = (s) => document.querySelector(s);
 const u = await usuario();
 if (!u) { location.replace(`entrar.html?next=cuenta.html${location.hash}`); await new Promise(() => {}); }
 
 $('[data-correo]').textContent = u?.email ?? '';
+proteger(u?.email);
 $('[data-salir]').addEventListener('click', async () => { await salir(); location.href = './'; });
 
 const aviso = (t) => { const a = $('[data-aviso]'); a.textContent = t; a.hidden = !t; };
@@ -13,7 +15,7 @@ const q = new URLSearchParams(location.search);
 if (DEMO) aviso('Modo demo: los pagos y las cuentas todavía no están conectados. Nada se cobra ni se guarda en un servidor.');
 if (q.get('pago') === 'cancelado') aviso('Cancelaste el pago. No se hizo ningún cargo.');
 
-const NOMBRE = { mensual: '30 días', quincenal: '15 días' };
+const NOMBRE = { basica: 'Básica, 7 días (solo fútbol)', avanzada: 'Avanzada, 15 días (solo fútbol)', vip: 'VIP, 30 días (todos los deportes)' };
 const ESTADO = { active: 'Activo', trialing: 'Activo', past_due: 'Pago pendiente', canceled: 'Cancelado', unpaid: 'Sin pago', incomplete: 'Pago incompleto', sin_plan: 'Sin plan', demo: 'Demo' };
 
 async function pintar() {
@@ -22,7 +24,9 @@ async function pintar() {
   $('[data-estado]').textContent = ESTADO[s?.estado] ?? s?.estado ?? 'Sin plan';
   $('[data-vence]').textContent = s?.vence ? new Date(s.vence).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Sin fecha';
   $('[data-activo]').hidden = !s?.activo;
-  $('[data-elegir]').hidden = !!s?.activo && !s?.demo;
+  // con Básica o Avanzada activa se sigue mostrando el VIP para pasar a todos los deportes
+  $('[data-elegir]').hidden = !!s?.activo && !s?.demo && s?.plan === 'vip';
+  if (s?.activo && !s?.demo && s?.plan !== 'vip') document.querySelectorAll('[data-cart]').forEach((c) => { c.hidden = c.dataset.cart !== 'vip'; });
   return s;
 }
 let s = await pintar();
@@ -56,10 +60,10 @@ $('[data-portal]').addEventListener('click', async (ev) => {
 // prueba gratis
 $('[data-prueba]').addEventListener('click', async (ev) => {
   const b = ev.currentTarget, ayuda = $('[data-prueba-ayuda]');
-  b.disabled = true; b.setAttribute('aria-busy', 'true'); ayuda.textContent = 'Cargando tus parlays…';
+  b.disabled = true; b.setAttribute('aria-busy', 'true'); ayuda.textContent = 'Cargando tu parlay…';
   try {
     const r = DEMO ? await pruebaDemo() : await funcion('prueba-parlay');
-    ayuda.textContent = r.ya_usada ? `Ya usaste tu prueba: estas son tus combinaciones del ${fechaCorta(r.fecha)}.` : `Tus 3 parlays del ${fechaCorta(r.fecha)}. Solo se entregan una vez.`;
+    ayuda.textContent = r.ya_usada ? `Ya usaste tu prueba: este es tu parlay del ${fechaCorta(r.fecha)}.` : `Tu parlay gratis del ${fechaCorta(r.fecha)}. Solo se entrega una vez.`;
     dibujarParlays($('[data-parlays]'), r.parlays);
   } catch (e) { ayuda.textContent = e.message; }
   finally { b.disabled = false; b.setAttribute('aria-busy', 'false'); }

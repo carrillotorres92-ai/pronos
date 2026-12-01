@@ -49,7 +49,13 @@ const traducir = (e) => {
   if (/Invalid login/i.test(m)) return 'Correo o contraseña incorrectos.';
   if (/Email not confirmed/i.test(m)) return 'Confirma tu correo con el enlace que te enviamos.';
   if (/already registered/i.test(m)) return 'Ese correo ya tiene cuenta. Entra con tu contraseña.';
-  return 'No se pudo completar. Inténtalo en un minuto.';
+  if (/rate limit|too many|security purposes/i.test(m)) return 'Demasiados intentos o correos enviados en poco tiempo. Espera una hora e inténtalo de nuevo.';
+  if (/sending (confirmation|recovery|magic)|error sending/i.test(m)) return 'No se pudo enviar el correo de confirmación. Revisa la configuración de correo del proyecto.';
+  if (/password/i.test(m)) return `La contraseña no cumple las reglas: ${m}`;
+  if (/signups not allowed|signup.*disabled/i.test(m)) return 'El registro de cuentas nuevas está desactivado.';
+  if (/Failed to fetch|NetworkError/i.test(m)) return 'No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.';
+  console.error('Supabase auth:', e);
+  return `No se pudo completar (${m}). Inténtalo en un minuto.`;
 };
 
 document.getElementById('f-entrar').addEventListener('submit', async (ev) => {
@@ -67,7 +73,8 @@ document.getElementById('f-crear').addEventListener('submit', async (ev) => {
   ocupado(f, true);
   try {
     const d = await registrar(f.email.value.trim(), f.password.value);
-    if (d.session) await ir();
+    if (d.user && Array.isArray(d.user.identities) && d.user.identities.length === 0) mensaje(f, 'Ese correo ya tiene cuenta. Entra con tu contraseña o usa «Olvidé mi contraseña».', true);
+    else if (d.session) await ir();
     else mensaje(f, `Te mandamos un correo a ${f.email.value.trim()}. Abre el enlace para confirmar tu cuenta.`);
   } catch (e) { mensaje(f, traducir(e), true); }
   finally { ocupado(f, false); }

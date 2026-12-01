@@ -1,4 +1,4 @@
-﻿"""Puente entre Claude Code y el sitio de suscripción.
+"""Puente entre Claude Code y el sitio de suscripción.
 
 Lee lo que ya genera la skill futbol-predictor (datos/dashboard/*.json), arma archivos ligeros para la web,
 calcula los 3 parlays del día (riesgo bajo, medio y alto) y:
@@ -13,7 +13,7 @@ calcula los 3 parlays del día (riesgo bajo, medio y alto) y:
 Uso:  python publicar_web.py --demo
       python publicar_web.py --subir
 """
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -24,10 +24,11 @@ DEMO = WEB / "public" / "datos-demo"
 MX = ZoneInfo("America/Mexico_City")
 DIAS = 7  # horizonte de partidos que se publican
 GRUPOS = {"Resultado", "Doble oportunidad", "Goles", "Ambos marcan", "Goles por equipo", "Hándicap",
-          "Empate no válido", "Córners", "Tiros a puerta", "Amarillas", "1er tiempo"}
+          "Empate no válido", "Córners", "Córners por equipo", "Tiros a puerta", "Amarillas", "1er tiempo", "2º tiempo"}
 CAMPOS_PARTIDO = ["id", "liga", "jornada", "fecha", "hora", "local", "visitante", "p_local_aj", "p_empate_aj",
                   "p_visita_aj", "solo_modelo", "cuota_local", "cuota_empate", "cuota_visita", "goles_local",
-                  "goles_visita", "over_2_5", "ambos_marcan", "cor_local", "cor_visita", "nota", "clasico"]
+                  "goles_visita", "over_2_5", "ambos_marcan", "cor_local", "cor_visita", "nota", "clasico", "clave"]
+CASAS = ("caliente", "playdoit")  # 27-nov-2026: momios de referencia (casas.py los guarda en casas_cache.json)
 LIGAS_PRINCIPALES = {"Liga MX", "LaLiga", "Premier League", "Serie A", "Bundesliga", "Ligue 1", "Champions League"}
 
 
@@ -51,15 +52,19 @@ def redondear(v):
     return round(v, 4) if isinstance(v, float) else v
 
 
-def armar_parlay(nombre, riesgo, candidatas, n=5):
+def armar_parlay(nombre, riesgo, candidatas, n=5, detalle=None):
     usados, legs = set(), []
     for s in candidatas:
         if s["id"] in usados:
             continue
         usados.add(s["id"])
-        legs.append({"partido": s["partido"], "liga": s["liga"], "fecha": s["fecha"], "hora": s["hora"],
-                     "seleccion": s["mercado"], "prob": round(s["prob"], 4), "momio_justo": round(1 / s["prob"], 2),
-                     "cuota": s.get("cuota")})
+        leg = {"partido": s["partido"], "liga": s["liga"], "fecha": s["fecha"], "hora": s["hora"],
+               "seleccion": s["mercado"], "prob": round(s["prob"], 4), "momio_justo": round(1 / s["prob"], 2),
+               "cuota": s.get("cuota"), "grupo": s.get("grupo")}
+        leg.update({k: s[k] for k in CASAS if s.get(k)})  # momios de referencia de Caliente y Playdoit
+        if detalle:  # 26-nov-2026: cajas por encuentro (resultado, goles, córners, tarjetas…) y una línea de lectura
+            leg.update(detalle(s))
+        legs.append(leg)
         if len(legs) == n:
             break
     if len(legs) < 3:
@@ -70,33 +75,439 @@ def armar_parlay(nombre, riesgo, candidatas, n=5):
     return {"nombre": nombre, "riesgo": riesgo, "selecciones": legs, "prob": round(p, 4), "momio_justo": round(1 / p, 2)}
 
 
-def parlays(mercados, ids_validos, t):
+# Mercados que entran a los parlays: todos los que se pueden apostar suelto y tienen lectura clara.
+# Fuera: marcador exacto y descanso/final (probabilidades muy bajas) y empate no válido (no es un parlay común).
+GRUPOS_PARLAY = {"Resultado", "Doble oportunidad", "Goles", "Ambos marcan", "Goles por equipo", "Hándicap",
+                 "Córners", "Córners por equipo", "Tiros a puerta", "Amarillas", "1er tiempo", "2º tiempo", "Jugadores"}
+BANDAS = {"bajo": (0.78, 0.93), "medio": (0.62, 0.78), "alto": (0.48, 0.62)}
+MAX_POR_GRUPO = 2  # para que cada combinación mezcle tipos de mercado
+
+
+def tipo_jugador(mercado):
+    """'X: 1 o más tiros a puerta (si es titular)' -> '1 o más tiros a puerta'; 'X anota (...)' -> 'anota'."""
+    texto = mercado.split(" (")[0]
+    return texto.split(": ", 1)[1] if ": " in texto else "anota"
+
+
+def puntaje(m, base_jugador):
+    """Misma regla del «Mejor pronóstico»: primero las que superan a lo normal por 3+ puntos, luego 2p − típico."""
+    v = ventaja(m, base_jugador)
+    return (v >= VENTAJA_MIN, 2 * m["prob"] - (m["prob"] - v))
+
+
+def ventaja(m, base_jugador):
+    """Cuánto ve el modelo por encima de lo normal: prob del partido menos la tasa base de la liga.
+    Los mercados de jugador no traen base; se comparan contra el promedio de ese mismo mercado."""
+    base = m.get("base")
+    if base is None:
+        base = base_jugador.get(tipo_jugador(m["mercado"]), m["prob"])
+    return m["prob"] - base
+
+
+def parlays(mercados, ids_validos, t, grupos=GRUPOS_PARLAY, principales=LIGAS_PRINCIPALES, detalle=None):
     """Tres combinaciones de 5 selecciones, una por partido, de lo que empieza en las próximas 36 horas.
-    Prefiere las ligas principales. Bajo: doble oportunidad del favorito (≥ 80%). Medio: gana el favorito (60–85%).
-    Alto: gana el favorito en partidos parejos (45–62%)."""
+    En cada partido se toma la mejor opción pronosticada de cualquier mercado (resultado, goles, tarjetas,
+    córners, tiros, jugadores...): la de mayor ventaja del modelo sobre la tasa normal, dentro de la banda
+    de probabilidad del nivel. Prefiere las ligas principales y no repite más de 2 veces el mismo tipo."""
     limite = t + timedelta(hours=36)
-    cerca = [m for m in mercados if m["id"] in ids_validos
+    LIGAS_PRINCIPALES_ = principales
+    cerca = [m for m in mercados if m["id"] in ids_validos and m["grupo"] in grupos
              and datetime.fromisoformat(f"{m['fecha']}T{m.get('hora') or '23:59'}").replace(tzinfo=MX) <= limite]
-    orden = lambda s: (s["liga"] not in LIGAS_PRINCIPALES, -s["prob"])
-    gana = [m for m in cerca if m["grupo"] == "Resultado" and m["mercado"].startswith("Gana ")]
-    doble = [m for m in cerca if m["grupo"] == "Doble oportunidad" and m["mercado"].endswith(" o empate")]
-    out = [
-        armar_parlay("Riesgo bajo", "bajo", sorted([m for m in doble if m["prob"] >= 0.80], key=orden)),
-        armar_parlay("Riesgo medio", "medio", sorted([m for m in gana if 0.60 <= m["prob"] <= 0.85], key=orden)),
-        armar_parlay("Riesgo alto", "alto", sorted([m for m in gana if 0.45 <= m["prob"] < 0.62], key=orden)),
-    ]
+    suma = {}
+    for m in mercados:
+        if m["grupo"] == "Jugadores":
+            s = suma.setdefault(tipo_jugador(m["mercado"]), [0.0, 0])
+            s[0] += m["prob"]; s[1] += 1
+    base_jugador = {k: v[0] / v[1] for k, v in suma.items()}
+
+    out = []
+    for riesgo, (lo, hi) in BANDAS.items():
+        mejor = {}  # por partido: candidatas ordenadas de mejor a peor
+        for m in cerca:
+            if lo <= m["prob"] < hi:
+                mejor.setdefault(m["id"], []).append(m)
+        # 26-nov-2026 (a pedido del usuario): las 5 MEJORES selecciones del nivel, con la regla del «Mejor pronóstico»;
+        # la liga ya no da preferencia, solo desempata
+        for v in mejor.values():
+            v.sort(key=lambda m: puntaje(m, base_jugador), reverse=True)
+        partidos = sorted(mejor.values(), key=lambda v: (puntaje(v[0], base_jugador), v[0]["liga"] in LIGAS_PRINCIPALES_),
+                          reverse=True)
+        elegidas, por_grupo = [], {}
+        for v in partidos:
+            for m in v:  # la mejor de ese partido cuyo tipo aún no se repite demasiado
+                if por_grupo.get(m["grupo"], 0) < MAX_POR_GRUPO:
+                    elegidas.append(m)
+                    por_grupo[m["grupo"]] = por_grupo.get(m["grupo"], 0) + 1
+                    break
+            if len(elegidas) == 5:
+                break
+        out.append(armar_parlay(f"Riesgo {riesgo}", riesgo, elegidas, detalle=detalle))
     return [x for x in out if x]
+
+
+CAJAS_FUTBOL = [("Resultado", {"Resultado", "Doble oportunidad"}), ("Goles", {"Goles", "Goles por equipo", "Ambos marcan"}),
+                ("Córners", {"Córners", "Córners por equipo"}), ("Tarjetas", {"Amarillas"})]
+CAJAS_USA = [("Ganador", {"Ganador"}), ("Hándicap", {"Hándicap"}), ("Total", {"Total de puntos", "Total de goles"}),
+             ("Por equipo", {"Puntos por equipo"})]
+
+
+def _mejor_caja(ms, grupos, evitar):
+    """La selección de mejor puntaje (55–93%) de esos grupos en el partido, sin repetir la principal."""
+    c = [m for m in ms if m["grupo"] in grupos and m.get("base") is not None and 0.55 <= m["prob"] <= 0.93
+         and m["mercado"] != evitar and not m["mercado"].startswith("Total de goles")]
+    if not c:
+        return None
+    m = max(c, key=lambda m: (m["prob"] - m["base"] >= VENTAJA_MIN, 2 * m["prob"] - m["base"]))
+    return [m["mercado"], round(m["prob"], 4)]
+
+
+def hacer_detalle(mercados, cajas, lectura):
+    """Función para armar_parlay: cuatro cajas por encuentro y una línea de lectura."""
+    por_id = {}
+    for m in mercados:
+        por_id.setdefault(m["id"], []).append(m)
+
+    def f(s):
+        ms = por_id.get(s["id"], [])
+        out = []
+        for titulo, grupos in cajas:
+            b = _mejor_caja(ms, grupos, s["mercado"])
+            if b:
+                out.append([titulo, *b])
+        return {"cajas": out, "nota": lectura(s)}
+    return f
+
+
+def _corta(t, n=150):
+    t = " ".join(str(t or "").split())
+    return t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0] + "…"
+
+
+CAMPOS_JUGADOR = ["id", "equipo", "lado", "jugador", "posicion", "duda", "baja", "p_titular", "tiros_puerta", "p_tiro_puerta",
+                  "p_2_tiros_puerta", "p_anota", "atajadas", "p_atajadas_mas_2_5", "p_atajadas_mas_3_5"]
+CLUBES_GRANDES = {"Real Madrid", "Barcelona", "Atlético de Madrid", "Manchester City", "Manchester United", "Liverpool",
+                  "Arsenal", "Chelsea", "Tottenham", "Bayern Múnich", "Borussia Dortmund", "Paris Saint-Germain", "PSG",
+                  "Juventus", "Inter de Milán", "AC Milan", "Milan", "Napoli", "Roma", "Club America", "América",
+                  "Chivas", "Cruz Azul", "Tigres UANL", "Monterrey", "Pumas UNAM", "Benfica", "Porto", "Ajax",
+                  "Inter Miami", "Al-Nassr", "Al-Hilal", "Flamengo", "Boca Juniors", "River Plate"}
+
+
+def equipos(partido):
+    a, _, b = partido.partition(" – ")
+    return a.strip(), b.strip()
+
+
+def resultado_corto(r):
+    """Fila de resultados para el sitio: lo que daba el modelo, lo que pasó y si se cumplió la recomendación."""
+    loc, vis = equipos(r["partido"])
+    nombre = {"Local": loc, "Visitante": vis, "Empate": "Empate"}
+    fav = nombre.get(r.get("favorito"), r.get("favorito"))
+    return {"partido_id": r.get("partido_id"), "fecha": r["fecha"], "liga": r["liga"], "partido": r["partido"], "local": loc, "visitante": vis,
+            "marcador": r.get("marcador"), "p_local": r.get("p_local"), "p_empate": r.get("p_empate"),
+            "p_visita": r.get("p_visita"), "resultado": r.get("resultado"), "real": nombre.get(r.get("resultado")),
+            "favorito": fav, "p_favorito": r.get("p_favorito"), "acierto": r.get("acierto"),
+            "recomendacion": r.get("recomendacion"), "p_recomendacion": r.get("p_recomendacion"),
+            "recomendacion_ok": r.get("recomendacion_ok")}
+
+
+HIST_DIA = WEB / "herramientas" / "historial_dia_futbol.json"  # anotadores previstos y reales de cada día
+
+
+def _num(v, d=1):
+    return None if v is None or v != v else round(float(v), d)
+
+
+def detalle_futbol(r, dia, hist, R):
+    """Lo que el modelo esperaba y lo que pasó en cada estadística, los anotadores y los pronósticos
+    publicados antes del partido (≥ 60%), cada uno con su ✓ o ✗."""
+    from liquidar import liquidar
+    d = {"goles": [_num(r.get("goles_esperados")), r.get("goles")],
+         "amarillas": [_num(r.get("ama_esperado")), _num(r.get("ama_real"), 0)],
+         "tiros_puerta": [_num(r.get("tap_esperado")), _num(r.get("tap_real"), 0)],
+         "corners": [_num(r.get("cor_esperado")), _num(r.get("cor_real"), 0)],
+         "p_mas_2_5": r.get("p_mas_2_5"), "mas_2_5": r.get("mas_2_5"), "p_ambos": r.get("p_ambos"), "ambos": r.get("ambos")}
+    if dia:
+        d["anotadores_previstos"] = dia.get("anotadores_previstos")
+        d["anotadores_reales"] = dia.get("anotadores_reales")
+    h = hist.get(r["partido_id"])
+    if isinstance(h, dict):
+        picks = []
+        for s in h["sel"]:
+            est = liquidar({"dep": "futbol", "partido_id": r["partido_id"], "local": h["local"], "visitante": h["visitante"],
+                            "grupo": s["grupo"], "mercado": s["mercado"]}, R)
+            if est in ("acierto", "fallo"):
+                picks.append({"grupo": s["grupo"], "mercado": s["mercado"], "prob": s["prob"], "ok": est == "acierto"})
+        d["pronosticos"] = picks
+    return d
+
+
+def semana_resultados(t):
+    """Partidos ya evaluados de los últimos 7 días (hoy incluido), del más reciente al más viejo."""
+    desde = (t.date() - timedelta(days=7)).isoformat()
+    # historial de «día anterior» (dia.json solo trae ayer): anotadores previstos y reales
+    dias = {r["id"]: r for r in (json.loads(HIST_DIA.read_text(encoding="utf-8")) if HIST_DIA.exists() else [])}
+    for r in leer("dia.json") if (DASH / "dia.json").exists() else []:
+        dias[r["id"]] = {k: r.get(k) for k in ("id", "fecha", "anotadores_previstos", "anotadores_reales")}
+    dias = {k: v for k, v in dias.items() if (v.get("fecha") or "") >= desde}
+    HIST_DIA.write_text(json.dumps(list(dias.values()), ensure_ascii=False), encoding="utf-8")
+    hist = json.loads((WEB / "herramientas" / "historial_mercados.json").read_text(encoding="utf-8")) \
+        if (WEB / "herramientas" / "historial_mercados.json").exists() else {}
+    from liquidar import Reales
+    R = Reales()
+    # dia.json usa la fecha del Reino Unido en el id; evaluados, desde el 24-nov-2026, la local: se cruzan por
+    # liga|local|visitante + la fecha local que dia.json guarda en "fecha"
+    por_local = {k.rsplit("|", 1)[0] + "|" + (v.get("fecha") or ""): v for k, v in dias.items()}
+    from liquidar import liquidar
+    hmejor = json.loads(HIST_MEJOR.read_text(encoding="utf-8")) if HIST_MEJOR.exists() else {}
+    filas = []
+    for r in leer("evaluados.json"):
+        if r.get("fecha", "") < desde:
+            continue
+        f = resultado_corto(r)
+        # pronóstico principal (24-nov-2026): el «Mejor pronóstico» que se publicó en Partidos; los partidos de
+        # antes de que existiera se califican con la recomendación del modelo
+        mj = hmejor.get(r["partido_id"])
+        if mj:
+            est = liquidar({"dep": "futbol", "partido_id": r["partido_id"], **mj}, R)
+            f["principal"] = {"mercado": mj["mercado"], "prob": mj["prob"], "estado": est, "tipo": "mejor"}
+        elif r.get("recomendacion"):
+            ok = r.get("recomendacion_ok")
+            f["principal"] = {"mercado": r["recomendacion"], "prob": r.get("p_recomendacion"), "tipo": "modelo",
+                              "estado": "pendiente" if ok is None else "acierto" if ok else "fallo"}
+        f["detalle"] = detalle_futbol(r, dias.get(r["partido_id"]) or por_local.get(r["partido_id"]), hist, R)
+        filas.append(f)
+    filas.sort(key=lambda r: (r["fecha"], r["liga"] in LIGAS_PRINCIPALES, r["p_favorito"] or 0), reverse=True)
+    return filas
+
+
+def portada(semana, t):
+    """Lo público de la portada: el resultado emblemático del día anterior y la tabla de récords.
+    Emblemático: liga principal y club grande primero, luego que la recomendación se haya cumplido."""
+    hoy = t.date().isoformat()
+    previos = [r for r in semana if r["fecha"] < hoy]
+    if not previos:
+        return None
+    dia = max(r["fecha"] for r in previos)
+    del_dia = [r for r in previos if r["fecha"] == dia]
+    grande = lambda r: r["local"] in CLUBES_GRANDES or r["visitante"] in CLUBES_GRANDES
+    peso = lambda r: (r["liga"] in LIGAS_PRINCIPALES) * 2 + grande(r) * 3 + (r["recomendacion_ok"] or 0) + (r["p_favorito"] or 0)
+    emblema = max(del_dia, key=peso)
+    destacados = sorted(del_dia, key=peso, reverse=True)[:3]  # la cintilla de la portada
+    # tabla de récords: 10 pronósticos que se cumplieron, de tipos variados (resultado, goles, tarjetas, tiros, jugadores)
+    from aciertos import aciertos
+    return {"dia": dia, "emblematico": emblema, "destacados": destacados, "aciertos": aciertos(t, LIGAS_PRINCIPALES, n=10)}
+
+
+# ---------------------------------------------------------------- NBA, NFL, NHL, MLB, LMP y NCAA (solo plan VIP)
+# Salen de deportes/dashboard_datos (skill deportes-predictor). Se suben a datos/usa/, que solo lee el plan VIP.
+USA = Path(os.environ.get("DEPORTES_DIR", r"C:\Users\cesar\Documents\Pronosticos Futbol\deportes\dashboard_datos"))
+HIST_USA = WEB / "herramientas" / "historial_usa.json"  # resultados de días anteriores (dia.json solo trae ayer)
+LIGAS_USA_PRINCIPALES = {"NBA", "NFL", "NHL", "MLB", "LMP"}
+GRUPOS_PARLAY_USA = {"Ganador", "Hándicap", "Total de puntos", "Total de goles", "Puntos por equipo"}
+CAMPOS_JUEGO = ["id", "liga", "fecha", "hora", "local", "visitante", "p_local", "p_visita", "pts_local", "pts_visita",
+                "total", "linea_justa", "total_justo", "momio_justo_local", "momio_justo_visita", "favorito", "p_favorito",
+                "contexto", "spread", "total_mercado", "ml_local", "ml_visita", "esc1_marcador", "esc1_prob",
+                "p_holgado", "p_cerrado", "rec_mercado", "rec_prob"]
+CAMPOS_RES_USA = ["id", "liga", "fecha", "partido", "local", "visitante", "marcador", "ganador_previsto",
+                  "prob_ganador_previsto", "ganador_real", "acierto_ganador", "rec_mercado", "rec_prob", "rec_acierto",
+                  "total_previsto", "total_real", "margen_previsto", "margen_real", "ats_pick", "ats_acierto"]
+
+
+def leer_usa(nombre, defecto=None):
+    p = USA / nombre
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else defecto
+
+
+def local_mx(inicio):
+    """'2026-11-22T20:30Z' -> ('2026-11-22', '14:30') en hora de la Ciudad de México."""
+    d = datetime.fromisoformat(inicio.replace("Z", "+00:00")).astimezone(MX)
+    return d.date().isoformat(), d.strftime("%H:%M")
+
+
+def resultados_usa(t):
+    """Últimos 7 días: junta lo guardado con dia.json (ayer) y semana.json (semana anterior)."""
+    hist = {r["id"]: r for r in (json.loads(HIST_USA.read_text(encoding="utf-8")) if HIST_USA.exists() else [])}
+    for r in (leer_usa("semana.json", []) or []) + (leer_usa("dia.json", []) or []):
+        hist[r["id"]] = {k: r.get(k) for k in CAMPOS_RES_USA}
+    desde = (t.date() - timedelta(days=8)).isoformat()
+    filas = sorted((r for r in hist.values() if r["fecha"] >= desde), key=lambda r: (r["fecha"], r["liga"]), reverse=True)
+    HIST_USA.write_text(json.dumps(filas, ensure_ascii=False), encoding="utf-8")
+    hasta = (t.date() - timedelta(days=7)).isoformat()
+    return [r for r in filas if r["fecha"] >= hasta]
+
+
+def construir_usa(t):
+    if not (USA / "juegos.json").exists():
+        print(f"(sin datos de NBA/NFL en {USA}: se omiten)")
+        return {}
+    juegos = []
+    for j in leer_usa("juegos.json"):
+        if j.get("inicio"):
+            j = {**j}
+            j["fecha"], j["hora"] = local_mx(j["inicio"])
+        if por_jugar(j, t):
+            juegos.append({k: redondear(j.get(k)) for k in CAMPOS_JUEGO})
+    juegos.sort(key=lambda j: (j["fecha"], j["hora"] or ""))
+    por_id = {j["id"]: j for j in juegos}
+    mercados = []
+    for m in leer_usa("mercados.json", []):
+        j = por_id.get(m["id"])
+        if not j:
+            continue
+        mercados.append({"id": m["id"], "liga": j["liga"], "fecha": j["fecha"], "hora": j["hora"],
+                         "partido": f"{j['visitante']} @ {j['local']}", "grupo": m["grupo"], "mercado": m["mercado"],
+                         "prob": redondear(m["prob"]), "base": redondear(m.get("base")),
+                         "cuota_justa": redondear(m.get("cuota_justa")), "cuota": m.get("cuota")})
+    _ana_u = {r.get("id"): r for r in leer_usa("analisis.json", []) if r.get("tipo") == "partido"}
+
+    def _lectura_u(s):
+        a = _ana_u.get(s["id"], {})
+        if a.get("titular"):
+            return _corta(a["titular"])
+        j = por_id.get(s["id"], {})
+        return f"Marcador esperado {j.get('pts_local')} a {j.get('pts_visita')}." if j.get("pts_local") is not None else ""
+    pls = parlays(mercados, set(por_id), t, GRUPOS_PARLAY_USA, LIGAS_USA_PRINCIPALES,
+                  detalle=hacer_detalle(mercados, CAJAS_USA, _lectura_u))
+    hoy = t.date().isoformat()
+    analisis = [r for r in leer_usa("analisis.json", []) if r.get("tipo") == "clave"
+                or (r.get("id") in por_id and r.get("fecha", hoy) >= hoy)]
+    for r in analisis:  # sin textos sobre cuándo se escribió: el sitio no habla de horarios
+        if r.get("tipo") == "clave" and r.get("titulo") == "Cómo leerlo":
+            r["texto"] = "Tabla, racha, descanso, enfrentamientos previos, el modelo y las bajas del reporte de ESPN. Las bajas cambian hasta poco antes del juego. Son probabilidades, no consejos de apuesta."
+    # fecha de las noticias (24-nov-2026, a pedido del usuario): solo el día, nunca la hora
+    fa = USA / "analisis.json"
+    if fa.exists():
+        d = datetime.fromtimestamp(fa.stat().st_mtime)
+        mes = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"][d.month - 1]
+        revisado = f"{d.day} {mes} {d.year}"
+        for r in analisis:
+            if r.get("tipo") != "clave":
+                r["revisado"] = revisado
+    return {
+        "usa/juegos.json": juegos,
+        "usa/mercados.json": [{k: v for k, v in m.items() if k not in ("liga", "fecha", "hora", "partido")} for m in mercados],
+        "usa/parlays.json": {"fecha": hoy, "parlays": pls},
+        "usa/analisis.json": analisis,
+        "usa/resultados.json": resultados_usa(t),
+        "usa/fiabilidad.json": leer_usa("fiabilidad.json", []),
+        "usa/posiciones.json": [{k: v for k, v in r.items() if k not in ("clave", "abr")} for r in leer_usa("posiciones.json", [])],
+    }
+
+
+# «Mejor pronóstico» de la tabla de Partidos (24-nov-2026). Candidatos: resultado, doble oportunidad, goles, goles por
+# equipo, ambos marcan, tiros a puerta, córners, amarillas y tiros a puerta por jugador, entre 55% y 85%. Gana el de
+# mayor prob + (prob − frecuencia de la liga), prefiriendo los que superan a la liga por 3+ puntos: en el
+# walk-forward de 2025-26 (backtest_dump/mercados_*.csv, mercados de totales) acertó 75% con +8.6 puntos sobre la
+# frecuencia de la liga, contra 67% del criterio de solo ventaja; todos esos grupos salen calibrados (±1 punto). Jugadores: solo «1 o más tiros a puerta», titular probable ≥ 80%, y la frecuencia
+# real de su posición (evaluacion_jugadores.json) como base.
+GRUPOS_MEJOR = {"Resultado", "Doble oportunidad", "Goles", "Goles por equipo", "Ambos marcan", "Tiros a puerta",
+                "Córners", "Amarillas", "Hándicap", "1er tiempo", "2º tiempo", "Córners por equipo"}  # 25-nov-2026: + hándicap y mitades (pedido del usuario)
+MEJOR_MIN, MEJOR_MAX, TITULAR_MIN, VENTAJA_MIN = 0.55, 0.85, 0.8, 0.03
+
+
+def mejor_pronostico(mercados, ids, jugadores):
+    base_pos = {r["posicion"]: r["tiro_puerta"] for r in leer("evaluacion_jugadores.json")
+                if r.get("tiro_puerta") is not None and r["posicion"] not in ("Todas", "Portero")} \
+        if (DASH / "evaluacion_jugadores.json").exists() else {}
+    jug = {str(j.get("jid")): j for j in jugadores}
+    mejor = {}
+    for m in mercados:
+        if m["id"] not in ids or not (MEJOR_MIN <= m["prob"] <= MEJOR_MAX):
+            continue
+        base = m.get("base")
+        if m["grupo"] == "Jugadores":
+            # sel = "<id>|j:<pid>:<código>"; solo 1+ tiros a puerta
+            if not m["mercado"].endswith("1 o más tiros a puerta (si es titular)"):
+                continue
+            pid = m["sel"].split("|j:")[1].split(":")[0]
+            j = jug.get(f"{m['id']}|{pid}")
+            if not j or (j.get("p_titular") or 0) < TITULAR_MIN or j.get("posicion") not in base_pos:
+                continue
+            base = base_pos[j["posicion"]]
+        elif m["grupo"] not in GRUPOS_MEJOR or base is None:
+            continue
+        # primero los que superan a la liga por 3+ puntos (75% de acierto y +8.6 sobre la base en el backtest)
+        s = (m["prob"] - base >= VENTAJA_MIN, 2 * m["prob"] - base)
+        if m["id"] not in mejor or s > mejor[m["id"]][0]:
+            mejor[m["id"]] = (s, m)
+    return {k: v[1] for k, v in mejor.items()}
+
+
+HIST_MEJOR = WEB / "herramientas" / "historial_mejor.json"  # «Mejor pronóstico» publicado antes de cada partido
+
+
+def guardar_mejor(partidos, mejor, t):
+    """Guarda el «Mejor pronóstico» de cada partido por jugar con la clave de evaluados (liga|local|visitante|fecha);
+    la última publicación antes del inicio es la que cuenta en Resultados. Conserva 14 días."""
+    hist = json.loads(HIST_MEJOR.read_text(encoding="utf-8")) if HIST_MEJOR.exists() else {}
+    for p in partidos:
+        m = mejor.get(p["id"])
+        if not m or not p.get("clave"):
+            continue
+        if p.get("hora"):  # nunca reescribir después del inicio
+            ini = datetime.fromisoformat(f"{p['fecha']}T{p['hora']}").replace(tzinfo=MX)
+            if ini <= t:
+                continue
+        x = {"local": p["local"], "visitante": p["visitante"], "grupo": m["grupo"], "mercado": m["mercado"],
+             "prob": round(m["prob"], 4)}
+        if m["grupo"] == "Jugadores":
+            x["pid"] = m["sel"].split("|j:")[1].split(":")[0]
+        hist[f"{p['clave']}|{p['fecha']}"] = x
+    desde = (t.date() - timedelta(days=14)).isoformat()
+    hist = {k: v for k, v in hist.items() if k[-10:] >= desde}
+    HIST_MEJOR.write_text(json.dumps(hist, ensure_ascii=False), encoding="utf-8")
 
 
 def construir():
     t = ahora()
     partidos = [r for r in leer("partidos.json") if por_jugar(r, t)]
     ids = {r["id"] for r in partidos}
-    partidos = [{k: redondear(r.get(k)) for k in CAMPOS_PARTIDO} for r in sorted(partidos, key=lambda r: (r["fecha"], r["hora"] or ""))]
+    jugadores = [{**{k: redondear(j.get(k)) for k in CAMPOS_JUGADOR}, "pid": str(j.get("jid", "")).split("|")[-1]}
+                 for j in leer("jugadores.json") if j["id"] in ids]
     mercados_todos = leer("mercados.json")
-    mercados = [{k: redondear(m.get(k)) for k in ("id", "grupo", "mercado", "prob", "cuota_justa", "cuota")}
+    try:
+        from casas import leer_cache
+        momios = leer_cache()
+    except Exception as ex:
+        print(f"(sin momios de Caliente/Playdoit: {ex})")
+        momios = {}
+    for m in mercados_todos:
+        for k, v in momios.get(m.get("sel"), {}).items():
+            if k in CASAS:
+                m[k] = v
+    mejor = mejor_pronostico(mercados_todos, ids, leer("jugadores.json"))
+    guardar_mejor(partidos, mejor, t)  # antes de armar Resultados, que lo liquida
+    semana = semana_resultados(t)
+    partidos = [{k: redondear(r.get(k)) for k in CAMPOS_PARTIDO} for r in sorted(partidos, key=lambda r: (r["fecha"], r["hora"] or ""))]
+    for r in partidos:
+        m = mejor.get(r["id"])
+        if m:
+            r["recomendacion"], r["p_recomendacion"] = m["mercado"], round(m["prob"], 4)
+            r.update({f"rec_{k}": m[k] for k in CASAS if m.get(k)})
+    try:  # guarda amarillas, tiros, córners y goles antes del partido para liquidarlos en la tabla de récords
+        from aciertos import guardar_previas
+        guardar_previas(leer("partidos.json"), mercados_todos, t)
+    except Exception as ex:
+        print(f"(no se guardaron los pronósticos previos: {ex})")
+    mercados = [{**{k: redondear(m.get(k)) for k in ("id", "grupo", "mercado", "prob", "base", "cuota_justa", "cuota")},
+                 **{k: m[k] for k in CASAS if m.get(k)}}
                 for m in mercados_todos if m["id"] in ids and m["grupo"] in GRUPOS]
-    pls = parlays(mercados_todos, ids, t)
+    _ana = {(a.get("liga"), a.get("local"), a.get("visitante")): a for a in (leer("analisis.json") if (DASH / "analisis.json").exists() else [])
+            if a.get("tipo") in ("partido", "previa")}
+    _par = {p["id"]: p for p in leer("partidos.json")}
+
+    def _lectura(s):
+        p = _par.get(s["id"], {})
+        a = _ana.get((p.get("liga"), p.get("local"), p.get("visitante")), {})
+        if a.get("titular"):
+            return _corta(a["titular"])
+        if p.get("goles_local") is not None:
+            return f"El modelo espera {p['goles_local']:.1f} goles de {p['local']} y {p['goles_visita']:.1f} de {p['visitante']}."
+        return ""
+    # picks de jugador en los parlays: solo con titularidad probable de 80% o más (como el «Mejor pronóstico»)
+    _tit = {str(j.get("jid")): (j.get("p_titular") or 0) for j in leer("jugadores.json")}
+    _ok = lambda m: m["grupo"] != "Jugadores" or _tit.get(m["id"] + "|" + m["sel"].split("|j:")[1].split(":")[0], 0) >= TITULAR_MIN
+    pls = parlays([m for m in mercados_todos if _ok(m)], ids, t, detalle=hacer_detalle(mercados_todos, CAJAS_FUTBOL, _lectura))
     hoy = t.date().isoformat()
     meta = {"actualizado": t.isoformat(timespec="minutes"), "partidos": len(partidos), "desde": hoy}
     archivos = {
@@ -105,12 +516,22 @@ def construir():
         "web/mercados.json": mercados,
         "web/parlays.json": {"fecha": hoy, "parlays": pls},
         "web/rendimiento.json": leer("rendimiento.json"),
-        "web/resultados.json": leer("dia.json"),
+        "web/resultados.json": semana,
+        "web/jugadores.json": jugadores,
+        "web/posiciones.json": [{k: v for k, v in r.items() if k != "clave"} for r in leer("posiciones.json")] if (DASH / "posiciones.json").exists() else [],
         "privado/parlays.json": {"fecha": hoy, "parlays": pls},
     }
+    pt = portada(semana, t)
+    if pt:
+        archivos["publico/portada.json"] = pt  # bucket público: la portada lo lee sin cuenta
     if (DASH / "analisis.json").exists():
         # sin textos sobre cuándo se actualiza: el sitio no habla de horarios ni del dashboard
-        archivos["web/analisis.json"] = [r for r in leer("analisis.json") if not (r.get("tipo") == "clave" and "ctualiza" in (r.get("texto") or ""))]
+        # y sin partidos de días anteriores: solo lo de hoy (jugado o por jugar) y lo que viene
+        archivos["web/analisis.json"] = [
+            r for r in leer("analisis.json")
+            if not (r.get("tipo") == "clave" and "ctualiza" in (r.get("texto") or ""))
+            and not (r.get("tipo") in ("partido", "previa") and (r.get("fecha") or hoy) < hoy)
+        ]
     return archivos
 
 
@@ -118,7 +539,8 @@ def escribir_demo(archivos):
     for ruta, datos in archivos.items():
         if ruta.startswith("privado/"):
             ruta = "web/prueba-parlays.json"  # en local la prueba lee esta copia
-        destino = DEMO / Path(ruta).name
+        destino = (DEMO / "usa" if ruta.startswith("usa/") else DEMO) / Path(ruta).name
+        destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"  {destino.name:24} {destino.stat().st_size:>9,} bytes")
 
@@ -130,7 +552,9 @@ def subir(archivos):
         sys.exit("Faltan SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY en las variables de entorno.")
     for ruta, datos in archivos.items():
         cuerpo = json.dumps(datos, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-        r = requests.post(f"{url.rstrip('/')}/storage/v1/object/datos/{ruta}", data=cuerpo, timeout=60,
+        # publico/* va al bucket público "publico" (portada sin cuenta); lo demás al privado "datos"
+        bucket, objeto = ("publico", ruta.split("/", 1)[1]) if ruta.startswith("publico/") else ("datos", ruta)
+        r = requests.post(f"{url.rstrip('/')}/storage/v1/object/{bucket}/{objeto}", data=cuerpo, timeout=60,
                           headers={"Authorization": f"Bearer {llave}", "apikey": llave, "Content-Type": "application/json",
                                    "x-upsert": "true", "Cache-Control": "max-age=60"})
         estado = "ok" if r.ok else f"ERROR {r.status_code}: {r.text[:200]}"
@@ -139,15 +563,53 @@ def subir(archivos):
             sys.exit(1)
 
 
+
+# 27-nov-2026 (pedido del usuario): los hándicaps se publican con su tipo entre paréntesis para que no se lean como
+# otra cosa. Solo cambia el texto que ve el usuario; liquidar.py quita la etiqueta antes de calificar.
+_HAND = re.compile(r" [+-]\d+(?:\.\d+)?$")
+ETIQUETA_HAND = {"futbol": " (hándicap asiático)", "usa": " (hándicap)"}
+_CLAVES_TEXTO = {"mercado", "seleccion", "recomendacion"}
+
+
+def _etiquetar(x, et):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if k in _CLAVES_TEXTO and isinstance(v, str) and _HAND.search(v):
+                x[k] = v + et
+            else:
+                _etiquetar(v, et)
+    elif isinstance(x, list):
+        # cajas de los parlays: [título, mercado, prob]
+        if len(x) == 3 and isinstance(x[0], str) and isinstance(x[1], str) and _HAND.search(x[1]):
+            x[1] = x[1] + et
+        else:
+            for v in x:
+                _etiquetar(v, et)
+
+
+def etiquetar_handicaps(archivos):
+    for ruta, datos in archivos.items():
+        _etiquetar(datos, ETIQUETA_HAND["usa" if ruta.startswith("usa/") else "futbol"])
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--subir", action="store_true")
+    ap.add_argument("--solo", choices=["futbol", "usa"], help="solo fútbol o solo NBA/NFL/NHL/MLB/NCAA (por defecto, los dos)")
     a = ap.parse_args()
     if not (a.demo or a.subir):
         ap.error("usa --demo, --subir o ambos")
-    arch = construir()
-    print(f"{arch['web/meta.json']['partidos']} partidos, {len(arch['web/parlays.json']['parlays'])} parlays")
+    arch = {}
+    if a.solo != "usa":
+        arch.update(construir())
+        print(f"Fútbol: {arch['web/meta.json']['partidos']} partidos, {len(arch['web/parlays.json']['parlays'])} parlays")
+    if a.solo != "futbol":
+        u = construir_usa(ahora())
+        arch.update(u)
+        if u:
+            print(f"NBA/NFL/NHL/MLB/NCAA: {len(u['usa/juegos.json'])} juegos, {len(u['usa/parlays.json']['parlays'])} parlays, "
+                  f"{len(u['usa/resultados.json'])} resultados")
+    etiquetar_handicaps(arch)
     if a.demo:
         escribir_demo(arch)
     if a.subir:

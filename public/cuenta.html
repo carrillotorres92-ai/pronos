@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mi cuenta: Pronósticos de Fútbol</title>
+<title>Mi cuenta: PixelPicksMx</title>
 <meta name="description" content="Tu plan, tu prueba gratis de parlays y el acceso a los pronósticos.">
+<link rel="icon" href="media/pixelpicks-isotipo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#13163a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Jersey+15&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="top">
   <div class="container top__in">
-    <a class="wordmark" href="./">Pronósticos de Fútbol</a>
+    <a class="wordmark" href="./" aria-label="PixelPicksMx, inicio"><img class="wordmark__iso" src="media/pixelpicks-isotipo.svg" alt="" width="28" height="28"><span class="wordmark__txt">PixelPicks</span><span class="wordmark__mx">MX</span></a>
     <nav class="tabs" aria-label="Secciones"><a href="app.html">Pronósticos</a><a href="cuenta.html" aria-current="page">Mi cuenta</a></nav>
     <div class="top__der"><span data-correo></span><button class="linkbtn" type="button" data-salir>Salir</button></div>
   </div>
@@ -34,15 +36,20 @@
   <section class="seccion" aria-labelledby="h-elige" data-elegir>
     <h2 class="titulo" id="h-elige">Elige tu plan</h2>
     <ul class="planes" role="list">
-      <li class="cart" data-cart="mensual">
-        <div class="cart__screen scr-green"><span class="cart__num">$149</span><span>MXN por 30 días</span></div>
-        <p class="cart__plate">30 días</p>
-        <button class="btn btn--primary" type="button" data-plan-btn="mensual">Pagar 30 días</button>
+      <li class="cart" data-cart="basica">
+        <div class="cart__screen scr-blue"><span class="cart__num">$99</span><span>MXN por 7 días</span><span class="cart__solo">Solo ligas de fútbol</span></div>
+        <p class="cart__plate">Básica</p>
+        <button class="btn btn--quiet" type="button" data-plan-btn="basica">Pagar básica</button>
       </li>
-      <li class="cart" data-cart="quincenal">
-        <div class="cart__screen scr-blue"><span class="cart__num">$99</span><span>MXN por 15 días</span></div>
-        <p class="cart__plate">15 días</p>
-        <button class="btn btn--quiet" type="button" data-plan-btn="quincenal">Pagar 15 días</button>
+      <li class="cart" data-cart="avanzada">
+        <div class="cart__screen scr-green"><span class="cart__num">$149</span><span>MXN por 15 días</span><span class="cart__solo">Solo ligas de fútbol</span></div>
+        <p class="cart__plate">Avanzada</p>
+        <button class="btn btn--quiet" type="button" data-plan-btn="avanzada">Pagar avanzada</button>
+      </li>
+      <li class="cart" data-cart="vip">
+        <div class="cart__screen scr-red"><span class="cart__num">$250</span><span>MXN por 30 días</span><span class="cart__solo">Fútbol + NBA, NFL, NHL, MLB, LMP y NCAA</span></div>
+        <p class="cart__plate">VIP</p>
+        <button class="btn btn--primary" type="button" data-plan-btn="vip">Pagar VIP</button>
       </li>
     </ul>
     <p class="ayuda" data-plan-ayuda aria-live="polite"></p>
@@ -58,13 +65,14 @@
   </section>
 
   <section class="seccion" id="prueba" aria-labelledby="h-prueba">
-    <h2 class="titulo" id="h-prueba">1 prueba gratis</h2>
-    <p class="nota">Tres combinaciones de parlay del día, de riesgo bajo, medio y alto. Una sola vez por cuenta.</p>
-    <div class="controles"><button class="btn btn--quiet" type="button" data-prueba>Ver mis 3 parlays</button></div>
+    <div class="con-pixi"><img class="pixi" src="media/pixi-pick-del-dia.png" width="224" height="272" alt="" aria-hidden="true"><h2 class="titulo" id="h-prueba">1 prueba gratis</h2></div>
+    <p class="nota">Un parlay de fútbol del día, de riesgo bajo y cinco selecciones. Una sola vez por cuenta.</p>
+    <div class="controles"><button class="btn btn--quiet" type="button" data-prueba>Ver mi parlay gratis</button></div>
     <p class="ayuda" data-prueba-ayuda aria-live="polite"></p>
     <div class="parlays" data-parlays></div>
   </section>
 </main>
 <script type="module" src="js/cuenta.js"></script>
+<script type="module" src="js/deslizar.js"></script>
 </body>
 </html>

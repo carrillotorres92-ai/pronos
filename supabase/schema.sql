@@ -12,22 +12,25 @@ create table if not exists public.suscripciones (
   user_id             uuid primary key references auth.users (id) on delete cascade,
   stripe_customer     text unique,
   stripe_subscription text unique,
-  plan                text check (plan in ('mensual', 'quincenal')),
+  plan                text,                               -- basica (7 días), avanzada (15 días) o vip (30 días)
   estado              text not null default 'sin_plan',   -- active, trialing, past_due, canceled, sin_plan...
   vence               timestamptz,                        -- fin del periodo pagado
   actualizado         timestamptz not null default now()
 );
 alter table public.suscripciones enable row level security;
+-- Planes vigentes (se puede volver a correr: quita la regla anterior de mensual/quincenal si existía).
+alter table public.suscripciones drop constraint if exists suscripciones_plan_check;
+alter table public.suscripciones add constraint suscripciones_plan_check check (plan is null or plan in ('basica', 'avanzada', 'vip'));
 
 drop policy if exists "cada quien ve su suscripcion" on public.suscripciones;
 create policy "cada quien ve su suscripcion" on public.suscripciones
   for select to authenticated using (user_id = (select auth.uid()));
 -- Sin políticas de insert/update/delete: solo el servidor (service_role) escribe.
 
--- 2. Prueba gratis: 3 combinaciones de parlay, una sola vez ------------------------------------------
+-- 2. Prueba gratis: 1 parlay, una sola vez --------------------------------------------------------------
 create table if not exists public.prueba_parlays (
   user_id    uuid primary key references auth.users (id) on delete cascade,
-  entregados jsonb not null,                -- las 3 combinaciones entregadas, para volver a verlas
+  entregados jsonb not null,                -- el parlay entregado, para volver a verlo
   fecha      date not null,                 -- el día de los partidos que se entregaron
   creado     timestamptz not null default now()
 );
@@ -56,6 +59,14 @@ $$;
 revoke all on function public.tiene_acceso() from public;
 grant execute on function public.tiene_acceso() to authenticated;
 
+-- 3b. Permisos de tabla. Los proyectos nuevos de Supabase no los dan solos: sin esto, ni el sitio (authenticated)
+--     puede leer el plan ni las funciones del servidor (service_role) pueden escribir. Las reglas RLS de arriba
+--     siguen limitando a cada quien a su propia fila.
+grant usage on schema public to authenticated, service_role;
+grant select on public.suscripciones, public.prueba_parlays to authenticated;
+grant select, insert, update, delete on public.suscripciones, public.prueba_parlays to service_role;
+grant execute on function public.tiene_acceso() to authenticated, service_role;
+
 -- 4. Bucket privado con los datos del dashboard ------------------------------------------------------
 insert into storage.buckets (id, name, public)
 values ('datos', 'datos', false)
@@ -66,3 +77,58 @@ create policy "suscriptores leen datos" on storage.objects
   for select to authenticated
   using (bucket_id = 'datos' and (storage.foldername(name))[1] = 'web' and public.tiene_acceso());
 -- La carpeta datos/privado/ (los parlays de la prueba) solo la lee el servidor.
+
+-- 4b. NBA, NFL, NHL, MLB y NCAA (carpeta datos/usa/): solo el plan VIP (desde el 22-nov-2026).
+--     Básica y Avanzada siguen leyendo solo datos/web/ (fútbol).
+create or replace function public.tiene_vip()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.suscripciones s
+    where s.user_id = (select auth.uid())
+      and s.plan = 'vip'
+      and s.estado in ('active', 'trialing', 'past_due')
+      and (s.vence is null or s.vence > now())
+  );
+$$;
+revoke all on function public.tiene_vip() from public;
+grant execute on function public.tiene_vip() to authenticated, service_role;
+
+drop policy if exists "vip leen deportes de EEUU" on storage.objects;
+create policy "vip leen deportes de EEUU" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'datos' and (storage.foldername(name))[1] = 'usa' and public.tiene_vip());
+
+-- 4c. Parlays guardados por cada usuario (desde el 22-nov-2026). Cada quien ve, guarda y borra solo los suyos;
+--     el estado de cada selección (acierto, fallo, anulada) lo escribe el servidor al revisar los resultados.
+create table if not exists public.mis_parlays (
+  id           uuid primary key default gen_random_uuid(),
+  user_id      uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  creado       timestamptz not null default now(),
+  nombre       text check (char_length(nombre) <= 60),
+  origen       text not null default 'armado' check (origen in ('armado', 'generado')),
+  selecciones  jsonb not null check (jsonb_typeof(selecciones) = 'array' and jsonb_array_length(selecciones) between 2 and 12),
+  estado       text not null default 'pendiente' check (estado in ('pendiente', 'ganado', 'perdido', 'anulado')),
+  liquidado    timestamptz
+);
+create index if not exists mis_parlays_usuario on public.mis_parlays (user_id, creado desc);
+alter table public.mis_parlays enable row level security;
+drop policy if exists "cada quien ve sus parlays" on public.mis_parlays;
+create policy "cada quien ve sus parlays" on public.mis_parlays for select to authenticated using (user_id = (select auth.uid()));
+drop policy if exists "suscriptores guardan parlays" on public.mis_parlays;
+create policy "suscriptores guardan parlays" on public.mis_parlays for insert to authenticated
+  with check (user_id = (select auth.uid()) and estado = 'pendiente' and public.tiene_acceso()
+              and (select count(*) from public.mis_parlays m where m.user_id = (select auth.uid())) < 200);
+drop policy if exists "cada quien borra sus parlays" on public.mis_parlays;
+create policy "cada quien borra sus parlays" on public.mis_parlays for delete to authenticated using (user_id = (select auth.uid()));
+grant select, insert, delete on public.mis_parlays to authenticated;
+grant select, insert, update, delete on public.mis_parlays to service_role;
+
+-- 5. Bucket público con lo que muestra la portada sin cuenta (portada.json: resultado del día y récords).
+insert into storage.buckets (id, name, public)
+values ('publico', 'publico', true)
+on conflict (id) do update set public = true;

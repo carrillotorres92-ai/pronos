@@ -1,9 +1,9 @@
-// Prueba gratis: entrega UNA sola vez las 3 combinaciones de parlay del día (riesgo bajo, medio y alto).
-// La primera llamada las guarda en prueba_parlays; las siguientes devuelven las mismas, nunca otras.
+﻿// Prueba gratis: entrega UNA sola vez 1 parlay del día (el de riesgo bajo).
+// La primera llamada lo guarda en prueba_parlays; las siguientes devuelven el mismo, nunca otro.
 // Lee datos/privado/parlays.json, que sube herramientas/publicar_web.py y que el navegador no puede leer.
-import { admin, cors, json, usuario } from "../_shared/comun.ts";
+import { admin, cors, json, usuario, manejar } from "../_shared/comun.ts";
 
-Deno.serve(async (req) => {
+Deno.serve(manejar(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
 
@@ -21,7 +21,8 @@ Deno.serve(async (req) => {
     return json({ error: "Hoy no hay partidos suficientes para armar los parlays. Vuelve mañana: tu prueba sigue disponible." }, 503);
   }
 
-  const parlays = datos.parlays.slice(0, 3);
+  // 1 parlay gratis: el de riesgo bajo (o el primero que haya)
+  const parlays = [datos.parlays.find((p: { riesgo?: string }) => p.riesgo === "bajo") ?? datos.parlays[0]];
   // insert (no upsert): si dos pestañas piden a la vez, la segunda falla por la llave primaria y no duplica.
   const { error: e2 } = await db.from("prueba_parlays").insert({ user_id: user.id, entregados: parlays, fecha: datos.fecha });
   if (e2) {
@@ -30,4 +31,4 @@ Deno.serve(async (req) => {
     return json({ error: "No se pudo guardar tu prueba. Inténtalo en un minuto." }, 500);
   }
   return json({ ya_usada: false, fecha: datos.fecha, parlays });
-});
+}));
