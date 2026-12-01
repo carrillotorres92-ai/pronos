@@ -21,8 +21,25 @@ Deno.serve(manejar(async (req) => {
     return json({ error: "Hoy no hay partidos suficientes para armar los parlays. Vuelve mañana: tu prueba sigue disponible." }, 503);
   }
 
-  // 1 parlay gratis: el de riesgo bajo (o el primero que haya)
-  const parlays = [datos.parlays.find((p: { riesgo?: string }) => p.riesgo === "bajo") ?? datos.parlays[0]];
+  // 1-dic-2026: solo se entrega el parlay de HOY (fecha de México) y con todos sus partidos por empezar.
+  // Si el archivo es de otro día (una corrida no se publicó) o sus partidos ya arrancaron (entre corridas),
+  // no se gasta la prueba: el usuario vuelve cuando se publique el siguiente.
+  const hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+  if (datos.fecha !== hoyMX) {
+    return json({ error: "El parlay de hoy todavía no se publica. Vuelve más tarde: tu prueba sigue disponible." }, 503);
+  }
+  type Leg = { fecha?: string; hora?: string };
+  type Parlay = { riesgo?: string; selecciones?: Leg[] };
+  const ahora = Date.now();
+  // México centro no tiene horario de verano desde 2022: UTC-6 fijo
+  const porJugar = (p: Parlay) => (p.selecciones ?? []).length > 0 && (p.selecciones ?? []).every((l) =>
+    !!l.fecha && Date.parse(`${l.fecha}T${l.hora || "23:59"}:00-06:00`) > ahora);
+  const vigentes = (datos.parlays as Parlay[]).filter(porJugar);
+  if (vigentes.length === 0) {
+    return json({ error: "Los partidos del parlay de hoy ya empezaron. Vuelve con el siguiente: tu prueba sigue disponible." }, 503);
+  }
+  // 1 parlay gratis: el de riesgo bajo (o el primero vigente)
+  const parlays = [vigentes.find((p) => p.riesgo === "bajo") ?? vigentes[0]];
   // insert (no upsert): si dos pestañas piden a la vez, la segunda falla por la llave primaria y no duplica.
   const { error: e2 } = await db.from("prueba_parlays").insert({ user_id: user.id, entregados: parlays, fecha: datos.fecha });
   if (e2) {
