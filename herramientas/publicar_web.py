@@ -105,14 +105,16 @@ def ventaja(m, base_jugador):
 
 
 def parlays(mercados, ids_validos, t, grupos=GRUPOS_PARLAY, principales=LIGAS_PRINCIPALES, detalle=None):
-    """Tres combinaciones de 5 selecciones, una por partido, de lo que empieza en las próximas 36 horas.
+    """Tres combinaciones de 5 selecciones, una por partido, solo de partidos del MISMO día de publicación
+    (fecha de México) que aún no empiezan (30-nov-2026, a pedido del usuario: el parlay del día se califica completo
+    al día siguiente; antes eran las próximas 36 horas y mezclaba fechas).
     En cada partido se toma la mejor opción pronosticada de cualquier mercado (resultado, goles, tarjetas,
     córners, tiros, jugadores...): la de mayor ventaja del modelo sobre la tasa normal, dentro de la banda
     de probabilidad del nivel. Prefiere las ligas principales y no repite más de 2 veces el mismo tipo."""
-    limite = t + timedelta(hours=36)
+    hoy = t.astimezone(MX).date().isoformat()
     LIGAS_PRINCIPALES_ = principales
-    cerca = [m for m in mercados if m["id"] in ids_validos and m["grupo"] in grupos
-             and datetime.fromisoformat(f"{m['fecha']}T{m.get('hora') or '23:59'}").replace(tzinfo=MX) <= limite]
+    cerca = [m for m in mercados if m["id"] in ids_validos and m["grupo"] in grupos and m.get("fecha") == hoy
+             and datetime.fromisoformat(f"{m['fecha']}T{m.get('hora') or '23:59'}").replace(tzinfo=MX) > t]
     suma = {}
     for m in mercados:
         if m["grupo"] == "Jugadores":
