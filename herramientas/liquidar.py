@@ -235,6 +235,7 @@ def _usa(s, R):
         return "pendiente"
     pv, pl = (int(float(x)) for x in r["marcador"].split("-"))  # el marcador va visitante-local
     L, V, t = s["local"], s["visitante"], s["mercado"]
+    t = t.replace(" (hándicap)", "")  # etiqueta que agrega publicar_web (2-dic-2026: salían como anuladas)
     pts = {L: pl, V: pv}
     riv = {L: pv, V: pl}
     ok = None

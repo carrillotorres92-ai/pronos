@@ -1,0 +1,206 @@
+{
+ "fecha": "2026-12-02",
+ "futbol": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Flamengo RJ – Chapecoense-SC",
+    "liga": "Brasileirão",
+    "fecha": "2026-12-02",
+    "hora": "18:30",
+    "seleccion": "Flamengo RJ: más de 1.5 goles",
+    "prob": 0.8802,
+    "momio_justo": 1.14,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "cajas": [
+     [
+      "Resultado",
+      "Gana Flamengo RJ",
+      0.8997
+     ],
+     [
+      "Goles",
+      "Flamengo RJ: más de 2.5 goles",
+      0.6901
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.6565
+     ],
+     [
+      "Tarjetas",
+      "Menos de 6.5 amarillas",
+      0.7986
+     ]
+    ],
+    "nota": "El campeón despide la liga ante un Chapecoense ya descendido",
+    "dep": "futbol",
+    "mercado": "Flamengo RJ: más de 1.5 goles",
+    "partido_id": "BRA|Flamengo RJ|Chapecoense-SC|2026-12-02",
+    "local": "Flamengo RJ",
+    "visitante": "Chapecoense-SC"
+   },
+   {
+    "partido": "Barcelona – Atlético de Madrid",
+    "liga": "LaLiga",
+    "fecha": "2026-12-02",
+    "hora": "14:30",
+    "seleccion": "Lamine Yamal: 2 o más tiros (si es titular)",
+    "prob": 0.9075,
+    "momio_justo": 1.1,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Barcelona o empate",
+      0.8594
+     ],
+     [
+      "Goles",
+      "Barcelona: más de 1.5 goles",
+      0.7456
+     ],
+     [
+      "Córners",
+      "Más de 8.5 córners",
+      0.6114
+     ],
+     [
+      "Tarjetas",
+      "Más de 3.5 amarillas",
+      0.6707
+     ]
+    ],
+    "nota": "Barça y Atlético llegan con bajas en el medio y el ataque",
+    "dep": "futbol",
+    "mercado": "Lamine Yamal: 2 o más tiros (si es titular)",
+    "partido_id": "SP1|Barcelona|Ath Madrid|2026-12-02",
+    "local": "Barcelona",
+    "visitante": "Atlético de Madrid"
+   },
+   {
+    "partido": "Real Sociedad – Real Madrid",
+    "liga": "LaLiga",
+    "fecha": "2026-12-02",
+    "hora": "12:00",
+    "seleccion": "Kylian Mbappé: 2 o más tiros (si es titular)",
+    "prob": 0.9053,
+    "momio_justo": 1.1,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Real Madrid o empate",
+      0.8464
+     ],
+     [
+      "Goles",
+      "Real Madrid: más de 0.5 goles",
+      0.9241
+     ],
+     [
+      "Córners",
+      "Más de 8.5 córners",
+      0.6132
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.713
+     ]
+    ],
+    "nota": "Real Madrid visita Anoeta sin Bellingham, sancionado",
+    "dep": "futbol",
+    "mercado": "Kylian Mbappé: 2 o más tiros (si es titular)",
+    "partido_id": "SP1|Sociedad|Real Madrid|2026-12-02",
+    "local": "Real Sociedad",
+    "visitante": "Real Madrid"
+   },
+   {
+    "partido": "Sestao – Villarreal",
+    "liga": "Copa del Rey",
+    "fecha": "2026-12-02",
+    "hora": "14:00",
+    "seleccion": "Gana Villarreal",
+    "prob": 0.879,
+    "momio_justo": 1.14,
+    "cuota": null,
+    "grupo": "Resultado",
+    "cajas": [
+     [
+      "Resultado",
+      "Sestao o Villarreal",
+      0.9207
+     ],
+     [
+      "Goles",
+      "Villarreal: más de 1.5 goles",
+      0.8203
+     ],
+     [
+      "Córners",
+      "Menos de 9.5 córners",
+      0.6354
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7997
+     ]
+    ],
+    "nota": "El modelo espera 0.6 goles de Sestao y 3.0 de Villarreal.",
+    "dep": "futbol",
+    "mercado": "Gana Villarreal",
+    "partido_id": "CDR|Sestao|Villarreal|2026-12-02",
+    "local": "Sestao",
+    "visitante": "Villarreal"
+   },
+   {
+    "partido": "Manchester City – Leeds",
+    "liga": "Premier League",
+    "fecha": "2026-12-02",
+    "hora": "13:30",
+    "seleccion": "Manchester City +1.5 (hándicap asiático)",
+    "prob": 0.9289,
+    "momio_justo": 1.08,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Resultado",
+      "Manchester City o empate",
+      0.809
+     ],
+     [
+      "Goles",
+      "Leeds: menos de 2.5 goles",
+      0.9072
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.6733
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8084
+     ]
+    ],
+    "nota": "City recupera a Semenyo ante un Leeds sin Bogle",
+    "dep": "futbol",
+    "mercado": "Manchester City +1.5 (hándicap asiático)",
+    "partido_id": "E0|Man City|Leeds|2026-12-02",
+    "local": "Manchester City",
+    "visitante": "Leeds"
+   }
+  ],
+  "prob": 0.5904,
+  "momio_justo": 1.69
+ }
+}
