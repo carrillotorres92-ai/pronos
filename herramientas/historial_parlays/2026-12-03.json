@@ -1,0 +1,350 @@
+{
+ "fecha": "2026-12-03",
+ "futbol": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Al Hilal – Al Diriyah",
+    "liga": "Saudi Pro League",
+    "fecha": "2026-12-03",
+    "hora": "11:30",
+    "seleccion": "Al Hilal o empate",
+    "prob": 0.9238,
+    "momio_justo": 1.08,
+    "cuota": null,
+    "grupo": "Doble oportunidad",
+    "cajas": [
+     [
+      "Resultado",
+      "Gana Al Hilal",
+      0.794
+     ],
+     [
+      "Goles",
+      "Al Hilal: más de 1.5 goles",
+      0.7754
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.7059
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8268
+     ]
+    ],
+    "nota": "El líder recupera a Al-Dawsari pero pierde a Summerville",
+    "dep": "futbol",
+    "mercado": "Al Hilal o empate",
+    "partido_id": "SAU|Al Hilal|Al Diriyah|2026-12-03",
+    "local": "Al Hilal",
+    "visitante": "Al Diriyah"
+   },
+   {
+    "partido": "Al Shabab – Al Ettifaq",
+    "liga": "Saudi Pro League",
+    "fecha": "2026-12-03",
+    "hora": "08:40",
+    "seleccion": "Roger Martínez: 2 o más tiros (si es titular)",
+    "prob": 0.8418,
+    "momio_justo": 1.19,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Al Shabab o empate",
+      0.7228
+     ],
+     [
+      "Goles",
+      "Al Shabab: más de 0.5 goles",
+      0.8415
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.6994
+     ],
+     [
+      "Tarjetas",
+      "Menos de 4.5 amarillas",
+      0.6746
+     ]
+    ],
+    "nota": "Carrasco vuelve para un duelo entre vecinos de tabla",
+    "dep": "futbol",
+    "mercado": "Roger Martínez: 2 o más tiros (si es titular)",
+    "partido_id": "SAU|Al Shabab|Al Ettifaq|2026-12-03",
+    "local": "Al Shabab",
+    "visitante": "Al Ettifaq"
+   },
+   {
+    "partido": "Zaragoza – Burgos",
+    "liga": "Copa del Rey",
+    "fecha": "2026-12-03",
+    "hora": "14:00",
+    "seleccion": "Burgos: menos de 2.5 goles",
+    "prob": 0.8953,
+    "momio_justo": 1.12,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "cajas": [
+     [
+      "Resultado",
+      "Zaragoza o empate",
+      0.6941
+     ],
+     [
+      "Goles",
+      "Burgos: menos de 1.5 goles",
+      0.6914
+     ],
+     [
+      "Córners",
+      "Más de 7.5 córners",
+      0.6188
+     ],
+     [
+      "Tarjetas",
+      "Más de 3.5 amarillas",
+      0.587
+     ]
+    ],
+    "nota": "El modelo espera 1.3 goles de Zaragoza y 1.2 de Burgos.",
+    "dep": "futbol",
+    "mercado": "Burgos: menos de 2.5 goles",
+    "partido_id": "CDR|Zaragoza|Burgos|2026-12-03",
+    "local": "Zaragoza",
+    "visitante": "Burgos"
+   },
+   {
+    "partido": "Monterrey – Chivas",
+    "liga": "Liga MX",
+    "fecha": "2026-12-03",
+    "hora": "21:00",
+    "seleccion": "Lucas Ocampos: 2 o más tiros (si es titular)",
+    "prob": 0.8176,
+    "momio_justo": 1.22,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Chivas o empate",
+      0.5913
+     ],
+     [
+      "Goles",
+      "Monterrey: menos de 2.5 goles",
+      0.8377
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.7003
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7452
+     ]
+    ],
+    "nota": "Rayados llega a la semifinal con varias bajas; Chivas, completo",
+    "dep": "futbol",
+    "mercado": "Lucas Ocampos: 2 o más tiros (si es titular)",
+    "partido_id": "MEX|Monterrey|Guadalajara Chivas|2026-12-03",
+    "local": "Monterrey",
+    "visitante": "Chivas"
+   },
+   {
+    "partido": "Atlético Paso – Sevilla",
+    "liga": "Copa del Rey",
+    "fecha": "2026-12-03",
+    "hora": "12:00",
+    "seleccion": "Sevilla: más de 0.5 goles",
+    "prob": 0.9021,
+    "momio_justo": 1.11,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "cajas": [
+     [
+      "Resultado",
+      "Sevilla o empate",
+      0.9036
+     ],
+     [
+      "Goles",
+      "Atlético Paso: menos de 1.5 goles",
+      0.8479
+     ],
+     [
+      "Córners",
+      "Menos de 9.5 córners",
+      0.6444
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7922
+     ]
+    ],
+    "nota": "El modelo espera 0.7 goles de Atlético Paso y 2.4 de Sevilla.",
+    "dep": "futbol",
+    "mercado": "Sevilla: más de 0.5 goles",
+    "partido_id": "CDR|Atlético Paso|Sevilla|2026-12-03",
+    "local": "Atlético Paso",
+    "visitante": "Sevilla"
+   }
+  ],
+  "prob": 0.5135,
+  "momio_justo": 1.95
+ },
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Colorado @ Denver",
+    "liga": "NCAAW",
+    "fecha": "2026-12-03",
+    "hora": "19:00",
+    "seleccion": "Gana Colorado",
+    "prob": 0.9199,
+    "momio_justo": 1.09,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Colorado -15.5 (hándicap)",
+      0.6134
+     ],
+     [
+      "Total",
+      "Menos de 129.5",
+      0.6148
+     ],
+     [
+      "Por equipo",
+      "Denver: menos de 56.5",
+      0.6415
+     ]
+    ],
+    "nota": "Colorado va por su 9.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "Gana Colorado",
+    "partido_id": "ncaaw-20261203-colo-den",
+    "local": "Denver",
+    "visitante": "Colorado"
+   },
+   {
+    "partido": "Illinois State @ Eastern Illinois",
+    "liga": "NCAAW",
+    "fecha": "2026-12-03",
+    "hora": "18:00",
+    "seleccion": "Gana Illinois State",
+    "prob": 0.8601,
+    "momio_justo": 1.16,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Illinois State -10.5 (hándicap)",
+      0.6275
+     ],
+     [
+      "Total",
+      "Más de 126.5",
+      0.612
+     ],
+     [
+      "Por equipo",
+      "Illinois State: más de 69.5",
+      0.6309
+     ]
+    ],
+    "nota": "Eastern Illinois busca cortar 4 derrotas seguidas",
+    "dep": "usa",
+    "mercado": "Gana Illinois State",
+    "partido_id": "ncaaw-20261203-ilst-eiu",
+    "local": "Eastern Illinois",
+    "visitante": "Illinois State"
+   },
+   {
+    "partido": "Columbus Blue Jackets @ Carolina Hurricanes",
+    "liga": "NHL",
+    "fecha": "2026-12-03",
+    "hora": "18:00",
+    "seleccion": "Carolina Hurricanes +1.5 (hándicap)",
+    "prob": 0.8538,
+    "momio_justo": 1.17,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Carolina Hurricanes",
+      0.7189
+     ],
+     [
+      "Hándicap",
+      "Columbus Blue Jackets +1.5 (hándicap)",
+      0.5708
+     ],
+     [
+      "Total",
+      "Menos de 6.5",
+      0.5648
+     ]
+    ],
+    "nota": "Carolina Hurricanes va por su 6.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "Carolina Hurricanes +1.5 (hándicap)",
+    "partido_id": "nhl-20261203-cbj-car",
+    "local": "Carolina Hurricanes",
+    "visitante": "Columbus Blue Jackets"
+   },
+   {
+    "partido": "Colorado Avalanche @ Detroit Red Wings",
+    "liga": "NHL",
+    "fecha": "2026-12-03",
+    "hora": "18:00",
+    "seleccion": "Colorado Avalanche +1.5 (hándicap)",
+    "prob": 0.8283,
+    "momio_justo": 1.21,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Colorado Avalanche",
+      0.5886
+     ],
+     [
+      "Hándicap",
+      "Detroit Red Wings +1.5 (hándicap)",
+      0.6232
+     ],
+     [
+      "Total",
+      "Menos de 6.5",
+      0.6144
+     ]
+    ],
+    "nota": "Colorado Avalanche va por su 6.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "Colorado Avalanche +1.5 (hándicap)",
+    "partido_id": "nhl-20261203-col-det",
+    "local": "Detroit Red Wings",
+    "visitante": "Colorado Avalanche"
+   }
+  ],
+  "prob": 0.5595,
+  "momio_justo": 1.79
+ }
+}
