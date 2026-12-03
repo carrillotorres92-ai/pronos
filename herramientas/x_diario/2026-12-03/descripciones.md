@@ -49,11 +49,11 @@ Son mis lecturas de probabilidad, no garantías. +18.
 
 ```
 ⚽ Parlay de ayer · Fútbol · riesgo bajo
-No se cumplió 2/3
+No se cumplió 4/5
 
 ❌ Flamengo RJ: más de 1.5 goles
-➖ Lamine Yamal: 2 o más tiros (si es titular)
-➖ Kylian Mbappé: 2 o más tiros (si es titular)
+✅ Lamine Yamal: 2 o más tiros (si es titular)
+✅ Kylian Mbappé: 2 o más tiros (si es titular)
 ✅ Gana Villarreal
 ✅ Manchester City +1.5 (hándicap asiático)
 
@@ -62,6 +62,6 @@ No se cumplió 2/3
 Son mis lecturas de probabilidad, no garantías. +18.
 ```
 
-**Texto alternativo:** Parlay de riesgo bajo de fútbol del miércoles 2 dic: 2 de 3 selecciones acertadas, no se cumplió.
+**Texto alternativo:** Parlay de riesgo bajo de fútbol del miércoles 2 dic: 4 de 5 selecciones acertadas, no se cumplió.
 
 Ayer no se guardó parlay de otros deportes, así que no hay historia_otros.png.

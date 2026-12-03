@@ -76,8 +76,9 @@ class Reales:
                 return int(v[0]), int(v[1])
         return None
 
-    def jugador(self, pid_jug, liga, fecha):
-        """{'titular', 'g', 'sot', 'sv'} del jugador en el partido de esa fecha (±1 día), o None."""
+    def jugador(self, pid_jug, liga, fecha, nombre=None):
+        """{'titular', 'g', 'sot', 'sv'} del jugador en el partido de esa fecha (±1 día), o None.
+        Sin pid busca por nombre (3-dic-2026: los parlays guardados no traían pid y salían anulados)."""
         if self._L is None:
             self._L = {}
         if liga not in self._L:
@@ -93,7 +94,13 @@ class Reales:
             return None
         import pandas as pd
         d = pd.Timestamp(fecha)
-        f = L[(L.pid == str(pid_jug)) & ((L.date - d).dt.days.abs() <= 1)]
+        cerca = (L.date - d).dt.days.abs() <= 1
+        if pid_jug:
+            f = L[(L.pid == str(pid_jug)) & cerca]
+        else:
+            import unicodedata
+            norm = lambda x: unicodedata.normalize("NFKD", str(x)).encode("ascii", "ignore").decode().lower().strip()
+            f = L[cerca & (L.name.map(norm) == norm(nombre))]
         if f.empty:
             return None
         r = f.iloc[0]
@@ -202,9 +209,10 @@ def _futbol(s, R):
                 lado = lambda a, b: L if a > b else V if b > a else "empate"
                 ok = m.group(1) == lado(h1, h2) and m.group(2) == lado(gl, gv)
     elif g == "Jugadores":
-        if not s.get("pid"):
+        nombre = t.split(":")[0] if ":" in t else None
+        if not s.get("pid") and not nombre:
             return "anulada"
-        j = R.jugador(s["pid"], s["partido_id"].split("|")[0], s["partido_id"][-10:])
+        j = R.jugador(s.get("pid"), s["partido_id"].split("|")[0], s["partido_id"][-10:], nombre)
         if j is None:
             return "pendiente"
         if not j["titular"]:
