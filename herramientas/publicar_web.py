@@ -27,7 +27,9 @@ GRUPOS = {"Resultado", "Doble oportunidad", "Goles", "Ambos marcan", "Goles por 
           "Empate no válido", "Córners", "Córners por equipo", "Tiros a puerta", "Amarillas", "1er tiempo", "2º tiempo"}
 CAMPOS_PARTIDO = ["id", "liga", "jornada", "fecha", "hora", "local", "visitante", "p_local_aj", "p_empate_aj",
                   "p_visita_aj", "solo_modelo", "cuota_local", "cuota_empate", "cuota_visita", "goles_local",
-                  "goles_visita", "over_2_5", "ambos_marcan", "cor_local", "cor_visita", "nota", "clasico", "clave"]
+                  "goles_visita", "over_2_5", "ambos_marcan", "cor_local", "cor_visita", "nota", "clasico", "clave",
+                  # 3-dic-2026: nivel «Alta confianza» (pronos-fut/scripts/confianza.py) y perfil de estilo del partido
+                  "alta_confianza", "p_alta_confianza", "perfil_texto"]
 CASAS = ("caliente", "playdoit")  # 27-nov-2026: momios de referencia (casas.py los guarda en casas_cache.json)
 LIGAS_PRINCIPALES = {"Liga MX", "LaLiga", "Premier League", "Serie A", "Bundesliga", "Ligue 1", "Champions League"}
 

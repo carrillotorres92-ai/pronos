@@ -78,6 +78,12 @@ function celdaRec(mercado, prob, caliente, playdoit) {
   return td;
 }
 
+// 3-dic-2026: «Alta confianza», una selección de 80–90% por partido (acertó 84.6% en la prueba fuera de muestra)
+function lineaAC(x) {
+  if (!x?.alta_confianza) return null;
+  return el('small', 'ac', `★ Alta confianza: ${x.alta_confianza} · ${pct(x.p_alta_confianza)}`);
+}
+
 async function vistaPartidos() {
   const caja = $('[data-lista]');
   let ps;
@@ -112,7 +118,10 @@ async function vistaPartidos() {
     btn.addEventListener('click', () => elegir(x.id));
     th.append(btn, el('small', null, x.liga + (x.solo_modelo ? ', solo modelo' : '')));
     const tdm = el('td', 'mini'); tdm.append(hp(x.p_local_aj, x.p_empate_aj, x.p_visita_aj, `${x.local} ${pct(x.p_local_aj)}, empate ${pct(x.p_empate_aj)}, ${x.visitante} ${pct(x.p_visita_aj)}`));
-    tr.append(td1, th, tdm, el('td', 'num', `${fav[0]} ${pct(fav[1])}`), celdaRec(x.recomendacion, x.p_recomendacion, x.rec_caliente, x.rec_playdoit));
+    const tdr = celdaRec(x.recomendacion, x.p_recomendacion, x.rec_caliente, x.rec_playdoit);
+    const ac = lineaAC(x);
+    if (ac) tdr.append(ac);
+    tr.append(td1, th, tdm, el('td', 'num', `${fav[0]} ${pct(fav[1])}`), tdr);
     tr.addEventListener('click', (e) => { if (e.target.tagName !== 'BUTTON') elegir(x.id); });
     tb.append(tr);
   }
@@ -199,6 +208,13 @@ async function probabilidadesEn(c, x, usa) {
       el('small', 'probs__momios', usa ? lineaMomios(pr) : lineaMomios(pr, x.rec_caliente, x.rec_playdoit)));
     sec.append(m);
   }
+  if (!usa && x?.alta_confianza) {
+    const m = el('p', 'probs__mejor');
+    m.append(el('span', null, 'Alta confianza'), el('b', null, x.alta_confianza), el('span', 'probs__p', pct(x.p_alta_confianza)),
+      el('small', 'probs__momios', lineaMomios(x.p_alta_confianza)));
+    sec.append(m);
+  }
+  if (!usa && x?.perfil_texto) sec.append(el('p', 'nota', 'Perfil del partido: ' + x.perfil_texto));
   const sc = el('div', 'probs__grid'); sc.append(el('div', 'esqueleto'));
   sec.append(sc, el('p', 'nota', 'Probabilidad de que ocurra cada mercado según el modelo y el mercado.'));
   c.append(sec);
