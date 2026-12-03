@@ -155,7 +155,8 @@ CAJAS_USA = [("Ganador", {"Ganador"}), ("Hándicap", {"Hándicap"}), ("Total", {
 
 def _mejor_caja(ms, grupos, evitar):
     """La selección de mejor puntaje (55–93%) de esos grupos en el partido, sin repetir la principal."""
-    c = [m for m in ms if m["grupo"] in grupos and m.get("base") is not None and 0.55 <= m["prob"] <= 0.93
+    c = [m for m in ms if m["grupo"] in grupos and m.get("base") is not None
+         and max(0.55, MEJOR_MIN_GRUPO.get(m["grupo"], 0)) <= m["prob"] <= 0.93
          and m["mercado"] != evitar and not m["mercado"].startswith("Total de goles")]
     if not c:
         return None
@@ -405,6 +406,9 @@ def construir_usa(t):
 GRUPOS_MEJOR = {"Resultado", "Doble oportunidad", "Goles", "Goles por equipo", "Ambos marcan", "Tiros a puerta",
                 "Córners", "Amarillas", "Hándicap", "1er tiempo", "2º tiempo", "Córners por equipo"}  # 25-nov-2026: + hándicap y mitades (pedido del usuario)
 MEJOR_MIN, MEJOR_MAX, TITULAR_MIN, VENTAJA_MIN = 0.55, 0.85, 0.8, 0.03
+# 3-dic-2026: los de goles necesitan 70%. Walk-forward con esta misma regla: de 65 a 70% acertaron 56% (132 casos,
+# prometían 68%); con el mínimo, goles 78.9% vs 78.9% y el acierto total sube de 76.2% a 76.5%.
+MEJOR_MIN_GRUPO = {"Goles": 0.70}
 
 
 def mejor_pronostico(mercados, ids, jugadores):
@@ -414,7 +418,7 @@ def mejor_pronostico(mercados, ids, jugadores):
     jug = {str(j.get("jid")): j for j in jugadores}
     mejor = {}
     for m in mercados:
-        if m["id"] not in ids or not (MEJOR_MIN <= m["prob"] <= MEJOR_MAX):
+        if m["id"] not in ids or not (max(MEJOR_MIN, MEJOR_MIN_GRUPO.get(m["grupo"], 0)) <= m["prob"] <= MEJOR_MAX):
             continue
         base = m.get("base")
         if m["grupo"] == "Jugadores":
