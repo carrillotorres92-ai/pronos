@@ -7,3 +7,5 @@ public/.hallmark/
 supabase/.temp/
 supabase/.branches/
 dist/
+__pycache__/
+*.pyc
