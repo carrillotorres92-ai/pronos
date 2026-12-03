@@ -24,6 +24,7 @@
       <a href="?vista=resultados" data-vista="resultados">Resultados</a>
       <a href="?vista=posiciones" data-vista="posiciones">Posiciones</a>
       <a href="?vista=mis" data-vista="mis">Generador</a>
+      <a href="?vista=armar" data-vista="armar">Mi parlay</a>
     </nav>
     <div class="top__der"><a href="cuenta.html">Mi cuenta</a><button class="linkbtn" type="button" data-salir>Salir</button></div>
   </div>
@@ -95,6 +96,20 @@
         <p class="ayuda" data-gen-ayuda aria-live="polite"></p>
         <div class="generados" data-gen-out></div>
       </section>
+    </div>
+  </section>
+
+  <section data-panel="armar" aria-labelledby="h-armar" hidden>
+    <div class="con-pixi"><img class="pixi" src="media/pixi-parlay.png" width="224" height="272" alt="" aria-hidden="true"><h1 class="titulo" id="h-armar">Mi parlay</h1></div>
+    <p class="nota franja">Arma tu propio parlay: elige partido y mercado con la probabilidad del modelo, mira el momio justo y el de las casas, y calcula cuánto podrías ganar. Tu boleto se guarda en este dispositivo.</p>
+    <div class="armar">
+      <section class="pantalla armar__bloque" aria-label="Partidos y mercados">
+        <div data-arm-explorador><div class="esqueleto"><span></span><span></span><span></span></div></div>
+      </section>
+      <aside class="pantalla armar__bloque armar__boleto" aria-label="Mi boleto">
+        <p class="ayuda" data-arm-ayuda aria-live="polite"></p>
+        <div data-arm-boleto aria-live="polite"></div>
+      </aside>
     </div>
   </section>
 

@@ -99,7 +99,7 @@ function dibujar(p, nombreLiga) {
     const ln = s.nota ? lineas(ctx, s.nota, IN, 2) : [];
     const cajas = s.cajas || [];
     const filas = Math.ceil(cajas.length / 2);
-    const mo = lineaMomios(s.prob, s.caliente, s.playdoit);  // 27-nov-2026: momio justo y de casas, de referencia
+    const mo = s.momios ?? lineaMomios(s.prob, s.caliente, s.playdoit);  // 27-nov-2026: momio justo y de casas, de referencia
     const hPick = 40 + 38 * ls.length + 16 + 34;
     const h = 24 + 34 + 62 + hPick + 14 + filas * 92 + (ln.length ? 12 + 30 * ln.length : 0) + 22;
     caja(ctx, M, y0, AN, h, C.bg2, C.bg3);
@@ -148,7 +148,30 @@ function dibujar(p, nombreLiga) {
   ctx.fillText(`Probabilidad de acertar las ${p.selecciones.length}`, M + 30, y + 112);
   ctx.font = `400 76px ${F.disp}`; ctx.fillStyle = C.verde; ctx.textAlign = 'right';
   ctx.fillText(pct(total), W - M - 30, y + 108); ctx.textAlign = 'left';
-  y += 150 + 50;
+  y += 150 + 18;
+  // 3-dic-2026 («Mi parlay»): momio justo del parlay y lo que pagaría la cantidad que el usuario quiso calcular
+  if (p.calculo) {
+    const fs = p.calculo.filas || [];
+    const hc = 64 + 58 + fs.length * 74 + 24;
+    caja(ctx, M, y, AN, hc, C.bg2, C.acc, 4);
+    ctx.font = `400 44px ${F.disp}`; ctx.fillStyle = C.acc; ctx.fillText(`Si apuestas ${p.calculo.apuesta}`, M + 30, y + 54);
+    ctx.font = `400 24px ${F.body}`; ctx.fillStyle = C.ink2; ctx.textAlign = 'right';
+    ctx.fillText(`Momio justo ${p.calculo.justo}`, W - M - 30, y + 52); ctx.textAlign = 'left';
+    let yc = y + 64 + 40;
+    ctx.font = `400 18px ${F.body}`; ctx.fillStyle = C.mut;
+    ctx.fillText('CON MOMIO', M + 30, yc); ctx.textAlign = 'right'; ctx.fillText('GANANCIA', W - M - 30, yc); ctx.textAlign = 'left';
+    yc += 18;
+    for (const [n, det, gan] of fs) {
+      ctx.fillStyle = C.bg3; ctx.fillRect(M + 30, yc, AN - 60, 2);
+      ctx.font = `600 27px ${F.body}`; ctx.fillStyle = C.ink; ctx.fillText(n, M + 30, yc + 36);
+      ctx.font = `400 21px ${F.body}`; ctx.fillStyle = C.ink2; ctx.fillText(det, M + 30, yc + 64);
+      ctx.font = `400 50px ${F.disp}`; ctx.fillStyle = C.verde; ctx.textAlign = 'right';
+      ctx.fillText(gan, W - M - 30, yc + 54); ctx.textAlign = 'left';
+      yc += 74;
+    }
+    y += hc + 18;
+  }
+  y += 32;
   // pie (en historias largas va al final; en las cortas, arriba de la zona segura inferior)
   const alto = Math.max(H, y + 90 + 150);
   const yp = alto - 150 - 66;
