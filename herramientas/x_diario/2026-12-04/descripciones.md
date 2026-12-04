@@ -54,14 +54,14 @@ Lecturas de probabilidad, no garantías. +18
 ### historia_otros.png (227/280)
 
 🏀🏒 Parlay de ayer · Otros deportes
-Aún en juego 2/4
+¡Se cumplió! 4/4
 
 ✅ Gana Colorado
 ✅ Gana Illinois State
-⏳ Carolina Hurricanes +1.5
-⏳ Colorado Avalanche +1.5
+✅ Carolina Hurricanes +1.5
+✅ Colorado Avalanche +1.5
 
 📊 Resto de la jornada: 68 de 91
 Lecturas de probabilidad, no garantías. +18
 
-*Texto alternativo:* Parlay de riesgo bajo de otros deportes del jueves 3 dic: 2 de 4 selecciones acertadas, aún en juego.
+*Texto alternativo:* Parlay de riesgo bajo de otros deportes del jueves 3 dic: 4 de 4 selecciones acertadas, se cumplió.
