@@ -1,69 +1,67 @@
 # Descripciones · 4 dic 2026
 
+Textos para X: máximo 280 caracteres (los emojis cuentan 2).
+
 ## Picks del día
 
-### picks_futbol.png
+### picks_futbol.png (279/280)
 
-⚽ Parlay del día · Fútbol · riesgo bajo · viernes 4 dic
+⚽ Parlay del día · Fútbol · viernes 4 dic
 
-· 09:15 Al Ahli – Al Faisaly: Al Ahli o empate (91%)
-· 11:30 Al Nassr – Al Qadsiah: Cristiano Ronaldo: 2 o más tiros (si es titular) (90%)
-· 13:30 Bayern Múnich – Paderborn: Gana Bayern Múnich (84%)
-· 13:45 Toulouse – PSG: PSG o empate (87%)
-· 14:15 Sporting de Lisboa – Marítimo: Luis Suárez: 3 o más tiros (si es titular) (85%)
+09:15 Al Ahli o empate 91%
+11:30 Cristiano Ronaldo: 2+ tiros 90%
+13:30 Gana Bayern Múnich 84%
+13:45 PSG o empate 87%
+14:15 Luis Suárez: 3+ tiros 85%
 
-Probabilidad del parlay 51% · momio justo 1.95
-Horario del centro de México.
-Son mis lecturas de probabilidad, no garantías. +18.
+Parlay 51% · momio justo 1.95 · hora CDMX
+Lecturas de probabilidad, no garantías. +18
 
 *Texto alternativo:* Parlay de riesgo bajo de fútbol del viernes 4 dic: 5 selecciones con su probabilidad.
 
-### picks_otros.png
+### picks_otros.png (257/280)
 
-🏀🏒 Parlay del día · Otros deportes · riesgo bajo · viernes 4 dic
+🏀🏒 Parlay del día · Otros deportes · viernes 4 dic
 
-· 18:00 Hofstra @ Prairie View A&M: Gana Hofstra (84%)
-· 18:30 Stephen F. Austin @ Omaha: Gana Stephen F. Austin (79%)
-· 19:00 Chicago Blackhawks @ St. Louis Blues: St. Louis Blues +1.5 (hándicap) (84%)
-· 20:00 Buffalo Sabres @ Vancouver Canucks: Buffalo Sabres +1.5 (hándicap) (81%)
+18:00 Gana Hofstra 84%
+18:30 Gana Stephen F. Austin 79%
+19:00 St. Louis Blues +1.5 84%
+20:00 Buffalo Sabres +1.5 81%
 
-Probabilidad del parlay 45% · momio justo 2.24
-Horario del centro de México.
-Son mis lecturas de probabilidad, no garantías. +18.
+Parlay 45% · momio justo 2.24 · hora CDMX
+Lecturas de probabilidad, no garantías. +18
 
 *Texto alternativo:* Parlay de riesgo bajo de otros deportes del viernes 4 dic: 4 selecciones con su probabilidad.
 
 ## Resultados de ayer
 
-### historia_futbol.png
+### historia_futbol.png (241/280)
 
-⚽ Parlay de ayer · Fútbol · riesgo bajo
+⚽ Parlay de ayer · Fútbol
 ¡Se cumplió! 5/5
 
 ✅ Al Hilal o empate
-✅ Roger Martínez: 2 o más tiros (si es titular)
-✅ Burgos: menos de 2.5 goles
-✅ Lucas Ocampos: 2 o más tiros (si es titular)
-✅ Sevilla: más de 0.5 goles
+✅ Roger Martínez: 2+ tiros
+✅ Burgos: -2.5 goles
+✅ Lucas Ocampos: 2+ tiros
+✅ Sevilla: +0.5 goles
 
-📊 Resto de la jornada: 5 de 6 aciertos
-
-Son mis lecturas de probabilidad, no garantías. +18.
+📊 Resto de la jornada: 5 de 6
+Lecturas de probabilidad, no garantías. +18
 
 *Texto alternativo:* Parlay de riesgo bajo de fútbol del jueves 3 dic: 5 de 5 selecciones acertadas, se cumplió.
 
-### historia_otros.png
+### historia_otros.png (227/280)
 
-🏀🏒 Parlay de ayer · Otros deportes · riesgo bajo
+🏀🏒 Parlay de ayer · Otros deportes
 Aún en juego 2/4
 
 ✅ Gana Colorado
 ✅ Gana Illinois State
-⏳ Carolina Hurricanes +1.5 (hándicap)
-⏳ Colorado Avalanche +1.5 (hándicap)
+⏳ Carolina Hurricanes +1.5
+⏳ Colorado Avalanche +1.5
 
-📊 Resto de la jornada: 68 de 91 aciertos
-
-Son mis lecturas de probabilidad, no garantías. +18.
+📊 Resto de la jornada: 68 de 91
+Lecturas de probabilidad, no garantías. +18
 
 *Texto alternativo:* Parlay de riesgo bajo de otros deportes del jueves 3 dic: 2 de 4 selecciones acertadas, aún en juego.

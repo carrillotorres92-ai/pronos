@@ -19,7 +19,31 @@ from zoneinfo import ZoneInfo
 HERR = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERR))
 import liquidar as LQ  # noqa: E402
-from x_diario import CSS, CHROME, CIERRE, MESES, DIAS  # noqa: E402
+from x_diario import CSS, CHROME, CIERRE, MESES, DIAS, peso_x  # noqa: E402
+
+MAX_X = 280  # 4-dic-2026: los textos para X deben caber en 280 caracteres (peso de X: emojis cuentan 2)
+CIERRE_X = "Lecturas de probabilidad, no garantías. +18"
+
+
+def _corto(sel):
+    """Versión breve de una selección para el texto de X."""
+    t = sel.replace(" (si es titular)", "").replace(" (hándicap)", "")
+    t = re.sub(r" o más (tiros a puerta|tiros|goles|córners|tarjetas)", r"+ \1", t)
+    return t.replace("más de ", "+").replace("Más de ", "+").replace("menos de ", "-").replace("Menos de ", "-")
+
+
+def _cabe(cab, lineas, pie, maximo=MAX_X):
+    """Arma el post y, si no cabe, quita líneas del final y avisa cuántas quedan en la imagen."""
+    lineas = list(lineas)
+    quitadas = 0
+    while True:
+        extra = [f"…y {quitadas} más en la imagen"] if quitadas else []
+        t = "\n\n".join(x for x in (cab, "\n".join(lineas + extra), pie) if x)
+        if peso_x(t) <= maximo or not lineas:
+            return t
+        lineas.pop()
+        quitadas += 1
+
 
 D = HERR.parent / "public" / "datos-demo"
 HIST = HERR / "historial_parlays"
@@ -159,10 +183,9 @@ def picks(fecha, out):
 </body></html>""", encoding="utf-8")
         png = out / f"picks_{archivo}.png"
         _render(h, png)
-        lineas = [f"· {s.get('hora') or ''} {s['partido']}: {s['seleccion']} ({round(s['prob'] * 100)}%)" for s in sels]
-        texto = (f"{emoji} Parlay del día · {nombre} · riesgo bajo · {_fecha_txt(fecha)}\n\n" + "\n".join(lineas)
-                 + f"\n\nProbabilidad del parlay {round(p['prob'] * 100)}% · momio justo {p['momio_justo']}"
-                 + f"\nHorario del centro de México.\n{CIERRE}")
+        lineas = [f"{s.get('hora') or ''} {_corto(s['seleccion'])} {round(s['prob'] * 100)}%" for s in sels]
+        texto = _cabe(f"{emoji} Parlay del día · {nombre} · {_fecha_txt(fecha)}", lineas,
+                      f"Parlay {round(p['prob'] * 100)}% · momio justo {p['momio_justo']} · hora CDMX\n{CIERRE_X}")
         res.append({"clave": f"picks_{archivo}", "imagen": str(png), "texto": texto,
                     "alt": f"Parlay de riesgo bajo de {nombre.lower()} del {_fecha_txt(fecha)}: {len(sels)} selecciones con su probabilidad."})
         print(f"{png.name}: {len(sels)} selecciones")
@@ -232,9 +255,9 @@ def historia(fecha, out):
         png = out / f"historia_{archivo}.png"
         _render(h, png)
         lineas = [f"{'✅' if s['estado'] == 'acierto' else '❌' if s['estado'] == 'fallo' else '⏳' if s['estado'] == 'pendiente' else '➖'} "
-                  f"{s['seleccion']}" for s in sels]
-        texto = (f"{emoji} Parlay de ayer · {nombre} · riesgo bajo\n{veredicto} {ok}/{total}\n\n" + "\n".join(lineas)
-                 + (f"\n\n📊 Resto de la jornada: {r_ok} de {r_tot} aciertos" if r_tot else "") + f"\n\n{CIERRE}")
+                  f"{_corto(s['seleccion'])}" for s in sels]
+        pie = (f"📊 Resto de la jornada: {r_ok} de {r_tot}\n" if r_tot else "") + CIERRE_X
+        texto = _cabe(f"{emoji} Parlay de ayer · {nombre}\n{veredicto} {ok}/{total}", lineas, pie)
         res.append({"clave": f"historia_{archivo}", "imagen": str(png), "texto": texto,
                     "alt": f"Parlay de riesgo bajo de {nombre.lower()} del {_fecha_txt(fecha)}: {ok} de {total} selecciones acertadas, {veredicto.lower().strip('¡!')}."})
         print(f"{png.name}: {veredicto} {ok}/{total}")
