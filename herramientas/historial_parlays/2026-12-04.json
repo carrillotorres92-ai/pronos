@@ -1,0 +1,350 @@
+{
+ "fecha": "2026-12-04",
+ "futbol": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Sporting de Lisboa – Marítimo",
+    "liga": "Primeira Liga",
+    "fecha": "2026-12-04",
+    "hora": "14:15",
+    "seleccion": "Luis Suárez: 3 o más tiros (si es titular)",
+    "prob": 0.8477,
+    "momio_justo": 1.18,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Gana Sporting de Lisboa",
+      0.8418
+     ],
+     [
+      "Goles",
+      "Marítimo: menos de 1.5 goles",
+      0.8882
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6638
+     ],
+     [
+      "Tarjetas",
+      "Menos de 6.5 amarillas",
+      0.7922
+     ]
+    ],
+    "nota": "Sporting de Lisboa parte como favorito claro (84%).",
+    "dep": "futbol",
+    "mercado": "Luis Suárez: 3 o más tiros (si es titular)",
+    "partido_id": "P1|Sp Lisbon|Maritimo|2026-12-04",
+    "local": "Sporting de Lisboa",
+    "visitante": "Marítimo"
+   },
+   {
+    "partido": "Bayern Múnich – Paderborn",
+    "liga": "Bundesliga",
+    "fecha": "2026-12-04",
+    "hora": "13:30",
+    "seleccion": "Gana Bayern Múnich",
+    "prob": 0.8438,
+    "momio_justo": 1.19,
+    "cuota": 1.1333333333333333,
+    "grupo": "Resultado",
+    "cajas": [
+     [
+      "Resultado",
+      "Bayern Múnich o Paderborn",
+      0.899
+     ],
+     [
+      "Goles",
+      "Bayern Múnich: más de 1.5 goles",
+      0.8553
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.6769
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8662
+     ]
+    ],
+    "nota": "Bayern recibe a Paderborn sin Kimmich y con una larga lista de bajas",
+    "dep": "futbol",
+    "mercado": "Gana Bayern Múnich",
+    "partido_id": "D1|Bayern Munich|Paderborn|2026-12-04",
+    "local": "Bayern Múnich",
+    "visitante": "Paderborn"
+   },
+   {
+    "partido": "Al Nassr – Al Qadsiah",
+    "liga": "Saudi Pro League",
+    "fecha": "2026-12-04",
+    "hora": "11:30",
+    "seleccion": "Cristiano Ronaldo: 2 o más tiros (si es titular)",
+    "prob": 0.9034,
+    "momio_justo": 1.11,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Al Nassr o Al Qadsiah",
+      0.7529
+     ],
+     [
+      "Goles",
+      "Más de 1.5 goles",
+      0.8624
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.7021
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8107
+     ]
+    ],
+    "nota": "Al Nassr sin Coman ante un Al Qadsiah que recupera a Retegui",
+    "dep": "futbol",
+    "mercado": "Cristiano Ronaldo: 2 o más tiros (si es titular)",
+    "partido_id": "SAU|Al Nassr|Al Qadsiah|2026-12-04",
+    "local": "Al Nassr",
+    "visitante": "Al Qadsiah"
+   },
+   {
+    "partido": "Toulouse – PSG",
+    "liga": "Ligue 1",
+    "fecha": "2026-12-04",
+    "hora": "13:45",
+    "seleccion": "PSG o empate",
+    "prob": 0.8706,
+    "momio_justo": 1.15,
+    "cuota": null,
+    "grupo": "Doble oportunidad",
+    "cajas": [
+     [
+      "Resultado",
+      "Gana PSG",
+      0.6942
+     ],
+     [
+      "Goles",
+      "PSG: más de 0.5 goles",
+      0.9245
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6639
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8775
+     ]
+    ],
+    "nota": "El PSG visita Toulouse con Doué fuera y dos regresos por confirmar",
+    "dep": "futbol",
+    "mercado": "PSG o empate",
+    "partido_id": "F1|Toulouse|Paris SG|2026-12-04",
+    "local": "Toulouse",
+    "visitante": "PSG"
+   },
+   {
+    "partido": "Al Ahli – Al Faisaly",
+    "liga": "Saudi Pro League",
+    "fecha": "2026-12-04",
+    "hora": "09:15",
+    "seleccion": "Al Ahli o empate",
+    "prob": 0.9131,
+    "momio_justo": 1.1,
+    "cuota": null,
+    "grupo": "Doble oportunidad",
+    "cajas": [
+     [
+      "Resultado",
+      "Gana Al Ahli",
+      0.7727
+     ],
+     [
+      "Goles",
+      "Al Ahli: más de 1.5 goles",
+      0.7653
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.748
+     ],
+     [
+      "Tarjetas",
+      "Menos de 4.5 amarillas",
+      0.6739
+     ]
+    ],
+    "nota": "Al Ahli parte como favorito claro (77%).",
+    "dep": "futbol",
+    "mercado": "Al Ahli o empate",
+    "partido_id": "SAU|Al Ahli|Al Faisaly|2026-12-04",
+    "local": "Al Ahli",
+    "visitante": "Al Faisaly"
+   }
+  ],
+  "prob": 0.5137,
+  "momio_justo": 1.95
+ },
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Hofstra @ Prairie View A&M",
+    "liga": "NCAAW",
+    "fecha": "2026-12-04",
+    "hora": "18:00",
+    "seleccion": "Gana Hofstra",
+    "prob": 0.8434,
+    "momio_justo": 1.19,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Hofstra -9.5 (hándicap)",
+      0.6269
+     ],
+     [
+      "Total",
+      "Menos de 128.5",
+      0.608
+     ],
+     [
+      "Por equipo",
+      "Prairie View A&M: menos de 58.5",
+      0.6275
+     ]
+    ],
+    "nota": "Hofstra, amplio favorito como visitante",
+    "dep": "usa",
+    "mercado": "Gana Hofstra",
+    "partido_id": "ncaaw-20261204-hof-pv",
+    "local": "Prairie View A&M",
+    "visitante": "Hofstra"
+   },
+   {
+    "partido": "Stephen F. Austin @ Omaha",
+    "liga": "NCAAW",
+    "fecha": "2026-12-04",
+    "hora": "18:30",
+    "seleccion": "Gana Stephen F. Austin",
+    "prob": 0.7857,
+    "momio_justo": 1.27,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Stephen F. Austin -6.5 (hándicap)",
+      0.6269
+     ],
+     [
+      "Total",
+      "Más de 135.5",
+      0.6162
+     ],
+     [
+      "Por equipo",
+      "Stephen F. Austin: más de 71.5",
+      0.6509
+     ]
+    ],
+    "nota": "Stephen F. Austin parte con ventaja (79%)",
+    "dep": "usa",
+    "mercado": "Gana Stephen F. Austin",
+    "partido_id": "ncaaw-20261204-sfa-oma",
+    "local": "Omaha",
+    "visitante": "Stephen F. Austin"
+   },
+   {
+    "partido": "Chicago Blackhawks @ St. Louis Blues",
+    "liga": "NHL",
+    "fecha": "2026-12-04",
+    "hora": "19:00",
+    "seleccion": "St. Louis Blues +1.5 (hándicap)",
+    "prob": 0.8354,
+    "momio_justo": 1.2,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana St. Louis Blues",
+      0.6956
+     ],
+     [
+      "Hándicap",
+      "Chicago Blackhawks +1.5 (hándicap)",
+      0.6007
+     ],
+     [
+      "Total",
+      "Menos de 6.5",
+      0.5685
+     ]
+    ],
+    "nota": "Chicago Blackhawks llega con poco descanso",
+    "dep": "usa",
+    "mercado": "St. Louis Blues +1.5 (hándicap)",
+    "partido_id": "nhl-20261204-chi-stl",
+    "local": "St. Louis Blues",
+    "visitante": "Chicago Blackhawks"
+   },
+   {
+    "partido": "Buffalo Sabres @ Vancouver Canucks",
+    "liga": "NHL",
+    "fecha": "2026-12-04",
+    "hora": "20:00",
+    "seleccion": "Buffalo Sabres +1.5 (hándicap)",
+    "prob": 0.8066,
+    "momio_justo": 1.24,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Buffalo Sabres",
+      0.6397
+     ],
+     [
+      "Hándicap",
+      "Vancouver Canucks +1.5 (hándicap)",
+      0.6296
+     ],
+     [
+      "Total",
+      "Más de 5.5",
+      0.6372
+     ]
+    ],
+    "nota": "Buffalo Sabres llega con poco descanso",
+    "dep": "usa",
+    "mercado": "Buffalo Sabres +1.5 (hándicap)",
+    "partido_id": "nhl-20261204-buf-van",
+    "local": "Vancouver Canucks",
+    "visitante": "Buffalo Sabres"
+   }
+  ],
+  "prob": 0.4465,
+  "momio_justo": 2.24
+ }
+}
