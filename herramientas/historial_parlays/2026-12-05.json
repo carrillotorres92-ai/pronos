@@ -1,0 +1,345 @@
+{
+ "fecha": "2026-12-05",
+ "futbol": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Nacional – Benfica",
+    "liga": "Primeira Liga",
+    "fecha": "2026-12-05",
+    "hora": "09:30",
+    "seleccion": "Gana Benfica",
+    "prob": 0.8424,
+    "momio_justo": 1.19,
+    "cuota": 1.14,
+    "grupo": "Resultado",
+    "cajas": [
+     [
+      "Resultado",
+      "Nacional o Benfica",
+      0.8935
+     ],
+     [
+      "Goles",
+      "Benfica: más de 1.5 goles",
+      0.7991
+     ],
+     [
+      "Córners",
+      "Más de 8.5 córners",
+      0.6317
+     ],
+     [
+      "Tarjetas",
+      "Menos de 6.5 amarillas",
+      0.7974
+     ]
+    ],
+    "nota": "Benfica viaja a Madeira sin Jhon Durán",
+    "dep": "futbol",
+    "mercado": "Gana Benfica",
+    "partido_id": "P1|Nacional|Benfica|2026-12-05",
+    "local": "Nacional",
+    "visitante": "Benfica"
+   },
+   {
+    "partido": "Willem II – Feyenoord",
+    "liga": "Eredivisie",
+    "fecha": "2026-12-05",
+    "hora": "09:30",
+    "seleccion": "Gana Feyenoord",
+    "prob": 0.8135,
+    "momio_justo": 1.23,
+    "cuota": 1.18,
+    "grupo": "Resultado",
+    "cajas": [
+     [
+      "Resultado",
+      "Willem II o Feyenoord",
+      0.8823
+     ],
+     [
+      "Goles",
+      "Feyenoord: más de 1.5 goles",
+      0.7961
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.6537
+     ],
+     [
+      "Tarjetas",
+      "Menos de 4.5 amarillas",
+      0.8357
+     ]
+    ],
+    "nota": "Feyenoord sin Zechiël en Tilburgo",
+    "dep": "futbol",
+    "mercado": "Gana Feyenoord",
+    "partido_id": "N1|Willem II|Feyenoord|2026-12-05",
+    "local": "Willem II",
+    "visitante": "Feyenoord"
+   },
+   {
+    "partido": "Aalesund – Bodo/Glimt",
+    "liga": "Eliteserien",
+    "fecha": "2026-12-05",
+    "hora": "09:00",
+    "seleccion": "Bodo/Glimt: más de 1.5 goles",
+    "prob": 0.8488,
+    "momio_justo": 1.18,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "cajas": [
+     [
+      "Resultado",
+      "Bodo/Glimt o empate",
+      0.9005
+     ],
+     [
+      "Goles",
+      "Bodo/Glimt: más de 2.5 goles",
+      0.6374
+     ],
+     [
+      "Córners",
+      "Más de 9.5 córners",
+      0.6511
+     ],
+     [
+      "Tarjetas",
+      "Menos de 4.5 amarillas",
+      0.8114
+     ]
+    ],
+    "nota": "Bodo/Glimt parte como favorito claro (77%).",
+    "dep": "futbol",
+    "mercado": "Bodo/Glimt: más de 1.5 goles",
+    "partido_id": "NOR|Aalesund|Bodo/Glimt|2026-12-05",
+    "local": "Aalesund",
+    "visitante": "Bodo/Glimt"
+   },
+   {
+    "partido": "Barcelona – Celta de Vigo",
+    "liga": "LaLiga",
+    "fecha": "2026-12-05",
+    "hora": "14:00",
+    "seleccion": "Barcelona: más de 1.5 goles",
+    "prob": 0.833,
+    "momio_justo": 1.2,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "cajas": [
+     [
+      "Resultado",
+      "Gana Barcelona",
+      0.8408
+     ],
+     [
+      "Goles",
+      "Más de 1.5 goles",
+      0.902
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.63
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7409
+     ]
+    ],
+    "nota": "Barça sin Lamine Yamal ni De Jong ante el Celta",
+    "dep": "futbol",
+    "mercado": "Barcelona: más de 1.5 goles",
+    "partido_id": "SP1|Barcelona|Celta|2026-12-05",
+    "local": "Barcelona",
+    "visitante": "Celta de Vigo"
+   },
+   {
+    "partido": "Bayer Leverkusen – Borussia Mönchengladbach",
+    "liga": "Bundesliga",
+    "fecha": "2026-12-05",
+    "hora": "08:30",
+    "seleccion": "Patrik Schick: 2 o más tiros (si es titular)",
+    "prob": 0.8948,
+    "momio_justo": 1.12,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Bayer Leverkusen o empate",
+      0.8919
+     ],
+     [
+      "Goles",
+      "Bayer Leverkusen: más de 1.5 goles",
+      0.7707
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.6901
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8074
+     ]
+    ],
+    "nota": "Leverkusen sin Andrich ante un Gladbach con cuatro bajas",
+    "dep": "futbol",
+    "mercado": "Patrik Schick: 2 o más tiros (si es titular)",
+    "partido_id": "D1|Leverkusen|M'gladbach|2026-12-05",
+    "local": "Bayer Leverkusen",
+    "visitante": "Borussia Mönchengladbach"
+   }
+  ],
+  "prob": 0.4336,
+  "momio_justo": 2.31
+ },
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Mercer @ Mississippi Valley State",
+    "liga": "NCAAW",
+    "fecha": "2026-12-05",
+    "hora": "14:00",
+    "seleccion": "Gana Mercer",
+    "prob": 0.8468,
+    "momio_justo": 1.18,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Mercer -9.5 (hándicap)",
+      0.6322
+     ],
+     [
+      "Total",
+      "Más de 126.5",
+      0.6261
+     ],
+     [
+      "Por equipo",
+      "Mercer: más de 68.5",
+      0.6616
+     ]
+    ],
+    "nota": "Mississippi Valley State busca cortar 9 derrotas seguidas",
+    "dep": "usa",
+    "mercado": "Gana Mercer",
+    "partido_id": "ncaaw-20261205-mer-mvsu",
+    "local": "Mississippi Valley State",
+    "visitante": "Mercer"
+   },
+   {
+    "partido": "Tennessee State @ Florida A&M",
+    "liga": "NCAAM",
+    "fecha": "2026-12-05",
+    "hora": "17:00",
+    "seleccion": "Gana Tennessee State",
+    "prob": 0.8212,
+    "momio_justo": 1.22,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Tennessee State -7.5 (hándicap)",
+      0.6251
+     ],
+     [
+      "Total",
+      "Menos de 150.5",
+      0.6105
+     ],
+     [
+      "Por equipo",
+      "Florida A&M: menos de 71.5",
+      0.6603
+     ]
+    ],
+    "nota": "Florida A&M busca cortar 8 derrotas seguidas",
+    "dep": "usa",
+    "mercado": "Gana Tennessee State",
+    "partido_id": "ncaam-20261205-tnst-famu",
+    "local": "Florida A&M",
+    "visitante": "Tennessee State"
+   },
+   {
+    "partido": "Dallas Stars @ Vancouver Canucks",
+    "liga": "NHL",
+    "fecha": "2026-12-05",
+    "hora": "21:00",
+    "seleccion": "Dallas Stars +1.5 (hándicap)",
+    "prob": 0.8701,
+    "momio_justo": 1.15,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Dallas Stars",
+      0.7423
+     ],
+     [
+      "Total",
+      "Menos de 7.5",
+      0.6969
+     ]
+    ],
+    "nota": "Vancouver Canucks llega con poco descanso",
+    "dep": "usa",
+    "mercado": "Dallas Stars +1.5 (hándicap)",
+    "partido_id": "nhl-20261205-dal-van",
+    "local": "Vancouver Canucks",
+    "visitante": "Dallas Stars"
+   },
+   {
+    "partido": "Toronto Maple Leafs @ Carolina Hurricanes",
+    "liga": "NHL",
+    "fecha": "2026-12-05",
+    "hora": "18:00",
+    "seleccion": "Carolina Hurricanes +1.5 (hándicap)",
+    "prob": 0.8559,
+    "momio_justo": 1.17,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Carolina Hurricanes",
+      0.7136
+     ],
+     [
+      "Hándicap",
+      "Toronto Maple Leafs +1.5 (hándicap)",
+      0.559
+     ],
+     [
+      "Total",
+      "Más de 5.5",
+      0.6244
+     ]
+    ],
+    "nota": "Carolina Hurricanes parte con ventaja (71%)",
+    "dep": "usa",
+    "mercado": "Carolina Hurricanes +1.5 (hándicap)",
+    "partido_id": "nhl-20261205-tor-car",
+    "local": "Carolina Hurricanes",
+    "visitante": "Toronto Maple Leafs"
+   }
+  ],
+  "prob": 0.5179,
+  "momio_justo": 1.93
+ }
+}
