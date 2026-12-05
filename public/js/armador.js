@@ -72,34 +72,59 @@ async function refrescar() {
 }
 
 // ---------- explorador: liga, partido y mercados ----------
+// 5-dic-2026: un solo selector de liga con todos los deportes. Fútbol para todos los planes; con VIP, también
+// NBA, NFL, NHL, MLB, LMP, LMB y NCAA, para armar un boleto mixto sin cambiar de deporte arriba.
+const esVip = () => ctx?.plan === 'vip';
+const NOMBRE_DEP = { futbol: 'Fútbol', usa: 'NBA, NFL, NHL, MLB, LMP, LMB y NCAA' };
 let estado = { dep: null, liga: '', partido: '', buscar: '' };
+let depInicial = null;
 
 async function pintarExplorador(dep) {
   const caja = $('[data-arm-explorador]');
-  let c;
-  try { c = await catalogo(dep); } catch (e) {
-    caja.replaceChildren(el('p', 'ayuda error', e.vip ? 'NBA, NFL, NHL, MLB, Liga Mexicana del Pacífico y NCAA son del plan VIP.' : 'No se pudieron leer los pronósticos. Vuelve a intentarlo en un momento.'));
+  const deps = esVip() ? ['futbol', 'usa'] : ['futbol'];
+  const cats = {};
+  await Promise.all(deps.map(async (d) => { try { cats[d] = await catalogo(d); } catch { /* sin datos de ese deporte */ } }));
+  if (!Object.keys(cats).length) {
+    caja.replaceChildren(el('p', 'ayuda error', 'No se pudieron leer los pronósticos. Vuelve a intentarlo en un momento.'));
     return;
   }
-  if (estado.dep !== dep) estado = { dep, liga: '', partido: '', buscar: '' };
-  if (!c.partidos.length) { caja.replaceChildren(el('p', 'nota', 'No hay partidos por empezar en los próximos días.')); return; }
-  const ligas = [...new Set(c.partidos.map((x) => x.liga))].sort((a, b) => nombreLiga(a).localeCompare(nombreLiga(b)));
-  if (!ligas.includes(estado.liga)) estado.liga = ligas[0];
+  // ligas de cada deporte, con su valor «deporte|liga»
+  const grupos = deps.filter((d) => cats[d]?.partidos.length).map((d) => [d, [...new Set(cats[d].partidos.map((x) => x.liga))].sort((a, b) => nombreLiga(a).localeCompare(nombreLiga(b)))]);
+  if (!grupos.length) { caja.replaceChildren(el('p', 'nota', 'No hay partidos por empezar en los próximos días.')); return; }
+  const valores = grupos.flatMap(([d, ls]) => ls.map((l) => `${d}|${l}`));
+  // al entrar desde el selector de deporte de arriba, abre en la primera liga de ese deporte
+  if (depInicial !== dep) { depInicial = dep; const g = grupos.find(([d]) => d === dep); if (g) estado = { dep, liga: g[1][0], partido: '', buscar: '' }; }
+  if (!valores.includes(`${estado.dep}|${estado.liga}`)) { const [d, ls] = grupos[0]; estado = { dep: d, liga: ls[0], partido: '', buscar: '' }; }
+  const c = cats[estado.dep];
   const deLiga = c.partidos.filter((x) => x.liga === estado.liga);
   if (!deLiga.some((x) => x.id === estado.partido)) estado.partido = deLiga[0]?.id ?? '';
 
   const ctl = el('div', 'controles armar__filtros');
   const campo = (id, texto, ctrl) => { const d = el('div', 'campo'); const l = el('label', null, texto); l.htmlFor = id; ctrl.id = id; d.append(l, ctrl); return d; };
-  const sl = el('select', 'selector'); ligas.forEach((l) => sl.append(new Option(nombreLiga(l), l))); sl.value = estado.liga;
+  const sl = el('select', 'selector');
+  for (const [d, ls] of grupos) {
+    const og = document.createElement('optgroup'); og.label = NOMBRE_DEP[d];
+    ls.forEach((l) => og.append(new Option(nombreLiga(l), `${d}|${l}`)));
+    sl.append(og);
+  }
+  sl.value = `${estado.dep}|${estado.liga}`;
   const sp = el('select', 'selector');
   deLiga.forEach((x) => sp.append(new Option(`${fechaCorta(x.fecha)}${x.hora ? ` ${x.hora}` : ''} · ${x.nombre}`, x.id))); sp.value = estado.partido;
-  const ib = el('input'); ib.type = 'search'; ib.placeholder = 'Ej. goles, córners, Mbappé'; ib.value = estado.buscar; ib.autocomplete = 'off';
+  const ib = el('input'); ib.type = 'search'; ib.value = estado.buscar; ib.autocomplete = 'off';
+  ib.placeholder = estado.dep === 'usa' ? 'Ej. gana, total, hándicap' : 'Ej. goles, córners, Mbappé';
   ctl.append(campo('arm-liga', 'Liga', sl), campo('arm-partido', 'Partido', sp), campo('arm-buscar', 'Buscar mercado', ib));
   const lista = el('div', 'armar__mercados');
-  sl.addEventListener('change', () => { estado.liga = sl.value; estado.partido = ''; estado.buscar = ''; pintarExplorador(dep); });
+  sl.addEventListener('change', () => { const [d, ...l] = sl.value.split('|'); estado = { dep: d, liga: l.join('|'), partido: '', buscar: '' }; pintarExplorador(dep); });
   sp.addEventListener('change', () => { estado.partido = sp.value; pintarMercados(c, lista); });
   ib.addEventListener('input', () => { estado.buscar = ib.value; pintarMercados(c, lista); });
-  caja.replaceChildren(ctl, lista);
+  const out = [ctl];
+  if (!esVip()) {
+    const p = el('p', 'nota armar__vip');
+    const a = el('a', null, 'plan VIP'); a.href = 'cuenta.html?plan=vip';
+    p.append('NBA, NFL, NHL, MLB, LMP, LMB y NCAA se pueden agregar a tu boleto con el ', a, '.');
+    out.push(p);
+  }
+  caja.replaceChildren(...out, lista);
   pintarMercados(c, lista);
 }
 
@@ -270,7 +295,7 @@ async function descargar(boton) {
 function repintar() {
   pintarBoleto();
   const c = catalogos[estado.dep];
-  const lista = $('.armar__mercados');
+  const lista = $('.armar__mercados');  // catálogo del deporte de la liga elegida
   if (c && lista) pintarMercados(c, lista);
 }
 
