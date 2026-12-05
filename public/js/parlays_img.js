@@ -8,7 +8,7 @@ const C = {
   bg: '#0f1029', bg2: '#181a3d', bg3: '#262955', ink: '#f4f2ea', ink2: '#c3c4d6', mut: '#9a9bb5',
   acc: '#f6c445', px: '#fbd75a', verde: '#6fd77d', rojo: '#f4776a', sombra: '#07081a', titulo2: '#7a3412',
 };
-const F = { disp: '"Jersey 15", sans-serif', body: '"Chakra Petch", sans-serif', pix: '"Press Start 2P", monospace' };
+const F = { disp: '"Outfit", sans-serif', body: '"Outfit", sans-serif', pix: '"Outfit", sans-serif' };
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const fechaTxt = (iso) => { const d = new Date(`${iso}T12:00:00`); return `${DIAS[d.getDay()]} ${d.getDate()} ${MESES[d.getMonth()]}`; };
@@ -20,7 +20,7 @@ const colorProb = (p) => (p >= 0.7 ? C.verde : p >= 0.6 ? C.px : C.rojo);
 
 let fuentes = null;
 function cargarFuentes() {
-  fuentes ??= Promise.all([`400 60px ${F.disp}`, `600 30px ${F.body}`, `400 30px ${F.body}`, `400 24px ${F.pix}`]
+  fuentes ??= Promise.all([`700 60px ${F.disp}`, `600 30px ${F.body}`, `400 30px ${F.body}`, `700 24px ${F.pix}`]
     .map((f) => document.fonts?.load(f).catch(() => null)).concat(Object.values(RIESGO).map(([, src]) => cargarImg(src)))).catch(() => null);
   return fuentes;
 }
@@ -62,23 +62,29 @@ function dibujar(p, nombreLiga) {
   // marca a la izquierda; nivel de riesgo con su color y Pixi arriba a la derecha
   const [colR, srcR] = RIESGO[p.riesgo] || [C.px, 'media/pixi-parlay.png'];
   ctx.textBaseline = 'alphabetic';
-  ctx.font = `24px ${F.pix}`; ctx.fillStyle = C.px; ctx.fillText('PIXELPICKS', M, y + 24);
-  const wm = ctx.measureText('PIXELPICKS').width;
-  ctx.fillRect(M + wm + 8, y - 2, 60, 32); ctx.fillStyle = C.bg; ctx.fillText('MX', M + wm + 14, y + 24);
+  // logo: P de pixeles (15 piezas + punto amarillo), PixelPicks y sello MX naranja
+  const pz = 6.2, pg = 7.3, LOGO = [[0,0],[1,0],[2,0],[3,0],[4,1],[4,2],[3,3],[2,3],[1,3],[0,3],[0,1],[0,2],[0,4],[0,5],[0,6]];
+  ctx.fillStyle = C.ink; LOGO.forEach(([c, r]) => { ctx.beginPath(); ctx.roundRect(M + c * pg, y - 18 + r * pg, pz, pz, 1.2); ctx.fill(); });
+  ctx.fillStyle = C.acc; ctx.beginPath(); ctx.roundRect(M + 3 * pg - 1, y - 18 + 6 * pg, pz, pz, 1.2); ctx.fill();
+  ctx.font = `700 40px ${F.disp}`; ctx.fillStyle = C.ink; ctx.fillText('PixelPicks', M + 50, y + 32);
+  const wm = ctx.measureText('PixelPicks').width;
+  ctx.save(); ctx.translate(M + 50 + wm + 12, y + 2); ctx.rotate(-0.07);
+  ctx.fillStyle = '#3b1206'; ctx.strokeStyle = '#fd9320'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(0, 0, 54, 34, 6); ctx.fill(); ctx.stroke();
+  ctx.font = `700 22px ${F.disp}`; ctx.fillStyle = '#ffd9a8'; ctx.fillText('MX', 11, 25); ctx.restore();
   const AV_W = 176, AV_H = Math.round(AV_W * 272 / 224);
   const pixi = IMGS[srcR] && IMGS[srcR].__img;
-  if (pixi) { ctx.imageSmoothingEnabled = false; ctx.drawImage(pixi, W - M - AV_W, y - 40, AV_W, AV_H); ctx.imageSmoothingEnabled = true; }
+  if (pixi) { ctx.imageSmoothingEnabled = true; ctx.drawImage(pixi, W - M - AV_W, y - 40, AV_W, AV_H); ctx.imageSmoothingEnabled = true; }
   ctx.textAlign = 'right';
   ctx.font = `400 26px ${F.body}`; ctx.fillStyle = C.mut; ctx.fillText('Nivel de riesgo', W - M - (pixi ? AV_W + 18 : 0), y + 66);
-  ctx.font = `400 92px ${F.disp}`; ctx.fillStyle = colR;
+  ctx.font = `700 92px ${F.disp}`; ctx.fillStyle = colR;
   ctx.fillText((p.riesgo || p.nombre).toUpperCase(), W - M - (pixi ? AV_W + 18 : 0), y + 144);
   ctx.textAlign = 'left';
   y += AV_H - 20;
   // título centrado en una línea (se achica si no cabe)
   const titulo = p.titulo || 'Parlay del día';
   let tam = 104;
-  ctx.font = `400 ${tam}px ${F.disp}`;
-  while (ctx.measureText(titulo).width > AN && tam > 60) { tam -= 4; ctx.font = `400 ${tam}px ${F.disp}`; }
+  ctx.font = `700 ${tam}px ${F.disp}`;
+  while (ctx.measureText(titulo).width > AN && tam > 60) { tam -= 4; ctx.font = `700 ${tam}px ${F.disp}`; }
   ctx.textAlign = 'center';
   ctx.fillStyle = C.titulo2; ctx.fillText(titulo, W / 2 + 6, y + tam * 0.86 + 6);
   ctx.fillStyle = C.acc; ctx.fillText(titulo, W / 2, y + tam * 0.86);
@@ -107,8 +113,8 @@ function dibujar(p, nombreLiga) {
     ctx.font = `400 22px ${F.body}`; ctx.fillStyle = C.mut;
     ctx.fillText(`${s.hora ?? ''}${s.hora ? ' · ' : ''}${nombreLiga(s.liga ?? '')}`, M + PAD, yy);
     yy += 58;
-    let tp = 54; ctx.font = `400 ${tp}px ${F.disp}`;
-    while (ctx.measureText(s.partido).width > IN && tp > 36) { tp -= 2; ctx.font = `400 ${tp}px ${F.disp}`; }
+    let tp = 54; ctx.font = `700 ${tp}px ${F.disp}`;
+    while (ctx.measureText(s.partido).width > IN && tp > 36) { tp -= 2; ctx.font = `700 ${tp}px ${F.disp}`; }
     ctx.fillStyle = C.ink; ctx.fillText(s.partido, M + PAD, yy);
     yy += 20;
     // pick principal
@@ -117,7 +123,7 @@ function dibujar(p, nombreLiga) {
     ctx.font = `600 31px ${F.body}`; ctx.fillStyle = C.px;
     ls.forEach((l, i) => ctx.fillText(l, M + PAD + 18, yy + 30 + 38 * (i + 1)));
     ctx.font = `400 22px ${F.body}`; ctx.fillStyle = C.ink2; ctx.fillText(mo, M + PAD + 18, yy + 30 + 38 * ls.length + 40);
-    ctx.font = `400 70px ${F.disp}`; ctx.fillStyle = colorProb(s.prob); ctx.textAlign = 'right';
+    ctx.font = `700 70px ${F.disp}`; ctx.fillStyle = colorProb(s.prob); ctx.textAlign = 'right';
     ctx.fillText(pct(s.prob), M + PAD + IN - 18, yy + hPick / 2 + 24); ctx.textAlign = 'left';
     yy += hPick + 14;
     // cajas del encuentro, dos por fila
@@ -129,7 +135,7 @@ function dibujar(p, nombreLiga) {
       ctx.font = `400 22px ${F.body}`; ctx.fillStyle = C.ink;
       const ml = lineas(ctx, mer, cw - 32 - 96, 2);
       ml.forEach((l, k) => ctx.fillText(l, cx + 16, cy + 52 + 22 * k - (ml.length > 1 ? 8 : 0)));
-      ctx.font = `400 40px ${F.disp}`; ctx.fillStyle = colorProb(pr); ctx.textAlign = 'right';
+      ctx.font = `700 40px ${F.disp}`; ctx.fillStyle = colorProb(pr); ctx.textAlign = 'right';
       ctx.fillText(pct(pr), cx + cw - 16, cy + 54); ctx.textAlign = 'left';
     });
     yy += filas * 92;
@@ -143,10 +149,10 @@ function dibujar(p, nombreLiga) {
   // si los juntas
   y += 6;
   caja(ctx, M, y, AN, 150, C.bg2, C.verde, 4);
-  ctx.font = `400 50px ${F.disp}`; ctx.fillStyle = C.verde; ctx.fillText('Si los juntas', M + 30, y + 58);
+  ctx.font = `700 50px ${F.disp}`; ctx.fillStyle = C.verde; ctx.fillText('Si los juntas', M + 30, y + 58);
   ctx.font = `400 26px ${F.body}`; ctx.fillStyle = C.ink2;
   ctx.fillText(`Probabilidad de acertar las ${p.selecciones.length}`, M + 30, y + 112);
-  ctx.font = `400 76px ${F.disp}`; ctx.fillStyle = C.verde; ctx.textAlign = 'right';
+  ctx.font = `700 76px ${F.disp}`; ctx.fillStyle = C.verde; ctx.textAlign = 'right';
   ctx.fillText(pct(total), W - M - 30, y + 108); ctx.textAlign = 'left';
   y += 150 + 18;
   // 3-dic-2026 («Mi parlay»): momio justo del parlay y lo que pagaría la cantidad que el usuario quiso calcular
@@ -154,7 +160,7 @@ function dibujar(p, nombreLiga) {
     const fs = p.calculo.filas || [];
     const hc = 64 + 58 + fs.length * 74 + 24;
     caja(ctx, M, y, AN, hc, C.bg2, C.acc, 4);
-    ctx.font = `400 44px ${F.disp}`; ctx.fillStyle = C.acc; ctx.fillText(`Si apuestas ${p.calculo.apuesta}`, M + 30, y + 54);
+    ctx.font = `700 44px ${F.disp}`; ctx.fillStyle = C.acc; ctx.fillText(`Si apuestas ${p.calculo.apuesta}`, M + 30, y + 54);
     ctx.font = `400 24px ${F.body}`; ctx.fillStyle = C.ink2; ctx.textAlign = 'right';
     ctx.fillText(`Momio justo ${p.calculo.justo}`, W - M - 30, y + 52); ctx.textAlign = 'left';
     let yc = y + 64 + 40;
@@ -165,7 +171,7 @@ function dibujar(p, nombreLiga) {
       ctx.fillStyle = C.bg3; ctx.fillRect(M + 30, yc, AN - 60, 2);
       ctx.font = `600 27px ${F.body}`; ctx.fillStyle = C.ink; ctx.fillText(n, M + 30, yc + 36);
       ctx.font = `400 21px ${F.body}`; ctx.fillStyle = C.ink2; ctx.fillText(det, M + 30, yc + 64);
-      ctx.font = `400 50px ${F.disp}`; ctx.fillStyle = C.verde; ctx.textAlign = 'right';
+      ctx.font = `700 50px ${F.disp}`; ctx.fillStyle = C.verde; ctx.textAlign = 'right';
       ctx.fillText(gan, W - M - 30, yc + 54); ctx.textAlign = 'left';
       yc += 74;
     }
