@@ -347,12 +347,9 @@ th .linkbtn { display: block; margin-top: var(--space-3xs); font-size: var(--tex
 }
 .armar__boleto .ayuda:empty { display: none; }
 
-/* Props (6-dic-2026, VIP): una tarjeta por prop con quién, línea, últimos 10 juegos y los dos lados */
+/* tarjetas de jugador (Tendencias de otros deportes): quién, línea, últimos juegos y datos */
 .segmentos { display: flex; gap: var(--space-xs); margin-bottom: var(--space-md); }
 .segmentos .btn[aria-pressed="true"] { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
-[data-props-conteo] { margin: 0 0 var(--space-xs); }
-[data-props-ayuda]:empty { display: none; }
-[data-props-ayuda] { color: var(--color-error); }
 .props { display: grid; gap: var(--space-sm); }
 .props > .btn { justify-self: center; }
 .prop { display: grid; grid-template-columns: minmax(10rem, 1.3fr) minmax(7rem, .8fr) minmax(9rem, 1fr) minmax(16rem, 2fr); gap: var(--space-md); align-items: center;
@@ -417,7 +414,26 @@ th .linkbtn { display: block; margin-top: var(--space-3xs); font-size: var(--tex
 /* con Props / Tendencias hay una pestaña más: sin cortes de línea y más juntas en pantallas medianas */
 .tabs a, .top__der, .top__der a { white-space: nowrap; }
 @media (min-width: 60.01rem) and (max-width: 90rem) { .tabs { margin-left: var(--space-sm); } .tabs a { padding: 0 var(--space-sm); } }
-/* filtros de Props en el celular: los selectores no se salen de la pantalla */
-[data-props-controles] .campo { min-width: 0; max-width: 100%; }
-[data-props-controles] select, [data-props-controles] input { max-width: 100%; }
-@media (max-width: 40rem) { [data-props-controles] .campo { flex: 1 1 100%; } [data-props-controles] select, [data-props-controles] input { width: 100%; } }
+
+/* Tendencias de otros deportes (6-dic-2026) */
+.segmentos { flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); }
+.segmentos > div { display: flex; gap: var(--space-xs); }
+[data-tu-conteo] { margin: 0 0 var(--space-xs); }
+[data-tu-ayuda]:empty { display: none; }
+[data-tu-ayuda] { color: var(--color-error); }
+[data-tu-controles] .campo { min-width: 0; max-width: 100%; }
+[data-tu-controles] select, [data-tu-controles] input { max-width: 100%; }
+@media (max-width: 40rem) { [data-tu-controles] .campo { flex: 1 1 100%; } [data-tu-controles] select, [data-tu-controles] input { width: 100%; } }
+[data-tu-lista] { display: grid; gap: var(--space-md); }
+.tu-mas { justify-self: center; }
+.tu-juego { padding: var(--space-md); display: grid; gap: var(--space-sm); }
+.tu-juego__cab h3 { font-size: var(--px-m); }
+.tu-juego__hoy { font-size: var(--text-sm); color: var(--color-accent); font-weight: 600; }
+.tu-tabla th.eq small { display: block; color: var(--color-muted); font-weight: 400; font-size: var(--text-xs); }
+.tu-tabla td.num .forma { display: flex; justify-content: flex-end; margin-top: 3px; }
+.tu-tabla .forma i { width: 1.2em; height: 1.2em; }
+.tu-jug { grid-template-columns: minmax(10rem, 1.3fr) minmax(6rem, .7fr) minmax(9rem, 1fr) minmax(12rem, 1.5fr) auto; }
+.tu-jug__datos { display: grid; gap: 2px; font-size: var(--text-sm); color: var(--color-ink-2); }
+.tu-jug__datos .tu-arriba { color: var(--color-success); } .tu-jug__datos .tu-abajo { color: var(--color-error); }
+@media (max-width: 60rem) { .tu-jug { grid-template-columns: 1fr 1fr; } .tu-jug__btn { grid-column: 1 / -1; } }
+@media (max-width: 30rem) { .tu-jug { grid-template-columns: 1fr; } }

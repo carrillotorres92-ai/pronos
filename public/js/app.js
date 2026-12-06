@@ -3,7 +3,7 @@ import { dibujarParlaysImagen } from './parlays_img.js';
 import { proteger } from './proteger.js';
 import { iniciarMis, vistaMis } from './misparlays.js';
 import { iniciarArmador, vistaArmar } from './armador.js';
-import { iniciarProps, vistaProps } from './props.js';
+import { iniciarTendUsa, vistaTendUsa } from './tendencias_usa.js';
 import { iniciarTendencias, vistaTendencias, formaEn } from './tendencias.js';
 
 const $ = (s) => document.querySelector(s);
@@ -56,7 +56,7 @@ const cache = {};
 const datos = (n) => (cache[n] ??= cargar(n).catch((e) => { delete cache[n]; throw e; }));
 iniciarMis({ datos, plan: sub?.demo ? 'vip' : sub?.plan, admin: (u?.email ?? '').toLowerCase() === 'admin@admin.com' });
 iniciarArmador({ datos, plan: sub?.demo ? 'vip' : sub?.plan, email: u?.email });
-iniciarProps({ datos, errorEn: (...a) => errorEn(...a) });
+iniciarTendUsa({ datos, errorEn: (...a) => errorEn(...a) });
 iniciarTendencias({ datos, errorEn: (...a) => errorEn(...a) });
 
 
@@ -750,9 +750,9 @@ function pintar() {
   $('[data-h-rend]').textContent = dep === 'usa' ? 'Acierto por liga' : 'Error por liga';
   $('[data-p-rend]').textContent = dep === 'usa' ? 'Acierto del favorito y de la recomendación del día en la temporada.' : 'RPS de lo publicado antes de cada partido. Menos es mejor.';
   const VISTAS = dep === 'usa'
-    ? { partidos: partidosUsa, analisis: analisisUsa, parlays: parlaysUsa, resultados: resultadosUsa, posiciones: vistaPosiciones, mis: vistaMis, armar: () => vistaArmar('usa'), props: vistaProps }
+    ? { partidos: partidosUsa, analisis: analisisUsa, parlays: parlaysUsa, resultados: resultadosUsa, posiciones: vistaPosiciones, mis: vistaMis, armar: () => vistaArmar('usa'), tendencias: vistaTendUsa }
     : { partidos: vistaPartidos, analisis: vistaAnalisis, parlays: vistaParlays, resultados: vistaResultados, posiciones: vistaPosiciones, mis: vistaMis, armar: () => vistaArmar('futbol'), tendencias: vistaTendencias };
-  document.querySelectorAll('.tabs [data-solo]').forEach((a) => { a.hidden = a.dataset.solo !== dep; });
+  $('[data-tend-fut]').hidden = dep === 'usa'; $('[data-tend-usa]').hidden = dep !== 'usa';
   const v = VISTAS[estado().vista] ? estado().vista : 'partidos';
   document.querySelectorAll('[data-panel]').forEach((s) => { s.hidden = bloqueado || s.dataset.panel !== v; });
   document.querySelectorAll('[data-vista]').forEach((a) => (a.dataset.vista === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));

@@ -397,7 +397,19 @@ def construir_usa(t):
         "usa/fiabilidad.json": leer_usa("fiabilidad.json", []),
         "usa/posiciones.json": [{k: v for k, v in r.items() if k not in ("clave", "abr")} for r in leer_usa("posiciones.json", [])],
         "usa/props.json": _props_usa(por_id),
+        "usa/tendencias.json": _tendencias_usa(por_id),
     }
+
+
+def _tendencias_usa(por_id):
+    """Últimos 10 juegos de cada equipo con juego por jugar (Tendencias de otros deportes, 6-dic-2026)."""
+    try:
+        import tendencias_usa
+        datos = Path(os.environ.get("DEPORTES_DATA_DIR", USA.parent.parent / "deportes_data"))
+        return tendencias_usa.construir(leer_usa("juegos.json", []), set(por_id), datos)
+    except Exception as ex:
+        print(f"(sin tendencias de otros deportes: {ex})")
+        return {"equipos": {}}
 
 
 def _props_usa(por_id):

@@ -24,8 +24,7 @@
       <a href="?vista=parlays" data-vista="parlays">Parlays</a>
       <a href="?vista=resultados" data-vista="resultados">Resultados</a>
       <a href="?vista=posiciones" data-vista="posiciones">Posiciones</a>
-      <a href="?vista=tendencias" data-vista="tendencias" data-solo="futbol">Tendencias</a>
-      <a href="?vista=props" data-vista="props" data-solo="usa">Props</a>
+      <a href="?vista=tendencias" data-vista="tendencias">Tendencias</a>
       <a href="?vista=mis" data-vista="mis">Generador</a>
       <a href="?vista=armar" data-vista="armar">Mi parlay</a>
     </nav>
@@ -102,28 +101,33 @@
     </div>
   </section>
 
-  <section data-panel="props" aria-labelledby="h-props" hidden>
-    <h1 class="titulo" id="h-props">Props</h1>
-    <p class="nota franja">Props de jugadores y de equipos con la probabilidad del modelo, el momio justo, lo típico de la temporada y los últimos juegos contra la línea. Ordenados por la ventaja del modelo: con momio de casa, el valor esperado; sin momio, cuánto se aleja de lo típico.</p>
-    <div class="segmentos" role="group" aria-label="Tipo de props">
-      <button type="button" class="btn btn--quiet" data-props-vista="jugadores" aria-pressed="true">Jugadores</button>
-      <button type="button" class="btn btn--quiet" data-props-vista="equipos" aria-pressed="false">Equipos</button>
-    </div>
-    <div class="controles" data-props-controles></div>
-    <p class="meta" data-props-conteo aria-live="polite"></p>
-    <p class="nota" data-props-leyenda>Barras: últimos 10 juegos del jugador; en verde, los que superaron la línea. Sin momio de casa, la ventaja es cuánto se aparta el modelo de lo típico: puede ser una oportunidad o una señal de algo que el modelo no ve (lesión, cambio de rol). Revisa las barras y compara con el momio que te ofrezcan antes de apostar.</p>
-    <p class="ayuda" data-props-ayuda aria-live="polite"></p>
-    <div class="props" data-props-lista></div>
-  </section>
-
   <section data-panel="tendencias" aria-labelledby="h-tendencias" hidden>
     <h1 class="titulo" id="h-tendencias">Tendencias</h1>
-    <p class="nota franja">Rachas vigentes de 3 o más partidos en la liga y los porcentajes de cada equipo en la temporada actual. Una racha describe lo que pasó; no asegura que siga.</p>
-    <div class="controles" data-tend-controles></div>
-    <h2 class="sub">Rachas</h2>
-    <div class="rachas" data-tend-rachas></div>
-    <h2 class="sub">Temporada por equipo</h2>
-    <div data-tend-tabla></div>
+    <div data-tend-fut>
+      <p class="nota franja">Rachas vigentes de 3 o más partidos en la liga y los porcentajes de cada equipo en la temporada actual. Una racha describe lo que pasó; no asegura que siga.</p>
+      <div class="controles" data-tend-controles></div>
+      <h2 class="sub">Rachas</h2>
+      <div class="rachas" data-tend-rachas></div>
+      <h2 class="sub">Temporada por equipo</h2>
+      <div data-tend-tabla></div>
+    </div>
+    <div data-tend-usa hidden>
+      <p class="nota franja">Cómo les ha ido en sus últimos 5 o 10 juegos a los equipos y jugadores que juegan pronto: récord, puntos, hándicap cubierto, más o menos del total y, por jugador, cuántas veces superó la línea de hoy. Una racha describe lo que pasó; no asegura que siga.</p>
+      <div class="segmentos">
+        <div role="group" aria-label="Equipos o jugadores">
+          <button type="button" class="btn btn--quiet" data-tu-modo="equipos" aria-pressed="true">Equipos</button>
+          <button type="button" class="btn btn--quiet" data-tu-modo="jugadores" aria-pressed="false">Jugadores</button>
+        </div>
+        <div role="group" aria-label="Juegos a considerar">
+          <button type="button" class="btn btn--quiet" data-tu-n="5" aria-pressed="false">Últimos 5</button>
+          <button type="button" class="btn btn--quiet" data-tu-n="10" aria-pressed="true">Últimos 10</button>
+        </div>
+      </div>
+      <div class="controles" data-tu-controles></div>
+      <p class="meta" data-tu-conteo aria-live="polite"></p>
+      <p class="ayuda" data-tu-ayuda aria-live="polite"></p>
+      <div data-tu-lista></div>
+    </div>
   </section>
 
   <section data-panel="armar" aria-labelledby="h-armar" hidden>
