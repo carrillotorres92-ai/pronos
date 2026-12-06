@@ -396,7 +396,19 @@ def construir_usa(t):
         "usa/resultados.json": resultados_usa(t),
         "usa/fiabilidad.json": leer_usa("fiabilidad.json", []),
         "usa/posiciones.json": [{k: v for k, v in r.items() if k not in ("clave", "abr")} for r in leer_usa("posiciones.json", [])],
+        "usa/props.json": _props_usa(por_id),
     }
+
+
+def _props_usa(por_id):
+    """6-dic-2026: apartado «Props» (VIP). Props de jugador de NBA, NHL y NFL con sus últimos 10 juegos."""
+    try:
+        import props_usa
+        datos = Path(os.environ.get("DEPORTES_DATA_DIR", USA.parent.parent / "deportes_data"))
+        return props_usa.construir(leer_usa("mercados.json", []), por_id, datos)
+    except Exception as ex:
+        print(f"(sin props de jugadores: {ex})")
+        return {"stats": {}, "jugadores": []}
 
 
 # «Mejor pronóstico» de la tabla de Partidos (24-nov-2026). Candidatos: resultado, doble oportunidad, goles, goles por
@@ -529,6 +541,13 @@ def construir():
         "web/posiciones.json": [{k: v for k, v in r.items() if k != "clave"} for r in leer("posiciones.json")] if (DASH / "posiciones.json").exists() else [],
         "privado/parlays.json": {"fecha": hoy, "parlays": pls},
     }
+    # 6-dic-2026: forma de cada equipo (últimos 5 y temporada actual contra la anterior) y apartado de tendencias
+    try:
+        import equipos as eqs
+        archivos["web/equipos.json"] = eqs.equipos(DASH.parent, [r for r in leer("partidos.json") if r["id"] in ids])
+        archivos["web/tendencias.json"] = eqs.tendencias(DASH.parent, t.date())
+    except Exception as ex:
+        print(f"(sin forma de equipos ni tendencias: {ex})")
     pt = portada(semana, t)
     if pt:
         archivos["publico/portada.json"] = pt  # bucket público: la portada lo lee sin cuenta

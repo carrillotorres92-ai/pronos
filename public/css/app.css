@@ -346,3 +346,78 @@ th .linkbtn { display: block; margin-top: var(--space-3xs); font-size: var(--tex
   .armar__tabla th:nth-child(3), .armar__tabla td:nth-child(3) { display: none; }
 }
 .armar__boleto .ayuda:empty { display: none; }
+
+/* Props (6-dic-2026, VIP): una tarjeta por prop con quién, línea, últimos 10 juegos y los dos lados */
+.segmentos { display: flex; gap: var(--space-xs); margin-bottom: var(--space-md); }
+.segmentos .btn[aria-pressed="true"] { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+[data-props-conteo] { margin: 0 0 var(--space-xs); }
+[data-props-ayuda]:empty { display: none; }
+[data-props-ayuda] { color: var(--color-error); }
+.props { display: grid; gap: var(--space-sm); }
+.props > .btn { justify-self: center; }
+.prop { display: grid; grid-template-columns: minmax(10rem, 1.3fr) minmax(7rem, .8fr) minmax(9rem, 1fr) minmax(16rem, 2fr); gap: var(--space-md); align-items: center;
+  padding: var(--space-md); background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+.prop--eq { grid-template-columns: minmax(10rem, 1.3fr) minmax(10rem, 1.5fr) minmax(12rem, 1.2fr); }
+.prop__quien, .prop__mer { display: grid; gap: 2px; min-width: 0; }
+.prop__quien strong { color: var(--color-ink); font-size: var(--text-md); }
+.prop small { color: var(--color-muted); font-size: var(--text-xs); }
+.prop__grupo { color: var(--color-ink-2); font-size: var(--text-sm); }
+.prop__linea { font-size: var(--px-l); color: var(--color-accent); line-height: 1; }
+.prop__lados { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--space-xs); }
+.prop__lado { display: grid; gap: 2px; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-rule); border-radius: 10px; }
+.prop__lado > b { font-size: var(--px-m); color: var(--color-ink); }
+.prop__lado .btn { margin-top: var(--space-2xs); justify-self: stretch; text-align: center; padding-inline: var(--space-xs); }
+.prop__lado--mejor { border-color: var(--color-success); }
+.prop small.prop__ventaja { color: var(--color-success); font-weight: 600; }
+.racha { display: grid; gap: 4px; }
+.racha__barras { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 44px; }
+.racha__barras::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--linea); border-top: 1px dashed var(--color-ink-2); }
+.racha__barras span { flex: 1; min-width: 5px; border-radius: 2px 2px 0 0; }
+.racha__si { background: var(--color-success); } .racha__no { background: var(--color-error); opacity: .75; } .racha__x { background: var(--color-rule); }
+@media (max-width: 60rem) {
+  .prop, .prop--eq { grid-template-columns: 1fr 1fr; }
+  .prop__lados { grid-column: 1 / -1; }
+}
+@media (max-width: 30rem) { .prop, .prop--eq { grid-template-columns: 1fr; } }
+
+/* Tendencias (fútbol) */
+.rachas { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--space-md); }
+.racha-caja { padding: var(--space-md); }
+.racha-caja h3 { font-size: var(--px-m); margin-bottom: var(--space-xs); }
+.racha-caja__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); }
+.racha-caja__lista li { display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: center; gap: var(--space-xs); padding-block: 3px; border-bottom: 1px solid var(--color-rule); }
+.racha-caja__lista li:last-child { border-bottom: 0; }
+.racha-caja__n { font-size: var(--px-m); color: var(--color-accent); text-align: center; }
+.racha-caja__eq { display: grid; min-width: 0; }
+.racha-caja__eq span { color: var(--color-ink); font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.racha-caja__eq small { color: var(--color-muted); font-size: var(--text-xs); }
+.tabla-tend th .linkbtn { color: inherit; font: inherit; cursor: pointer; }
+.tabla-tend th .linkbtn.activo { color: var(--color-accent); text-decoration: underline; }
+.tabla-tend th.eq small { color: var(--color-muted); font-weight: 400; }
+
+/* Forma de los equipos en la ficha del partido */
+.forma-partido { display: grid; gap: var(--space-md); border-top: 1px solid var(--color-rule); padding-top: var(--space-sm); }
+.forma-partido > summary { cursor: pointer; font-weight: 600; color: var(--color-ink); }
+.forma-partido[open] > summary { margin-bottom: var(--space-sm); }
+.forma-eq { display: grid; gap: var(--space-xs); margin-bottom: var(--space-md); }
+.forma-eq h3 { font-size: var(--px-m); }
+.forma-eq__ult { display: flex; align-items: center; gap: var(--space-sm); }
+.forma-eq__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: var(--text-sm); }
+.forma-eq__lista li { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: var(--space-xs); align-items: baseline; border-left: 3px solid var(--color-rule); padding-left: var(--space-xs); }
+.forma-eq__lista li.forma-eq__si { border-left-color: var(--color-success); }
+.forma-eq__lista li.forma-eq__empate { border-left-color: var(--color-px); }
+.forma-eq__lista li.forma-eq__no { border-left-color: var(--color-error); }
+.forma-eq__lista b { color: var(--color-ink); }
+.forma-eq__lista small { color: var(--color-muted); font-size: var(--text-xs); }
+.forma-eq__tabla { width: 100%; }
+.forma-eq__tabla caption { text-align: left; font-size: var(--text-xs); color: var(--color-muted); padding-bottom: var(--space-2xs); }
+.forma-eq__tabla th, .forma-eq__tabla td { padding-block: 3px; font-size: var(--text-sm); }
+.forma-eq__tabla tbody th { font-weight: 400; color: var(--color-ink-2); text-align: left; }
+
+/* con Props / Tendencias hay una pestaña más: sin cortes de línea y más juntas en pantallas medianas */
+.tabs a, .top__der, .top__der a { white-space: nowrap; }
+@media (min-width: 60.01rem) and (max-width: 90rem) { .tabs { margin-left: var(--space-sm); } .tabs a { padding: 0 var(--space-sm); } }
+/* filtros de Props en el celular: los selectores no se salen de la pantalla */
+[data-props-controles] .campo { min-width: 0; max-width: 100%; }
+[data-props-controles] select, [data-props-controles] input { max-width: 100%; }
+@media (max-width: 40rem) { [data-props-controles] .campo { flex: 1 1 100%; } [data-props-controles] select, [data-props-controles] input { width: 100%; } }

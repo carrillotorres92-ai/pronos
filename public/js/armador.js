@@ -304,3 +304,24 @@ export async function vistaArmar(dep) {
   pintarBoleto();
   pintarExplorador(dep);
 }
+
+// ---------- desde otras pestañas (Props): agregar o quitar una selección sin abrir Mi parlay ----------
+// 6-dic-2026: el botón «Agregar a Mi parlay» de Props usa estas dos; el boleto es el mismo de esta pestaña.
+export function enMiParlay(sel) {
+  if (!boleto) boleto = leer();
+  return boleto.sels.some((s) => claveSel(s) === claveSel(sel));
+}
+/** Devuelve { dentro, aviso }: dentro = si quedó en el boleto; aviso = por qué no se pudo agregar. */
+export function alternarSeleccion(sel) {
+  if (!boleto) boleto = leer();
+  const k = claveSel(sel);
+  if (boleto.sels.some((s) => claveSel(s) === k)) {
+    boleto.sels = boleto.sels.filter((s) => claveSel(s) !== k); guardar();
+    return { dentro: false, aviso: '' };
+  }
+  if (boleto.sels.length >= MAX_SEL) return { dentro: false, aviso: `Tu parlay ya tiene ${MAX_SEL} selecciones, el máximo.` };
+  if (boleto.sels.some((s) => s.partido_id === sel.partido_id && s.grupo === sel.grupo && s.mercado.split(':')[0] === sel.mercado.split(':')[0]))
+    return { dentro: false, aviso: 'Ya tienes el otro lado de este mismo prop en tu parlay.' };
+  boleto.sels.push(sel); guardar();
+  return { dentro: true, aviso: '' };
+}

@@ -3,6 +3,8 @@ import { dibujarParlaysImagen } from './parlays_img.js';
 import { proteger } from './proteger.js';
 import { iniciarMis, vistaMis } from './misparlays.js';
 import { iniciarArmador, vistaArmar } from './armador.js';
+import { iniciarProps, vistaProps } from './props.js';
+import { iniciarTendencias, vistaTendencias, formaEn } from './tendencias.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -54,6 +56,8 @@ const cache = {};
 const datos = (n) => (cache[n] ??= cargar(n).catch((e) => { delete cache[n]; throw e; }));
 iniciarMis({ datos, plan: sub?.demo ? 'vip' : sub?.plan, admin: (u?.email ?? '').toLowerCase() === 'admin@admin.com' });
 iniciarArmador({ datos, plan: sub?.demo ? 'vip' : sub?.plan, email: u?.email });
+iniciarProps({ datos, errorEn: (...a) => errorEn(...a) });
+iniciarTendencias({ datos, errorEn: (...a) => errorEn(...a) });
 
 
 // ---------- partidos ----------
@@ -145,6 +149,7 @@ async function ficha(x) {
   enlaceAnalisis(f, x, 'analisis', (r) => r.tipo === 'partido' && r.liga === x.liga && r.local === x.local && r.visitante === x.visitante, (r) => `partido|${r.local}|${r.visitante}`);
   const sc = el('div', 'ficha__scroll'); sc.append(el('div', 'esqueleto'));
   f.append(sc);
+  formaEn(f, x.local, x.visitante, sc);
   try {
     if (!await mercadosEn(sc, x.id, 'mercados')) sc.append(el('p', 'nota', 'Este partido todavía no tiene mercados calculados.'));
   } catch (e) { errorEn(sc, e, () => ficha(x)); return; }
@@ -484,6 +489,7 @@ async function vistaAnalisis() {
     if (x?.nota) { const d = el('div'); d.append(el('dt', null, 'Nota'), el('dd', null, x.nota)); dl.append(d); }
     if (dl.children.length) c.append(dl);
     out.push(c);
+    const fz = el('div'); c.append(fz); formaEn(fz, r.local, r.visitante);
     probabilidadesEn(c, deP(r), false);
   }
   for (const r of sel.filter((x) => x.tipo === 'partido')) {
@@ -512,7 +518,7 @@ async function vistaAnalisis() {
     for (const [k, v, cls] of filas) { if (!v) continue; const d = el('div', cls ?? null); d.append(el('dt', null, k), el('dd', null, v)); dl.append(d); }
     c.append(dl); out.push(c);
     const x = deP(r);
-    if (enc) probabilidadesEn(c, x, false);
+    if (enc) { const fz = el('div'); c.append(fz); formaEn(fz, r.local, r.visitante); probabilidadesEn(c, x, false); }
     else if (x) c.append(botonProbs(clave(r)));
     else c.append(el('p', 'nota', 'El partido ya empezó o terminó: sus probabilidades por mercado se retiran al inicio.'));
   }
@@ -744,8 +750,9 @@ function pintar() {
   $('[data-h-rend]').textContent = dep === 'usa' ? 'Acierto por liga' : 'Error por liga';
   $('[data-p-rend]').textContent = dep === 'usa' ? 'Acierto del favorito y de la recomendación del día en la temporada.' : 'RPS de lo publicado antes de cada partido. Menos es mejor.';
   const VISTAS = dep === 'usa'
-    ? { partidos: partidosUsa, analisis: analisisUsa, parlays: parlaysUsa, resultados: resultadosUsa, posiciones: vistaPosiciones, mis: vistaMis, armar: () => vistaArmar('usa') }
-    : { partidos: vistaPartidos, analisis: vistaAnalisis, parlays: vistaParlays, resultados: vistaResultados, posiciones: vistaPosiciones, mis: vistaMis, armar: () => vistaArmar('futbol') };
+    ? { partidos: partidosUsa, analisis: analisisUsa, parlays: parlaysUsa, resultados: resultadosUsa, posiciones: vistaPosiciones, mis: vistaMis, armar: () => vistaArmar('usa'), props: vistaProps }
+    : { partidos: vistaPartidos, analisis: vistaAnalisis, parlays: vistaParlays, resultados: vistaResultados, posiciones: vistaPosiciones, mis: vistaMis, armar: () => vistaArmar('futbol'), tendencias: vistaTendencias };
+  document.querySelectorAll('.tabs [data-solo]').forEach((a) => { a.hidden = a.dataset.solo !== dep; });
   const v = VISTAS[estado().vista] ? estado().vista : 'partidos';
   document.querySelectorAll('[data-panel]').forEach((s) => { s.hidden = bloqueado || s.dataset.panel !== v; });
   document.querySelectorAll('[data-vista]').forEach((a) => (a.dataset.vista === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
