@@ -6,6 +6,13 @@ import { el, pct, americano, fechaCorta } from './supa.js';
 import { alternarSeleccion, enMiParlay } from './armador.js';
 
 const $ = (s) => document.querySelector(s);
+// archivo nuevo que aún no se sube: Supabase responde igual que sin permiso, pero el plan ya se revisó al entrar
+function pendiente(caja, e, reintentar, texto) {
+  if (!e.sinAcceso) { ctx.errorEn(caja, e, reintentar); return; }
+  const v = el('div', 'vacio'); v.append(el('p', null, texto));
+  const b = el('button', 'btn btn--quiet', 'Reintentar'); b.type = 'button'; b.addEventListener('click', reintentar);
+  v.append(b); caja.replaceChildren(v);
+}
 const PAGINA = 40;
 const GRUPOS_EQUIPO = ['Puntos por equipo', 'Goles por equipo (con prórroga)', 'Hándicap', 'Total de puntos', 'Total de goles', 'Total de carreras'];
 const inicio = (fecha, hora) => new Date(`${fecha}T${hora || '23:59'}:00-06:00`).getTime();
@@ -249,6 +256,6 @@ export async function vistaProps() {
     b.onclick = () => { vista = b.dataset.propsVista; f = { ...f, partido: '', equipo: '', mercado: '', buscar: '' }; mostrar = PAGINA; pintarProps(); };
   });
   if (!base) caja.replaceChildren(Object.assign(el('div', 'esqueleto'), { innerHTML: '<span></span><span></span><span></span>' }));
-  try { await cargarTodo(); } catch (e) { ctx.errorEn(caja, e, vistaProps); return; }
+  try { await cargarTodo(); } catch (e) { pendiente(caja, e, vistaProps, 'Los props aparecen con la próxima actualización de datos del sitio. Vuelve a intentarlo en un rato.'); return; }
   pintarProps();
 }

@@ -3,6 +3,13 @@
 import { el, pct } from './supa.js';
 
 const $ = (s) => document.querySelector(s);
+// archivo nuevo que aún no se sube: Supabase responde igual que sin permiso, pero el plan ya se revisó al entrar
+function pendiente(caja, e, reintentar, texto) {
+  if (!e.sinAcceso) { ctx.errorEn(caja, e, reintentar); return; }
+  const v = el('div', 'vacio'); v.append(el('p', null, texto));
+  const b = el('button', 'btn btn--quiet', 'Reintentar'); b.type = 'button'; b.addEventListener('click', reintentar);
+  v.append(b); caja.replaceChildren(v);
+}
 const RES = { V: 'si', E: 'empate', D: 'no' };
 const temp = (t) => (/^\d{4}$/.test(t ?? '') ? `20${t.slice(0, 2)}-${t.slice(2)}` : t);
 const num = (x, d = 1) => (x == null ? '—' : x.toFixed(d));
@@ -168,7 +175,7 @@ export async function vistaTendencias() {
   const caja = $('[data-tend-rachas]');
   if (!t) {
     caja.replaceChildren(Object.assign(el('div', 'esqueleto'), { innerHTML: '<span></span><span></span><span></span>' }));
-    try { t = await ctx.datos('tendencias'); } catch (e) { ctx.errorEn(caja, e, vistaTendencias); return; }
+    try { t = await ctx.datos('tendencias'); } catch (e) { pendiente(caja, e, vistaTendencias, 'Las tendencias aparecen con la próxima actualización de datos del sitio. Vuelve a intentarlo en un rato.'); return; }
   }
   if (f.liga && !t.ligas.includes(f.liga)) f.liga = '';
   pintarTendencias();
