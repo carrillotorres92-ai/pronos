@@ -106,6 +106,33 @@ def ventaja(m, base_jugador):
     return m["prob"] - base
 
 
+# 5-dic-2026 (a pedido del usuario): el parlay del día es el de la PRIMERA corrida del día (fecha de México).
+# Las corridas posteriores del mismo día publican ese mismo parlay sin cambios, aunque sus partidos ya hayan empezado.
+# Se guarda en herramientas/parlays_del_dia/AAAA-MM-DD.json (va a GitHub, así la PC y la nube usan el mismo).
+DIA_PARLAYS = Path(__file__).resolve().parent / "parlays_del_dia"
+
+
+def parlays_del_dia(dep, t, calcular):
+    """Devuelve el parlay congelado de hoy para `dep` ('futbol' o 'usa'); si aún no hay, lo calcula y lo congela.
+    Si la primera corrida no pudo armar ninguno (lista vacía), no se congela y la siguiente lo intenta."""
+    hoy = t.astimezone(MX).date().isoformat()
+    archivo = DIA_PARLAYS / f"{hoy}.json"
+    try:
+        dia = json.loads(archivo.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        dia = {"fecha": hoy}
+    if dia.get(dep):
+        print(f"(parlay del día de {dep}: se conserva el de la primera corrida, {dia.get('creado', {}).get(dep, hoy)})")
+        return dia[dep]
+    pls = calcular()
+    if pls:
+        dia[dep] = pls
+        dia.setdefault("creado", {})[dep] = t.astimezone(MX).isoformat(timespec="minutes")
+        DIA_PARLAYS.mkdir(exist_ok=True)
+        archivo.write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")
+    return pls
+
+
 def parlays(mercados, ids_validos, t, grupos=GRUPOS_PARLAY, principales=LIGAS_PRINCIPALES, detalle=None):
     """Tres combinaciones de 5 selecciones, una por partido, solo de partidos del MISMO día de publicación
     (fecha de México) que aún no empiezan (30-nov-2026, a pedido del usuario: el parlay del día se califica completo
@@ -371,8 +398,8 @@ def construir_usa(t):
             return _corta(a["titular"])
         j = por_id.get(s["id"], {})
         return f"Marcador esperado {j.get('pts_local')} a {j.get('pts_visita')}." if j.get("pts_local") is not None else ""
-    pls = parlays(mercados, set(por_id), t, GRUPOS_PARLAY_USA, LIGAS_USA_PRINCIPALES,
-                  detalle=hacer_detalle(mercados, CAJAS_USA, _lectura_u))
+    pls = parlays_del_dia("usa", t, lambda: parlays(mercados, set(por_id), t, GRUPOS_PARLAY_USA, LIGAS_USA_PRINCIPALES,
+                                                     detalle=hacer_detalle(mercados, CAJAS_USA, _lectura_u)))
     hoy = t.date().isoformat()
     analisis = [r for r in leer_usa("analisis.json", []) if r.get("tipo") == "clave"
                 or (r.get("id") in por_id and r.get("fecha", hoy) >= hoy)]
@@ -539,7 +566,8 @@ def construir():
     # picks de jugador en los parlays: solo con titularidad probable de 80% o más (como el «Mejor pronóstico»)
     _tit = {str(j.get("jid")): (j.get("p_titular") or 0) for j in leer("jugadores.json")}
     _ok = lambda m: m["grupo"] != "Jugadores" or _tit.get(m["id"] + "|" + m["sel"].split("|j:")[1].split(":")[0], 0) >= TITULAR_MIN
-    pls = parlays([m for m in mercados_todos if _ok(m)], ids, t, detalle=hacer_detalle(mercados_todos, CAJAS_FUTBOL, _lectura))
+    pls = parlays_del_dia("futbol", t, lambda: parlays([m for m in mercados_todos if _ok(m)], ids, t,
+                                                        detalle=hacer_detalle(mercados_todos, CAJAS_FUTBOL, _lectura)))
     hoy = t.date().isoformat()
     meta = {"actualizado": t.isoformat(timespec="minutes"), "partidos": len(partidos), "desde": hoy}
     archivos = {

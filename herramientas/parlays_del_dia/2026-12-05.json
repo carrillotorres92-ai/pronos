@@ -1,0 +1,995 @@
+{
+ "fecha": "2026-12-05",
+ "futbol": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Nacional – Benfica",
+     "liga": "Primeira Liga",
+     "fecha": "2026-12-05",
+     "hora": "09:30",
+     "seleccion": "Gana Benfica",
+     "prob": 0.8424,
+     "momio_justo": 1.19,
+     "cuota": 1.14,
+     "grupo": "Resultado",
+     "cajas": [
+      [
+       "Resultado",
+       "Nacional o Benfica",
+       0.8935
+      ],
+      [
+       "Goles",
+       "Benfica: más de 1.5 goles",
+       0.7991
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6317
+      ],
+      [
+       "Tarjetas",
+       "Menos de 6.5 amarillas",
+       0.7974
+      ]
+     ],
+     "nota": "Benfica viaja a Madeira sin Jhon Durán"
+    },
+    {
+     "partido": "Willem II – Feyenoord",
+     "liga": "Eredivisie",
+     "fecha": "2026-12-05",
+     "hora": "09:30",
+     "seleccion": "Gana Feyenoord",
+     "prob": 0.8135,
+     "momio_justo": 1.23,
+     "cuota": 1.18,
+     "grupo": "Resultado",
+     "cajas": [
+      [
+       "Resultado",
+       "Willem II o Feyenoord",
+       0.8823
+      ],
+      [
+       "Goles",
+       "Feyenoord: más de 1.5 goles",
+       0.7961
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6537
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.8357
+      ]
+     ],
+     "nota": "Feyenoord sin Zechiël en Tilburgo"
+    },
+    {
+     "partido": "Aalesund – Bodo/Glimt",
+     "liga": "Eliteserien",
+     "fecha": "2026-12-05",
+     "hora": "09:00",
+     "seleccion": "Bodo/Glimt: más de 1.5 goles",
+     "prob": 0.8488,
+     "momio_justo": 1.18,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Bodo/Glimt o empate",
+       0.9005
+      ],
+      [
+       "Goles",
+       "Bodo/Glimt: más de 2.5 goles",
+       0.6374
+      ],
+      [
+       "Córners",
+       "Más de 9.5 córners",
+       0.6511
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.8114
+      ]
+     ],
+     "nota": "Bodo/Glimt parte como favorito claro (77%)."
+    },
+    {
+     "partido": "Barcelona – Celta de Vigo",
+     "liga": "LaLiga",
+     "fecha": "2026-12-05",
+     "hora": "14:00",
+     "seleccion": "Barcelona: más de 1.5 goles",
+     "prob": 0.833,
+     "momio_justo": 1.2,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Barcelona",
+       0.8408
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.902
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.63
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7409
+      ]
+     ],
+     "nota": "Barça sin Lamine Yamal ni De Jong ante el Celta"
+    },
+    {
+     "partido": "Bayer Leverkusen – Borussia Mönchengladbach",
+     "liga": "Bundesliga",
+     "fecha": "2026-12-05",
+     "hora": "08:30",
+     "seleccion": "Patrik Schick: 2 o más tiros (si es titular)",
+     "prob": 0.8948,
+     "momio_justo": 1.12,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Bayer Leverkusen o empate",
+       0.8919
+      ],
+      [
+       "Goles",
+       "Bayer Leverkusen: más de 1.5 goles",
+       0.7707
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6901
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8074
+      ]
+     ],
+     "nota": "Leverkusen sin Andrich ante un Gladbach con cuatro bajas"
+    }
+   ],
+   "prob": 0.4336,
+   "momio_justo": 2.31
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "Aalesund – Bodo/Glimt",
+     "liga": "Eliteserien",
+     "fecha": "2026-12-05",
+     "hora": "09:00",
+     "seleccion": "Gana Bodo/Glimt",
+     "prob": 0.7729,
+     "momio_justo": 1.29,
+     "cuota": 1.23,
+     "grupo": "Resultado",
+     "cajas": [
+      [
+       "Resultado",
+       "Bodo/Glimt o empate",
+       0.9005
+      ],
+      [
+       "Goles",
+       "Bodo/Glimt: más de 1.5 goles",
+       0.8488
+      ],
+      [
+       "Córners",
+       "Más de 9.5 córners",
+       0.6511
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.8114
+      ]
+     ],
+     "nota": "Bodo/Glimt parte como favorito claro (77%)."
+    },
+    {
+     "partido": "Bayer Leverkusen – Borussia Mönchengladbach",
+     "liga": "Bundesliga",
+     "fecha": "2026-12-05",
+     "hora": "08:30",
+     "seleccion": "Patrik Schick: 3 o más tiros (si es titular)",
+     "prob": 0.756,
+     "momio_justo": 1.32,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Bayer Leverkusen o empate",
+       0.8919
+      ],
+      [
+       "Goles",
+       "Bayer Leverkusen: más de 1.5 goles",
+       0.7707
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6901
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8074
+      ]
+     ],
+     "nota": "Leverkusen sin Andrich ante un Gladbach con cuatro bajas"
+    },
+    {
+     "partido": "Napoli – Lecce",
+     "liga": "Serie A",
+     "fecha": "2026-12-05",
+     "hora": "13:45",
+     "seleccion": "Scott McTominay: 3 o más tiros (si es titular)",
+     "prob": 0.7247,
+     "momio_justo": 1.38,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Napoli o empate",
+       0.8941
+      ],
+      [
+       "Goles",
+       "Napoli: más de 0.5 goles",
+       0.9057
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.635
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8604
+      ]
+     ],
+     "nota": "Napoli con bajas en defensa ante un Lecce sin Veiga"
+    },
+    {
+     "partido": "Frosinone – Inter de Milán",
+     "liga": "Serie A",
+     "fecha": "2026-12-05",
+     "hora": "11:00",
+     "seleccion": "Inter de Milán: más de 1.5 goles",
+     "prob": 0.7288,
+     "momio_justo": 1.37,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Inter de Milán o empate",
+       0.8248
+      ],
+      [
+       "Goles",
+       "Inter de Milán: más de 0.5 goles",
+       0.9266
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6131
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8543
+      ]
+     ],
+     "nota": "Inter sin Bastoni ni Calhanoglu en Frosinone"
+    },
+    {
+     "partido": "Monaco – Angers",
+     "liga": "Ligue 1",
+     "fecha": "2026-12-05",
+     "hora": "13:45",
+     "seleccion": "Gana Monaco",
+     "prob": 0.7699,
+     "momio_justo": 1.3,
+     "cuota": 1.25,
+     "grupo": "Resultado",
+     "cajas": [
+      [
+       "Resultado",
+       "Monaco o empate",
+       0.918
+      ],
+      [
+       "Goles",
+       "Monaco: más de 0.5 goles",
+       0.9289
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6581
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8724
+      ]
+     ],
+     "nota": "Monaco parte como favorito claro (77%)."
+    }
+   ],
+   "prob": 0.2376,
+   "momio_justo": 4.21
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Willem II – Feyenoord",
+     "liga": "Eredivisie",
+     "fecha": "2026-12-05",
+     "hora": "09:30",
+     "seleccion": "Feyenoord -1.5 (hándicap asiático)",
+     "prob": 0.6063,
+     "momio_justo": 1.65,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Feyenoord",
+       0.8135
+      ],
+      [
+       "Goles",
+       "Feyenoord: más de 1.5 goles",
+       0.7961
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6537
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.8357
+      ]
+     ],
+     "nota": "Feyenoord sin Zechiël en Tilburgo"
+    },
+    {
+     "partido": "Barcelona – Celta de Vigo",
+     "liga": "LaLiga",
+     "fecha": "2026-12-05",
+     "hora": "14:00",
+     "seleccion": "Barcelona: más de 2.5 goles",
+     "prob": 0.6022,
+     "momio_justo": 1.66,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Barcelona",
+       0.8408
+      ],
+      [
+       "Goles",
+       "Barcelona: más de 1.5 goles",
+       0.833
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.63
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7409
+      ]
+     ],
+     "nota": "Barça sin Lamine Yamal ni De Jong ante el Celta"
+    },
+    {
+     "partido": "Nacional – Benfica",
+     "liga": "Primeira Liga",
+     "fecha": "2026-12-05",
+     "hora": "09:30",
+     "seleccion": "Benfica -1.5 (hándicap asiático)",
+     "prob": 0.5648,
+     "momio_justo": 1.77,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Benfica",
+       0.8424
+      ],
+      [
+       "Goles",
+       "Benfica: más de 1.5 goles",
+       0.7991
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6317
+      ],
+      [
+       "Tarjetas",
+       "Menos de 6.5 amarillas",
+       0.7974
+      ]
+     ],
+     "nota": "Benfica viaja a Madeira sin Jhon Durán"
+    },
+    {
+     "partido": "Aalesund – Bodo/Glimt",
+     "liga": "Eliteserien",
+     "fecha": "2026-12-05",
+     "hora": "09:00",
+     "seleccion": "Más de 9.5 tiros a puerta",
+     "prob": 0.6033,
+     "momio_justo": 1.66,
+     "cuota": null,
+     "grupo": "Tiros a puerta",
+     "cajas": [
+      [
+       "Resultado",
+       "Bodo/Glimt o empate",
+       0.9005
+      ],
+      [
+       "Goles",
+       "Bodo/Glimt: más de 1.5 goles",
+       0.8488
+      ],
+      [
+       "Córners",
+       "Más de 9.5 córners",
+       0.6511
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.8114
+      ]
+     ],
+     "nota": "Bodo/Glimt parte como favorito claro (77%)."
+    },
+    {
+     "partido": "Bayer Leverkusen – Borussia Mönchengladbach",
+     "liga": "Bundesliga",
+     "fecha": "2026-12-05",
+     "hora": "08:30",
+     "seleccion": "Patrik Schick anota (si es titular)",
+     "prob": 0.5452,
+     "momio_justo": 1.83,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Bayer Leverkusen o empate",
+       0.8919
+      ],
+      [
+       "Goles",
+       "Bayer Leverkusen: más de 1.5 goles",
+       0.7707
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6901
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8074
+      ]
+     ],
+     "nota": "Leverkusen sin Andrich ante un Gladbach con cuatro bajas"
+    }
+   ],
+   "prob": 0.0678,
+   "momio_justo": 14.74
+  }
+ ],
+ "usa": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Mercer @ Mississippi Valley State",
+     "liga": "NCAAW",
+     "fecha": "2026-12-05",
+     "hora": "14:00",
+     "seleccion": "Gana Mercer",
+     "prob": 0.8468,
+     "momio_justo": 1.18,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Mercer -9.5 (hándicap)",
+       0.6322
+      ],
+      [
+       "Total",
+       "Más de 126.5",
+       0.6261
+      ],
+      [
+       "Por equipo",
+       "Mercer: más de 68.5",
+       0.6616
+      ]
+     ],
+     "nota": "Mississippi Valley State busca cortar 9 derrotas seguidas"
+    },
+    {
+     "partido": "Tennessee State @ Florida A&M",
+     "liga": "NCAAM",
+     "fecha": "2026-12-05",
+     "hora": "17:00",
+     "seleccion": "Gana Tennessee State",
+     "prob": 0.8212,
+     "momio_justo": 1.22,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Tennessee State -7.5 (hándicap)",
+       0.6251
+      ],
+      [
+       "Total",
+       "Menos de 150.5",
+       0.6105
+      ],
+      [
+       "Por equipo",
+       "Florida A&M: menos de 71.5",
+       0.6603
+      ]
+     ],
+     "nota": "Florida A&M busca cortar 8 derrotas seguidas"
+    },
+    {
+     "partido": "Dallas Stars @ Vancouver Canucks",
+     "liga": "NHL",
+     "fecha": "2026-12-05",
+     "hora": "21:00",
+     "seleccion": "Dallas Stars +1.5 (hándicap)",
+     "prob": 0.8701,
+     "momio_justo": 1.15,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Dallas Stars",
+       0.7423
+      ],
+      [
+       "Total",
+       "Menos de 7.5",
+       0.6969
+      ]
+     ],
+     "nota": "Vancouver Canucks llega con poco descanso"
+    },
+    {
+     "partido": "Toronto Maple Leafs @ Carolina Hurricanes",
+     "liga": "NHL",
+     "fecha": "2026-12-05",
+     "hora": "18:00",
+     "seleccion": "Carolina Hurricanes +1.5 (hándicap)",
+     "prob": 0.8559,
+     "momio_justo": 1.17,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Carolina Hurricanes",
+       0.7136
+      ],
+      [
+       "Hándicap",
+       "Toronto Maple Leafs +1.5 (hándicap)",
+       0.559
+      ],
+      [
+       "Total",
+       "Más de 5.5",
+       0.6244
+      ]
+     ],
+     "nota": "Carolina Hurricanes parte con ventaja (71%)"
+    }
+   ],
+   "prob": 0.5179,
+   "momio_justo": 1.93
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "St. Thomas @ Bucknell",
+     "liga": "NCAAM",
+     "fecha": "2026-12-05",
+     "hora": "13:00",
+     "seleccion": "Gana St. Thomas",
+     "prob": 0.7775,
+     "momio_justo": 1.29,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "St. Thomas -5.5 (hándicap)",
+       0.6267
+      ],
+      [
+       "Total",
+       "Más de 146.5",
+       0.6211
+      ],
+      [
+       "Por equipo",
+       "St. Thomas: más de 76.5",
+       0.6525
+      ]
+     ],
+     "nota": "Bucknell busca cortar 5 derrotas seguidas"
+    },
+    {
+     "partido": "Indiana @ Northwestern",
+     "liga": "NCAAW",
+     "fecha": "2026-12-05",
+     "hora": "13:00",
+     "seleccion": "Gana Indiana",
+     "prob": 0.7737,
+     "momio_justo": 1.29,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Indiana -6.5 (hándicap)",
+       0.6113
+      ],
+      [
+       "Total",
+       "Más de 131.5",
+       0.6291
+      ],
+      [
+       "Por equipo",
+       "Indiana: más de 69.5",
+       0.6509
+      ]
+     ],
+     "nota": "Indiana parte con ventaja (77%)"
+    },
+    {
+     "partido": "UConn @ Maryland",
+     "liga": "NCAAW",
+     "fecha": "2026-12-05",
+     "hora": "15:30",
+     "seleccion": "UConn: más de 72.5",
+     "prob": 0.6588,
+     "momio_justo": 1.52,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana UConn",
+       0.8309
+      ],
+      [
+       "Hándicap",
+       "UConn -9.5 (hándicap)",
+       0.6074
+      ],
+      [
+       "Total",
+       "Más de 135.5",
+       0.62
+      ],
+      [
+       "Por equipo",
+       "Maryland: menos de 67.5",
+       0.6395
+      ]
+     ],
+     "nota": "Maryland va por su 8.ª victoria seguida"
+    },
+    {
+     "partido": "SIU Edwardsville @ Murray State",
+     "liga": "NCAAW",
+     "fecha": "2026-12-05",
+     "hora": "14:00",
+     "seleccion": "Murray State: más de 81.5",
+     "prob": 0.6424,
+     "momio_justo": 1.56,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Hándicap",
+       "Murray State -16.5 (hándicap)",
+       0.6193
+      ],
+      [
+       "Total",
+       "Más de 145.5",
+       0.6111
+      ],
+      [
+       "Por equipo",
+       "SIU Edwardsville: más de 60.5",
+       0.6528
+      ]
+     ],
+     "nota": "Murray State, amplio favorito en casa"
+    },
+    {
+     "partido": "Michigan @ Oklahoma",
+     "liga": "NCAAW",
+     "fecha": "2026-12-05",
+     "hora": "13:00",
+     "seleccion": "Michigan -1.5 (hándicap)",
+     "prob": 0.6217,
+     "momio_justo": 1.61,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Michigan",
+       0.6616
+      ],
+      [
+       "Hándicap",
+       "Oklahoma +9.5 (hándicap)",
+       0.6059
+      ],
+      [
+       "Total",
+       "Más de 147.5",
+       0.6137
+      ],
+      [
+       "Por equipo",
+       "Michigan: más de 75.5",
+       0.6285
+      ]
+     ],
+     "nota": "Michigan va por su 9.ª victoria seguida"
+    }
+   ],
+   "prob": 0.1583,
+   "momio_justo": 6.32
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Stetson @ Miami",
+     "liga": "NCAAM",
+     "fecha": "2026-12-05",
+     "hora": "16:00",
+     "seleccion": "Miami -20.5 (hándicap)",
+     "prob": 0.6136,
+     "momio_justo": 1.63,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Stetson +28.5 (hándicap)",
+       0.6388
+      ],
+      [
+       "Total",
+       "Más de 146.5",
+       0.6196
+      ],
+      [
+       "Por equipo",
+       "Miami: más de 83.5",
+       0.661
+      ]
+     ],
+     "nota": "Stetson busca cortar 6 derrotas seguidas"
+    },
+    {
+     "partido": "Michigan @ Oklahoma",
+     "liga": "NCAAW",
+     "fecha": "2026-12-05",
+     "hora": "13:00",
+     "seleccion": "Más de 147.5",
+     "prob": 0.6137,
+     "momio_justo": 1.63,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Michigan",
+       0.6616
+      ],
+      [
+       "Hándicap",
+       "Michigan -1.5 (hándicap)",
+       0.6217
+      ],
+      [
+       "Total",
+       "Menos de 157.5",
+       0.6234
+      ],
+      [
+       "Por equipo",
+       "Michigan: más de 75.5",
+       0.6285
+      ]
+     ],
+     "nota": "Michigan va por su 9.ª victoria seguida"
+    },
+    {
+     "partido": "Illinois State @ Chicago State",
+     "liga": "NCAAM",
+     "fecha": "2026-12-05",
+     "hora": "13:00",
+     "seleccion": "Illinois State -6.5 (hándicap)",
+     "prob": 0.6186,
+     "momio_justo": 1.62,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Illinois State",
+       0.7947
+      ],
+      [
+       "Hándicap",
+       "Chicago State +14.5 (hándicap)",
+       0.6338
+      ],
+      [
+       "Total",
+       "Menos de 148.5",
+       0.6181
+      ],
+      [
+       "Por equipo",
+       "Chicago State: menos de 70.5",
+       0.6455
+      ]
+     ],
+     "nota": "Illinois State parte con ventaja (79%)"
+    },
+    {
+     "partido": "UC Santa Barbara @ Cal Poly",
+     "liga": "NCAAW",
+     "fecha": "2026-12-05",
+     "hora": "16:00",
+     "seleccion": "Menos de 125.5",
+     "prob": 0.6114,
+     "momio_justo": 1.64,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana UC Santa Barbara",
+       0.8368
+      ],
+      [
+       "Hándicap",
+       "UC Santa Barbara -9.5 (hándicap)",
+       0.6165
+      ],
+      [
+       "Total",
+       "Más de 115.5",
+       0.6257
+      ],
+      [
+       "Por equipo",
+       "Cal Poly: menos de 57.5",
+       0.6408
+      ]
+     ],
+     "nota": "UC Santa Barbara, amplio favorito como visitante"
+    },
+    {
+     "partido": "Oakland @ IU Indianapolis",
+     "liga": "NCAAM",
+     "fecha": "2026-12-05",
+     "hora": "13:00",
+     "seleccion": "Gana IU Indianapolis",
+     "prob": 0.5568,
+     "momio_justo": 1.8,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Oakland +6.5 (hándicap)",
+       0.6487
+      ],
+      [
+       "Total",
+       "Más de 157.5",
+       0.6151
+      ],
+      [
+       "Por equipo",
+       "Oakland: más de 76.5",
+       0.643
+      ]
+     ],
+     "nota": "Duelo parejo: ninguno pasa de 56%"
+    }
+   ],
+   "prob": 0.0793,
+   "momio_justo": 12.61
+  }
+ ],
+ "creado": {
+  "futbol": "2026-12-05T07:52-06:00",
+  "usa": "2026-12-05T07:52-06:00"
+ }
+}
