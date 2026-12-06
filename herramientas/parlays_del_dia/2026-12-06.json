@@ -1,0 +1,975 @@
+{
+ "fecha": "2026-12-06",
+ "futbol": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "FC Dallas – St. Louis City",
+     "liga": "MLS",
+     "fecha": "2026-12-06",
+     "hora": "14:30",
+     "seleccion": "Petar Musa: 2 o más tiros (si es titular)",
+     "prob": 0.9008,
+     "momio_justo": 1.11,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "FC Dallas o empate",
+       0.7502
+      ],
+      [
+       "Goles",
+       "St. Louis City: menos de 2.5 goles",
+       0.8875
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6837
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7924
+      ]
+     ],
+     "nota": "FC Dallas llega con ventaja en el modelo"
+    },
+    {
+     "partido": "Athletic Club – Real Madrid",
+     "liga": "LaLiga",
+     "fecha": "2026-12-06",
+     "hora": "09:15",
+     "seleccion": "Kylian Mbappé: 2 o más tiros (si es titular)",
+     "prob": 0.8852,
+     "momio_justo": 1.13,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Real Madrid o empate",
+       0.8218
+      ],
+      [
+       "Goles",
+       "Real Madrid: más de 0.5 goles",
+       0.8912
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6065
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7353
+      ]
+     ],
+     "nota": "San Mamés recibe a un Madrid sin Rodrygo y con Bellingham de vuelta"
+    },
+    {
+     "partido": "AC Milan – Parma",
+     "liga": "Serie A",
+     "fecha": "2026-12-06",
+     "hora": "13:45",
+     "seleccion": "Gana AC Milan",
+     "prob": 0.7996,
+     "momio_justo": 1.25,
+     "cuota": 1.21,
+     "grupo": "Resultado",
+     "cajas": [
+      [
+       "Resultado",
+       "AC Milan o Parma",
+       0.8647
+      ],
+      [
+       "Goles",
+       "AC Milan: más de 1.5 goles",
+       0.7318
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.66
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.854
+      ]
+     ],
+     "nota": "Milan pierde a Gila y recupera a Modrić ante Parma"
+    },
+    {
+     "partido": "Charlotte – FC Cincinnati",
+     "liga": "MLS",
+     "fecha": "2026-12-06",
+     "hora": "11:00",
+     "seleccion": "Más de 1.5 goles",
+     "prob": 0.8389,
+     "momio_justo": 1.19,
+     "cuota": null,
+     "grupo": "Goles",
+     "cajas": [
+      [
+       "Resultado",
+       "Charlotte o FC Cincinnati",
+       0.762
+      ],
+      [
+       "Goles",
+       "FC Cincinnati: más de 0.5 goles",
+       0.7796
+      ],
+      [
+       "Córners",
+       "Más de 9.5 córners",
+       0.5585
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7969
+      ]
+     ],
+     "nota": "Partido parejo entre Charlotte y FC Cincinnati"
+    },
+    {
+     "partido": "Atlético de Madrid – Betis",
+     "liga": "LaLiga",
+     "fecha": "2026-12-06",
+     "hora": "14:00",
+     "seleccion": "Atlético de Madrid: más de 0.5 goles",
+     "prob": 0.8771,
+     "momio_justo": 1.14,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Atlético de Madrid o empate",
+       0.8102
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.8288
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.618
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7314
+      ]
+     ],
+     "nota": "El Atlético recibe al Betis sin Lookman y con Sørloth en duda"
+    }
+   ],
+   "prob": 0.4691,
+   "momio_justo": 2.13
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "FC Dallas – St. Louis City",
+     "liga": "MLS",
+     "fecha": "2026-12-06",
+     "hora": "14:30",
+     "seleccion": "Petar Musa: 3 o más tiros (si es titular)",
+     "prob": 0.7673,
+     "momio_justo": 1.3,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "FC Dallas o empate",
+       0.7502
+      ],
+      [
+       "Goles",
+       "St. Louis City: menos de 2.5 goles",
+       0.8875
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6837
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7924
+      ]
+     ],
+     "nota": "FC Dallas llega con ventaja en el modelo"
+    },
+    {
+     "partido": "Athletic Club – Real Madrid",
+     "liga": "LaLiga",
+     "fecha": "2026-12-06",
+     "hora": "09:15",
+     "seleccion": "Kylian Mbappé: 3 o más tiros (si es titular)",
+     "prob": 0.7384,
+     "momio_justo": 1.35,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Real Madrid o empate",
+       0.8218
+      ],
+      [
+       "Goles",
+       "Real Madrid: más de 0.5 goles",
+       0.8912
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6065
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7353
+      ]
+     ],
+     "nota": "San Mamés recibe a un Madrid sin Rodrygo y con Bellingham de vuelta"
+    },
+    {
+     "partido": "Besiktas – Samsunspor",
+     "liga": "Superliga de Turquía",
+     "fecha": "2026-12-06",
+     "hora": "07:00",
+     "seleccion": "Gana Besiktas",
+     "prob": 0.7798,
+     "momio_justo": 1.28,
+     "cuota": 1.22,
+     "grupo": "Resultado",
+     "cajas": [
+      [
+       "Resultado",
+       "Besiktas o empate",
+       0.9196
+      ],
+      [
+       "Goles",
+       "Besiktas: más de 1.5 goles",
+       0.761
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.624
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7339
+      ]
+     ],
+     "nota": "Samsunspor visita Estambul sin Celil Yüksel"
+    },
+    {
+     "partido": "Charlotte – FC Cincinnati",
+     "liga": "MLS",
+     "fecha": "2026-12-06",
+     "hora": "11:00",
+     "seleccion": "FC Cincinnati: más de 0.5 goles",
+     "prob": 0.7796,
+     "momio_justo": 1.28,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Charlotte o FC Cincinnati",
+       0.762
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.8389
+      ],
+      [
+       "Córners",
+       "Más de 9.5 córners",
+       0.5585
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7969
+      ]
+     ],
+     "nota": "Partido parejo entre Charlotte y FC Cincinnati"
+    },
+    {
+     "partido": "AC Milan – Parma",
+     "liga": "Serie A",
+     "fecha": "2026-12-06",
+     "hora": "13:45",
+     "seleccion": "AC Milan: más de 1.5 goles",
+     "prob": 0.7318,
+     "momio_justo": 1.37,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Gana AC Milan",
+       0.7996
+      ],
+      [
+       "Goles",
+       "Parma: menos de 1.5 goles",
+       0.8158
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.66
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.854
+      ]
+     ],
+     "nota": "Milan pierde a Gila y recupera a Modrić ante Parma"
+    }
+   ],
+   "prob": 0.2521,
+   "momio_justo": 3.97
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Go Ahead Eagles – Twente",
+     "liga": "Eredivisie",
+     "fecha": "2026-12-06",
+     "hora": "07:30",
+     "seleccion": "Gana Twente",
+     "prob": 0.6095,
+     "momio_justo": 1.64,
+     "cuota": 1.56,
+     "grupo": "Resultado",
+     "cajas": [
+      [
+       "Resultado",
+       "Twente o empate",
+       0.8111
+      ],
+      [
+       "Goles",
+       "Twente: más de 0.5 goles",
+       0.9039
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6555
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.829
+      ]
+     ],
+     "nota": "Twente parte como claro favorito"
+    },
+    {
+     "partido": "Trabzonspor – Corum",
+     "liga": "Superliga de Turquía",
+     "fecha": "2026-12-06",
+     "hora": "10:00",
+     "seleccion": "Jesús Ramírez: 3 o más tiros (si es titular)",
+     "prob": 0.6167,
+     "momio_justo": 1.62,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Trabzonspor o empate",
+       0.8693
+      ],
+      [
+       "Goles",
+       "Trabzonspor: más de 0.5 goles",
+       0.9174
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6367
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7662
+      ]
+     ],
+     "nota": "Trabzonspor parte como claro favorito"
+    },
+    {
+     "partido": "FC Dallas – St. Louis City",
+     "liga": "MLS",
+     "fecha": "2026-12-06",
+     "hora": "14:30",
+     "seleccion": "Petar Musa: 2 o más tiros a puerta (si es titular)",
+     "prob": 0.5363,
+     "momio_justo": 1.86,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "FC Dallas o empate",
+       0.7502
+      ],
+      [
+       "Goles",
+       "St. Louis City: menos de 2.5 goles",
+       0.8875
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6837
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7924
+      ]
+     ],
+     "nota": "FC Dallas llega con ventaja en el modelo"
+    },
+    {
+     "partido": "Schalke 04 – Borussia Dortmund",
+     "liga": "Bundesliga",
+     "fecha": "2026-12-06",
+     "hora": "08:30",
+     "seleccion": "Gana Borussia Dortmund",
+     "prob": 0.594,
+     "momio_justo": 1.68,
+     "cuota": 1.61,
+     "grupo": "Resultado",
+     "cajas": [
+      [
+       "Resultado",
+       "Borussia Dortmund o empate",
+       0.8119
+      ],
+      [
+       "Goles",
+       "Schalke 04: menos de 2.5 goles",
+       0.9092
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.7221
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8299
+      ]
+     ],
+     "nota": "Vuelve el derbi del Ruhr con un Schalke muy castigado"
+    },
+    {
+     "partido": "Athletic Club – Real Madrid",
+     "liga": "LaLiga",
+     "fecha": "2026-12-06",
+     "hora": "09:15",
+     "seleccion": "Más de 8.5 tiros a puerta",
+     "prob": 0.5864,
+     "momio_justo": 1.71,
+     "cuota": null,
+     "grupo": "Tiros a puerta",
+     "cajas": [
+      [
+       "Resultado",
+       "Real Madrid o empate",
+       0.8218
+      ],
+      [
+       "Goles",
+       "Real Madrid: más de 0.5 goles",
+       0.8912
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6065
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7353
+      ]
+     ],
+     "nota": "San Mamés recibe a un Madrid sin Rodrygo y con Bellingham de vuelta"
+    }
+   ],
+   "prob": 0.0702,
+   "momio_justo": 14.24
+  }
+ ],
+ "creado": {
+  "futbol": "2026-12-06T06:15-06:00",
+  "usa": "2026-12-06T06:16-06:00"
+ },
+ "usa": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Fairleigh Dickinson @ Delaware State",
+     "liga": "NCAAW",
+     "fecha": "2026-12-06",
+     "hora": "13:00",
+     "seleccion": "Gana Fairleigh Dickinson",
+     "prob": 0.8785,
+     "momio_justo": 1.14,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Fairleigh Dickinson -11.5",
+       0.6319
+      ],
+      [
+       "Total",
+       "Menos de 125.5",
+       0.6252
+      ],
+      [
+       "Por equipo",
+       "Delaware State: menos de 56.5",
+       0.6607
+      ]
+     ],
+     "nota": "Fairleigh Dickinson, amplio favorito como visitante"
+    },
+    {
+     "partido": "Miami Dolphins @ Denver Broncos",
+     "liga": "NFL",
+     "fecha": "2026-12-06",
+     "hora": "15:05",
+     "seleccion": "Gana Denver Broncos",
+     "prob": 0.9075,
+     "momio_justo": 1.1,
+     "cuota": 1.05,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Denver Broncos -12.5",
+       0.6032
+      ],
+      [
+       "Total",
+       "Menos de 40.5",
+       0.6054
+      ],
+      [
+       "Por equipo",
+       "Miami Dolphins: menos de 13.5",
+       0.6244
+      ]
+     ],
+     "nota": "Miami Dolphins busca cortar 5 derrotas seguidas"
+    },
+    {
+     "partido": "Edmonton Oilers @ Chicago Blackhawks",
+     "liga": "NHL",
+     "fecha": "2026-12-06",
+     "hora": "18:00",
+     "seleccion": "Edmonton Oilers +1.5",
+     "prob": 0.8164,
+     "momio_justo": 1.22,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Edmonton Oilers",
+       0.6511
+      ],
+      [
+       "Hándicap",
+       "Chicago Blackhawks +1.5",
+       0.6192
+      ],
+      [
+       "Total",
+       "Más de 5.5",
+       0.6253
+      ]
+     ],
+     "nota": "Edmonton Oilers parte con ventaja (65%)"
+    },
+    {
+     "partido": "Nashville Predators @ St. Louis Blues",
+     "liga": "NHL",
+     "fecha": "2026-12-06",
+     "hora": "16:00",
+     "seleccion": "St. Louis Blues +1.5",
+     "prob": 0.7849,
+     "momio_justo": 1.27,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana St. Louis Blues",
+       0.5795
+      ],
+      [
+       "Hándicap",
+       "Nashville Predators +1.5",
+       0.6856
+      ],
+      [
+       "Total",
+       "Menos de 6.5",
+       0.6348
+      ]
+     ],
+     "nota": "Nashville Predators llega con poco descanso"
+    }
+   ],
+   "prob": 0.5109,
+   "momio_justo": 1.96
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "LSU @ Northwestern State",
+     "liga": "NCAAW",
+     "fecha": "2026-12-06",
+     "hora": "14:00",
+     "seleccion": "LSU: más de 83.5",
+     "prob": 0.6478,
+     "momio_justo": 1.54,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Hándicap",
+       "LSU -27.5",
+       0.6251
+      ],
+      [
+       "Total",
+       "Más de 138.5",
+       0.6136
+      ],
+      [
+       "Por equipo",
+       "Northwestern State: menos de 59.5",
+       0.6379
+      ]
+     ],
+     "nota": "LSU va por su 11.ª victoria seguida"
+    },
+    {
+     "partido": "Columbia @ Wagner",
+     "liga": "NCAAW",
+     "fecha": "2026-12-06",
+     "hora": "13:00",
+     "seleccion": "Columbia -22.5",
+     "prob": 0.6341,
+     "momio_justo": 1.58,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Wagner +30.5",
+       0.5936
+      ],
+      [
+       "Total",
+       "Menos de 129.5",
+       0.6094
+      ],
+      [
+       "Por equipo",
+       "Wagner: menos de 52.5",
+       0.6331
+      ]
+     ],
+     "nota": "Columbia va por su 5.ª victoria seguida"
+    },
+    {
+     "partido": "Georgia State @ Tennessee",
+     "liga": "NCAAW",
+     "fecha": "2026-12-06",
+     "hora": "13:00",
+     "seleccion": "Tennessee: más de 87.5",
+     "prob": 0.6331,
+     "momio_justo": 1.58,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Hándicap",
+       "Tennessee -27.5",
+       0.5999
+      ],
+      [
+       "Total",
+       "Más de 146.5",
+       0.615
+      ],
+      [
+       "Por equipo",
+       "Georgia State: menos de 64.5",
+       0.6557
+      ]
+     ],
+     "nota": "Georgia State busca cortar 8 derrotas seguidas"
+    },
+    {
+     "partido": "Bellarmine @ Kentucky",
+     "liga": "NCAAW",
+     "fecha": "2026-12-06",
+     "hora": "13:00",
+     "seleccion": "Menos de 139.5",
+     "prob": 0.6256,
+     "momio_justo": 1.6,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Kentucky -39.5",
+       0.6046
+      ],
+      [
+       "Total",
+       "Más de 129.5",
+       0.6114
+      ],
+      [
+       "Por equipo",
+       "Kentucky: más de 84.5",
+       0.6507
+      ]
+     ],
+     "nota": "Kentucky va por su 10.ª victoria seguida"
+    },
+    {
+     "partido": "South Alabama @ Vanderbilt",
+     "liga": "NCAAW",
+     "fecha": "2026-12-06",
+     "hora": "13:00",
+     "seleccion": "Más de 141.5",
+     "prob": 0.6223,
+     "momio_justo": 1.61,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Vanderbilt -26.5",
+       0.6183
+      ],
+      [
+       "Total",
+       "Menos de 151.5",
+       0.6147
+      ],
+      [
+       "Por equipo",
+       "Vanderbilt: más de 84.5",
+       0.6501
+      ]
+     ],
+     "nota": "Vanderbilt, amplio favorito en casa"
+    }
+   ],
+   "prob": 0.1012,
+   "momio_justo": 9.88
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Bellarmine @ Kentucky",
+     "liga": "NCAAW",
+     "fecha": "2026-12-06",
+     "hora": "13:00",
+     "seleccion": "Kentucky -39.5",
+     "prob": 0.6046,
+     "momio_justo": 1.65,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Bellarmine +47.5",
+       0.6233
+      ],
+      [
+       "Total",
+       "Más de 129.5",
+       0.6114
+      ],
+      [
+       "Por equipo",
+       "Kentucky: más de 84.5",
+       0.6507
+      ]
+     ],
+     "nota": "Kentucky va por su 10.ª victoria seguida"
+    },
+    {
+     "partido": "Tennessee State @ Alabama",
+     "liga": "NCAAW",
+     "fecha": "2026-12-06",
+     "hora": "14:00",
+     "seleccion": "Alabama -28.5",
+     "prob": 0.6135,
+     "momio_justo": 1.63,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Tennessee State +36.5",
+       0.6145
+      ],
+      [
+       "Total",
+       "Más de 137.5",
+       0.6144
+      ],
+      [
+       "Por equipo",
+       "Alabama: más de 83.5",
+       0.6412
+      ]
+     ],
+     "nota": "Alabama, amplio favorito en casa"
+    },
+    {
+     "partido": "South Alabama @ Vanderbilt",
+     "liga": "NCAAW",
+     "fecha": "2026-12-06",
+     "hora": "13:00",
+     "seleccion": "Más de 146.5",
+     "prob": 0.504,
+     "momio_justo": 1.98,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Vanderbilt -26.5",
+       0.6183
+      ],
+      [
+       "Total",
+       "Más de 141.5",
+       0.6223
+      ],
+      [
+       "Por equipo",
+       "Vanderbilt: más de 84.5",
+       0.6501
+      ]
+     ],
+     "nota": "Vanderbilt, amplio favorito en casa"
+    },
+    {
+     "partido": "Georgia State @ Tennessee",
+     "liga": "NCAAW",
+     "fecha": "2026-12-06",
+     "hora": "13:00",
+     "seleccion": "Más de 146.5",
+     "prob": 0.615,
+     "momio_justo": 1.63,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Tennessee -27.5",
+       0.5999
+      ],
+      [
+       "Total",
+       "Menos de 156.5",
+       0.622
+      ],
+      [
+       "Por equipo",
+       "Tennessee: más de 87.5",
+       0.6331
+      ]
+     ],
+     "nota": "Georgia State busca cortar 8 derrotas seguidas"
+    },
+    {
+     "partido": "Brown @ Central Connecticut",
+     "liga": "NCAAM",
+     "fecha": "2026-12-06",
+     "hora": "14:30",
+     "seleccion": "Gana Brown",
+     "prob": 0.4886,
+     "momio_justo": 2.05,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Brown +4.5",
+       0.6314
+      ],
+      [
+       "Total",
+       "Menos de 138.5",
+       0.6167
+      ],
+      [
+       "Por equipo",
+       "Central Connecticut: menos de 70.5",
+       0.6342
+      ]
+     ],
+     "nota": "Duelo parejo: ninguno pasa de 51%"
+    }
+   ],
+   "prob": 0.0562,
+   "momio_justo": 17.8
+  }
+ ]
+}

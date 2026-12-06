@@ -1,0 +1,350 @@
+{
+ "fecha": "2026-12-06",
+ "futbol": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "FC Dallas – St. Louis City",
+    "liga": "MLS",
+    "fecha": "2026-12-06",
+    "hora": "14:30",
+    "seleccion": "Petar Musa: 2 o más tiros (si es titular)",
+    "prob": 0.9008,
+    "momio_justo": 1.11,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "FC Dallas o empate",
+      0.7502
+     ],
+     [
+      "Goles",
+      "St. Louis City: menos de 2.5 goles",
+      0.8875
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.6837
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7924
+     ]
+    ],
+    "nota": "FC Dallas llega con ventaja en el modelo",
+    "dep": "futbol",
+    "mercado": "Petar Musa: 2 o más tiros (si es titular)",
+    "partido_id": "USA|FC Dallas|St. Louis City|2026-12-06",
+    "local": "FC Dallas",
+    "visitante": "St. Louis City"
+   },
+   {
+    "partido": "Athletic Club – Real Madrid",
+    "liga": "LaLiga",
+    "fecha": "2026-12-06",
+    "hora": "09:15",
+    "seleccion": "Kylian Mbappé: 2 o más tiros (si es titular)",
+    "prob": 0.8852,
+    "momio_justo": 1.13,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Real Madrid o empate",
+      0.8218
+     ],
+     [
+      "Goles",
+      "Real Madrid: más de 0.5 goles",
+      0.8912
+     ],
+     [
+      "Córners",
+      "Más de 8.5 córners",
+      0.6065
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7353
+     ]
+    ],
+    "nota": "San Mamés recibe a un Madrid sin Rodrygo y con Bellingham de vuelta",
+    "dep": "futbol",
+    "mercado": "Kylian Mbappé: 2 o más tiros (si es titular)",
+    "partido_id": "SP1|Ath Bilbao|Real Madrid|2026-12-06",
+    "local": "Athletic Club",
+    "visitante": "Real Madrid"
+   },
+   {
+    "partido": "AC Milan – Parma",
+    "liga": "Serie A",
+    "fecha": "2026-12-06",
+    "hora": "13:45",
+    "seleccion": "Gana AC Milan",
+    "prob": 0.7996,
+    "momio_justo": 1.25,
+    "cuota": 1.21,
+    "grupo": "Resultado",
+    "cajas": [
+     [
+      "Resultado",
+      "AC Milan o Parma",
+      0.8647
+     ],
+     [
+      "Goles",
+      "AC Milan: más de 1.5 goles",
+      0.7318
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.66
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.854
+     ]
+    ],
+    "nota": "Milan pierde a Gila y recupera a Modrić ante Parma",
+    "dep": "futbol",
+    "mercado": "Gana AC Milan",
+    "partido_id": "I1|Milan|Parma|2026-12-06",
+    "local": "AC Milan",
+    "visitante": "Parma"
+   },
+   {
+    "partido": "Charlotte – FC Cincinnati",
+    "liga": "MLS",
+    "fecha": "2026-12-06",
+    "hora": "11:00",
+    "seleccion": "Más de 1.5 goles",
+    "prob": 0.8389,
+    "momio_justo": 1.19,
+    "cuota": null,
+    "grupo": "Goles",
+    "cajas": [
+     [
+      "Resultado",
+      "Charlotte o FC Cincinnati",
+      0.762
+     ],
+     [
+      "Goles",
+      "FC Cincinnati: más de 0.5 goles",
+      0.7796
+     ],
+     [
+      "Córners",
+      "Más de 9.5 córners",
+      0.5585
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7969
+     ]
+    ],
+    "nota": "Partido parejo entre Charlotte y FC Cincinnati",
+    "dep": "futbol",
+    "mercado": "Más de 1.5 goles",
+    "partido_id": "USA|Charlotte|FC Cincinnati|2026-12-06",
+    "local": "Charlotte",
+    "visitante": "FC Cincinnati"
+   },
+   {
+    "partido": "Atlético de Madrid – Betis",
+    "liga": "LaLiga",
+    "fecha": "2026-12-06",
+    "hora": "14:00",
+    "seleccion": "Atlético de Madrid: más de 0.5 goles",
+    "prob": 0.8771,
+    "momio_justo": 1.14,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "cajas": [
+     [
+      "Resultado",
+      "Atlético de Madrid o empate",
+      0.8102
+     ],
+     [
+      "Goles",
+      "Más de 1.5 goles",
+      0.8288
+     ],
+     [
+      "Córners",
+      "Más de 8.5 córners",
+      0.618
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7314
+     ]
+    ],
+    "nota": "El Atlético recibe al Betis sin Lookman y con Sørloth en duda",
+    "dep": "futbol",
+    "mercado": "Atlético de Madrid: más de 0.5 goles",
+    "partido_id": "SP1|Ath Madrid|Betis|2026-12-06",
+    "local": "Atlético de Madrid",
+    "visitante": "Betis"
+   }
+  ],
+  "prob": 0.4691,
+  "momio_justo": 2.13
+ },
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Fairleigh Dickinson @ Delaware State",
+    "liga": "NCAAW",
+    "fecha": "2026-12-06",
+    "hora": "13:00",
+    "seleccion": "Gana Fairleigh Dickinson",
+    "prob": 0.8785,
+    "momio_justo": 1.14,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Fairleigh Dickinson -11.5 (hándicap)",
+      0.6319
+     ],
+     [
+      "Total",
+      "Menos de 125.5",
+      0.6252
+     ],
+     [
+      "Por equipo",
+      "Delaware State: menos de 56.5",
+      0.6607
+     ]
+    ],
+    "nota": "Fairleigh Dickinson, amplio favorito como visitante",
+    "dep": "usa",
+    "mercado": "Gana Fairleigh Dickinson",
+    "partido_id": "ncaaw-20261206-fdu-dsu",
+    "local": "Delaware State",
+    "visitante": "Fairleigh Dickinson"
+   },
+   {
+    "partido": "Miami Dolphins @ Denver Broncos",
+    "liga": "NFL",
+    "fecha": "2026-12-06",
+    "hora": "15:05",
+    "seleccion": "Gana Denver Broncos",
+    "prob": 0.9075,
+    "momio_justo": 1.1,
+    "cuota": 1.05,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Denver Broncos -12.5 (hándicap)",
+      0.6032
+     ],
+     [
+      "Total",
+      "Menos de 40.5",
+      0.6054
+     ],
+     [
+      "Por equipo",
+      "Miami Dolphins: menos de 13.5",
+      0.6244
+     ]
+    ],
+    "nota": "Miami Dolphins busca cortar 5 derrotas seguidas",
+    "dep": "usa",
+    "mercado": "Gana Denver Broncos",
+    "partido_id": "nfl-20261206-mia-den",
+    "local": "Denver Broncos",
+    "visitante": "Miami Dolphins"
+   },
+   {
+    "partido": "Edmonton Oilers @ Chicago Blackhawks",
+    "liga": "NHL",
+    "fecha": "2026-12-06",
+    "hora": "18:00",
+    "seleccion": "Edmonton Oilers +1.5 (hándicap)",
+    "prob": 0.8164,
+    "momio_justo": 1.22,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Edmonton Oilers",
+      0.6511
+     ],
+     [
+      "Hándicap",
+      "Chicago Blackhawks +1.5 (hándicap)",
+      0.6192
+     ],
+     [
+      "Total",
+      "Más de 5.5",
+      0.6253
+     ]
+    ],
+    "nota": "Edmonton Oilers parte con ventaja (65%)",
+    "dep": "usa",
+    "mercado": "Edmonton Oilers +1.5 (hándicap)",
+    "partido_id": "nhl-20261206-edm-chi",
+    "local": "Chicago Blackhawks",
+    "visitante": "Edmonton Oilers"
+   },
+   {
+    "partido": "Nashville Predators @ St. Louis Blues",
+    "liga": "NHL",
+    "fecha": "2026-12-06",
+    "hora": "16:00",
+    "seleccion": "St. Louis Blues +1.5 (hándicap)",
+    "prob": 0.7849,
+    "momio_justo": 1.27,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana St. Louis Blues",
+      0.5795
+     ],
+     [
+      "Hándicap",
+      "Nashville Predators +1.5 (hándicap)",
+      0.6856
+     ],
+     [
+      "Total",
+      "Menos de 6.5",
+      0.6348
+     ]
+    ],
+    "nota": "Nashville Predators llega con poco descanso",
+    "dep": "usa",
+    "mercado": "St. Louis Blues +1.5 (hándicap)",
+    "partido_id": "nhl-20261206-nsh-stl",
+    "local": "St. Louis Blues",
+    "visitante": "Nashville Predators"
+   }
+  ],
+  "prob": 0.5109,
+  "momio_justo": 1.96
+ }
+}
