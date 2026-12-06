@@ -4,11 +4,13 @@
   tenemos) y su temporada actual contra la anterior en su liga: puntos, goles, +2.5, ambos anotan, córners y
   amarillas por partido.
 - tendencias(): rachas vigentes (victorias, sin perder, sin ganar, derrotas, +2.5, ambos anotan, portería a cero,
-  sin anotar) y porcentajes de la temporada por equipo, de las ligas con temporada en curso.
+  sin anotar, primer gol, tarjeta roja, amarillas y córners del partido) y porcentajes de la temporada por equipo,
+  de las ligas con temporada en curso. El primer gol y las rojas salen de ESPN (eventos_espn.py).
 
 Lee los CSV históricos de la carpeta de datos del modelo de fútbol (los mismos que usa el modelo); no baja nada.
 """
 import csv
+import sys
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -64,7 +66,11 @@ def _vista(r, eq):
     gf, gc = (r["gl"], r["gv"]) if loc else (r["gv"], r["gl"])
     cf, cc = (r["cl"], r["cv"]) if loc else (r["cv"], r["cl"])
     af, ac = (r["al"], r["av"]) if loc else (r["av"], r["al"])
-    return {"fecha": r["fecha"], "liga": r["liga"], "temporada": r["temporada"], "casa": loc,
+    pg = r.get("pg")
+    return {"pg": None if pg is None else (pg == ("L" if loc else "V")), "pg0": pg == "",
+            "rojas": None if r.get("rl") is None else r["rl"] + r["rv"],
+            "cor": None if cf is None or cc is None else int(cf + cc),
+            "ama": None if af is None or ac is None else int(af + ac),"fecha": r["fecha"], "liga": r["liga"], "temporada": r["temporada"], "casa": loc,
             "rival": r["visita"] if loc else r["local"], "gf": gf, "gc": gc,
             "res": "V" if gf > gc else "E" if gf == gc else "D", "cf": cf, "cc": cc, "af": af, "ac": ac}
 
@@ -158,13 +164,47 @@ RACHAS = [  # (código, texto, condición sobre el partido visto por el equipo)
     ("cero", "Portería a cero", lambda p: p["gc"] == 0),
     ("anota", "Anotando", lambda p: p["gf"] > 0),
     ("sin_anotar", "Sin anotar", lambda p: p["gf"] == 0),
+    ("primer_gol", "Anotando el primer gol", lambda p: p["pg"] is True),
+    ("roja", "Partidos con tarjeta roja", lambda p: (p["rojas"] or 0) > 0),
+    ("amarillas", "Más de 4.5 amarillas en el partido", lambda p: (p["ama"] or 0) > 4),
+    ("corners", "Más de 9.5 córners en el partido", lambda p: (p["cor"] or 0) > 9),
 ]
+MIN_RACHA = {"roja": 1, "primer_gol": 2, "amarillas": 2, "corners": 2}  # para que cada liga tenga su racha
+POR_LIGA = 10                     # máximo de equipos por liga en cada racha
+VALOR = {  # lo que se muestra de cada partido en las rachas nuevas (en lugar de V/E/D)
+    "primer_gol": lambda p: f"{p['gf']}-{p['gc']}",
+    "roja": lambda p: str(p["rojas"]),
+    "amarillas": lambda p: str(p["ama"]),
+    "corners": lambda p: str(p["cor"]),
+}
+
+
+def _con_eventos(datos: Path, filas, hoy: date):
+    """Agrega a cada partido de liga de este año y el anterior el primer gol (pg) y las rojas (rl, rv) de ESPN."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import eventos_espn as ee
+        cruce = ee.Cruce(datos, ee.eventos(datos, {hoy.year - 1, hoy.year}))
+    except Exception as e:  # sin ESPN no hay esas dos rachas; lo demás sigue igual
+        print("eventos de ESPN no disponibles:", e)
+        return 0
+    n = 0
+    desde = f"{hoy.year - 1}-01-01"
+    for r in filas:
+        if r["fecha"] < desde or r["liga"] not in ee.SLUG:
+            continue
+        x = cruce.buscar(r["liga"], r["fecha"], r["local"], r["visita"], r["gl"], r["gv"])
+        if x:
+            r.update(pg=x["pg"], rl=x["rl"], rv=x["rv"]); n += 1
+    return n
 
 
 def tendencias(datos: Path, hoy: date, top=12):
     filas = cargar(datos)
     desde = (hoy - timedelta(days=ACTIVA_DIAS)).isoformat()
     activas = {r["liga"] for r in filas if r["fecha"] >= desde and r["liga"] in LIGAS}
+    n_ev = _con_eventos(datos, [r for r in filas if r["liga"] in activas], hoy)
+    print(f"tendencias: primer gol y rojas de ESPN en {n_ev} partidos")
     por_eq = _por_equipo([r for r in filas if r["liga"] in activas])
     rachas = {c: [] for c, _, _ in RACHAS}
     temporada = []
@@ -182,17 +222,23 @@ def tendencias(datos: Path, hoy: date, top=12):
                 if not cond(p):
                     break
                 n += 1
-            if n >= 3:
-                rachas[c].append({"equipo": eq, "liga": LABEL[liga], "n": n, "ult": ult[:max(5, min(n, 8))]})
+            if n >= MIN_RACHA.get(c, 3):
+                x = {"equipo": eq, "liga": LABEL[liga], "n": n, "ult": ult[:max(5, min(n, 8))]}
+                if c in VALOR:
+                    x["vals"] = [{"v": VALOR[c](p), "rival": p["rival"], "casa": p["casa"]} for p in pa[-min(n, 8):][::-1]]
+                rachas[c].append(x)
         if len(pa) >= MIN_PJ:
             r = _resumen(pa)
             temporada.append({"equipo": eq, "liga": LABEL[liga], **{k: r[k] for k in
                               ("pj", "ppp", "gf", "gc", "over25", "btts", "cero", "cor_f", "cor_c", "ama_f", "ama_c")}})
     for c in rachas:
         rachas[c].sort(key=lambda x: (-x["n"], x["equipo"]))
+        cuenta = {}
+        rachas[c] = [x for x in rachas[c] if cuenta.setdefault(x["liga"], [0]).__setitem__(0, cuenta[x["liga"]][0] + 1)
+                     or cuenta[x["liga"]][0] <= POR_LIGA]
     return {
         "ligas": sorted({LABEL[c] for c in activas}),
-        "rachas": [{"codigo": c, "titulo": t, "equipos": rachas[c][:60]} for c, t, _ in RACHAS],
+        "rachas": [{"codigo": c, "titulo": t, "equipos": rachas[c]} for c, t, _ in RACHAS],
         "temporada": sorted(temporada, key=lambda x: (x["liga"], x["equipo"])),
         "top": top,
     }

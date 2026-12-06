@@ -294,6 +294,7 @@ th .linkbtn { display: block; margin-top: var(--space-3xs); font-size: var(--tex
 .forma { display: inline-flex; gap: 3px; }
 .forma i { font-style: normal; display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; font-size: var(--text-xs); font-weight: 700; color: var(--color-accent-ink); }
 .forma__si { background: var(--color-success); } .forma__empate { background: var(--color-px); } .forma__no { background: var(--color-error); } .forma__x { background: var(--color-rule); }
+.forma--valor i.forma__valor { width: auto; min-width: 1.6em; padding: 0 3px; background: transparent; color: var(--color-ink); outline: 1px solid var(--color-rule); font-variant-numeric: tabular-nums; }
 .leyenda-zonas { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); font-size: var(--text-sm); color: var(--color-ink-2); }
 .leyenda-zonas li { display: flex; align-items: center; gap: var(--space-xs); }
 @media (max-width: 40rem) { .tabla-pos .col-forma { display: none; } }

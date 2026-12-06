@@ -28,6 +28,20 @@ function chipsForma(ps) {
   return s;
 }
 
+// rachas con un dato por partido en lugar de V/E/D: marcador (primer gol), rojas, amarillas o córners del partido
+const NUEVAS = new Set(['primer_gol', 'roja', 'amarillas', 'corners']);
+const QUE = { primer_gol: 'marcador final', roja: 'tarjetas rojas en el partido', amarillas: 'amarillas en el partido', corners: 'córners en el partido' };
+function chipsValor(vals, codigo) {
+  const s = el('span', 'forma forma--valor');
+  for (const x of vals) {
+    const i = el('i', 'forma__valor', x.v);
+    i.title = `${x.casa ? 'vs' : 'en casa de'} ${x.rival}: ${x.v} (${QUE[codigo]})`;
+    s.append(i);
+  }
+  s.setAttribute('aria-label', vals.map((x) => `${x.v} ${QUE[codigo]} ${x.casa ? 'contra' : 'en casa de'} ${x.rival}`).join(', '));
+  return s;
+}
+
 // ---------- forma en la ficha del partido ----------
 const FILAS = [
   ['Partidos', (t) => String(t.pj)],
@@ -120,22 +134,28 @@ function pintarRachas() {
   for (const r of t.rachas) {
     if (f.racha && r.codigo !== f.racha) continue;
     const eqs = r.equipos.filter((e) => !f.liga || e.liga === f.liga).slice(0, f.racha ? 40 : t.top);
-    if (!eqs.length) continue;
+    // con una liga elegida, las rachas nuevas (primer gol, rojas, amarillas, córners) salen aunque estén vacías
+    if (!eqs.length && !(f.liga && NUEVAS.has(r.codigo))) continue;
     const s = el('section', 'pantalla racha-caja');
     s.append(el('h3', null, r.titulo));
+    if (!eqs.length) {
+      s.append(el('p', 'nota', 'Ningún equipo de esta liga llega con esta racha.'));
+      out.push(s);
+      continue;
+    }
     const ol = el('ol', 'racha-caja__lista');
     for (const e of eqs) {
       const li = el('li');
       const n = el('b', 'racha-caja__n', String(e.n));
-      n.title = `${e.n} partidos seguidos`;
+      n.title = `${e.n} ${e.n === 1 ? 'partido' : 'partidos seguidos'}`;
       const q = el('span', 'racha-caja__eq'); q.append(el('span', null, e.equipo), el('small', null, e.liga));
-      li.append(n, q, chipsForma(e.ult.slice(0, 5)));
+      li.append(n, q, e.vals ? chipsValor(e.vals.slice(0, 5), r.codigo) : chipsForma(e.ult.slice(0, 5)));
       ol.append(li);
     }
     s.append(ol);
     out.push(s);
   }
-  if (!out.length) { const v = el('div', 'vacio'); v.append(el('p', null, 'No hay rachas de 3 o más partidos con esos filtros.')); caja.replaceChildren(v); return; }
+  if (!out.length) { const v = el('div', 'vacio'); v.append(el('p', null, 'No hay rachas vigentes con esos filtros.')); caja.replaceChildren(v); return; }
   caja.replaceChildren(...out);
 }
 
