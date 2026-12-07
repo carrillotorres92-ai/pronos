@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Outfit;src:url(Outfit-Regular.ttf);font-weight:400}
+@font-face{font-family:Outfit;src:url(Outfit-Bold.ttf);font-weight:700}
+@font-face{font-family:Silk;src:url(Silkscreen-Regular.ttf)}
+:root{--bg:#0d0b26;--bg2:#17153a;--bg3:#221f4d;--ink:#f4f2e9;--ink2:#d9d6e8;--mut:#a9a6c8;--rule:#3a3770;
+--oro:#fac131;--oro2:#f59b2b;--ladrillo:#7a2a12;--mx:#fd9320;--mxbg:#3b1206;--mxink:#ffd9a8;--verde:#5fd38a;--azul:#6fb0ef}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink);font-family:Outfit,sans-serif;overflow:hidden}
+.lienzo{position:relative;overflow:hidden;background:
+ radial-gradient(circle at 1px 1px, rgba(244,242,233,.07) 1.2px, transparent 1.6px) 0 0/28px 28px, var(--bg)}
+.word{display:flex;align-items:center;gap:.32em;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.word img{height:1.15em}
+.mx{display:inline-block;font-size:.5em;padding:.1em .3em;background:var(--mxbg);color:var(--mxink);border:.06em solid var(--mx);border-radius:.18em;transform:rotate(-4deg);letter-spacing:0;line-height:1.15;margin-left:.08em}
+.titulo{font-weight:700;letter-spacing:-.035em;line-height:.95;background:linear-gradient(180deg,var(--oro) 40%,var(--oro2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(.05em .05em 0 var(--ladrillo))}
+.lema{font-family:Silk;text-transform:uppercase;letter-spacing:.3em;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;border:2px solid var(--rule);border-radius:999px;padding:.25em .8em;color:var(--ink2);background:rgba(23,21,58,.8)}
+.pixel{position:absolute;border-radius:18%}
+body{width:1500px;height:500px}.lienzo{width:1500px;height:500px}</style></head><body><div class="lienzo"><div class="pixel" style="left:96px;top:60px;width:34px;height:34px;background:#fac131;opacity:0.9"></div><div class="pixel" style="left:150px;top:60px;width:34px;height:34px;background:#3a3770;opacity:1"></div><div class="pixel" style="left:96px;top:114px;width:34px;height:34px;background:#3a3770;opacity:1"></div><div class="pixel" style="left:1420px;top:40px;width:30px;height:30px;background:#fac131;opacity:0.8"></div><div class="pixel" style="left:1440px;top:420px;width:26px;height:26px;background:#3a3770;opacity:1"></div><div class="pixel" style="left:40px;top:420px;width:26px;height:26px;background:#3a3770;opacity:0.6"></div>
+<div style="position:absolute;left:380px;top:92px;width:720px">
+ <div class="word" style="font-size:78px"><img src="pixelpicks-isotipo.svg">PixelPicks<span class="mx">MX</span></div>
+ <div style="font-size:34px;color:var(--ink2);margin-top:22px;line-height:1.25">Pronósticos con datos, <b style="color:var(--oro)">no corazonadas</b>.</div>
+ <div style="display:flex;gap:12px;margin-top:28px;font-size:21px;flex-wrap:nowrap"><span class="chip">⚽ Fútbol</span><span class="chip">🏀 NBA</span><span class="chip">🏈 NFL</span><span class="chip">🏒 NHL</span><span class="chip">⚾ MLB · LMP</span></div>
+</div>
+<img src="pixi-pick-del-dia.png" style="position:absolute;right:60px;bottom:40px;height:360px"></div></body></html>

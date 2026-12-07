@@ -1,0 +1,10 @@
+avatar_p 1080 1080
+avatar_pixi 1080 1080
+x_encabezado 1500 500
+ig_destacada_picks 1080 1920
+ig_destacada_parlay 1080 1920
+ig_destacada_resultados 1080 1920
+ig_destacada_analisis 1080 1920
+ig_destacada_hola 1080 1920
+portada_video 1080 1920
+ig_post_presentacion 1080 1350
