@@ -1,0 +1,350 @@
+{
+ "fecha": "2026-12-07",
+ "futbol": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Kasimpasa – Goztep",
+    "liga": "Superliga de Turquía",
+    "fecha": "2026-12-07",
+    "hora": "11:00",
+    "seleccion": "Adrian Benedyczak: 2 o más tiros (si es titular)",
+    "prob": 0.8239,
+    "momio_justo": 1.21,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Goztep o empate",
+      0.6285
+     ],
+     [
+      "Goles",
+      "Kasimpasa: menos de 2.5 goles",
+      0.8315
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6345
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7269
+     ]
+    ],
+    "nota": "Kasımpaşa y Göztepe, ambos con un sancionado",
+    "dep": "futbol",
+    "mercado": "Adrian Benedyczak: 2 o más tiros (si es titular)",
+    "partido_id": "T1|Kasimpasa|Goztep|2026-12-07",
+    "local": "Kasimpasa",
+    "visitante": "Goztep"
+   },
+   {
+    "partido": "Venezia – Sassuolo",
+    "liga": "Serie A",
+    "fecha": "2026-12-07",
+    "hora": "11:30",
+    "seleccion": "Akor Adams: 2 o más tiros (si es titular)",
+    "prob": 0.8205,
+    "momio_justo": 1.22,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Venezia o Sassuolo",
+      0.7309
+     ],
+     [
+      "Goles",
+      "Venezia: más de 0.5 goles",
+      0.7919
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6573
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8521
+     ]
+    ],
+    "nota": "Partido parejo entre Venezia y Sassuolo",
+    "dep": "futbol",
+    "mercado": "Akor Adams: 2 o más tiros (si es titular)",
+    "partido_id": "I1|Venezia|Sassuolo|2026-12-07",
+    "local": "Venezia",
+    "visitante": "Sassuolo"
+   },
+   {
+    "partido": "Sevilla – Málaga",
+    "liga": "LaLiga",
+    "fecha": "2026-12-07",
+    "hora": "14:00",
+    "seleccion": "Sevilla o empate",
+    "prob": 0.8761,
+    "momio_justo": 1.14,
+    "cuota": null,
+    "grupo": "Doble oportunidad",
+    "cajas": [
+     [
+      "Resultado",
+      "Gana Sevilla",
+      0.6753
+     ],
+     [
+      "Goles",
+      "Sevilla: más de 0.5 goles",
+      0.8802
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6417
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7001
+     ]
+    ],
+    "nota": "Sevilla parte como claro favorito",
+    "dep": "futbol",
+    "mercado": "Sevilla o empate",
+    "partido_id": "SP1|Sevilla|Malaga|2026-12-07",
+    "local": "Sevilla",
+    "visitante": "Málaga"
+   },
+   {
+    "partido": "Fiorentina – Cagliari",
+    "liga": "Serie A",
+    "fecha": "2026-12-07",
+    "hora": "13:45",
+    "seleccion": "Fiorentina +1.5 (hándicap asiático)",
+    "prob": 0.9246,
+    "momio_justo": 1.08,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Resultado",
+      "Fiorentina o empate",
+      0.813
+     ],
+     [
+      "Goles",
+      "Fiorentina: más de 0.5 goles",
+      0.8562
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6551
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8419
+     ]
+    ],
+    "nota": "Fiorentina llega con ventaja en el modelo",
+    "dep": "futbol",
+    "mercado": "Fiorentina +1.5 (hándicap asiático)",
+    "partido_id": "I1|Fiorentina|Cagliari|2026-12-07",
+    "local": "Fiorentina",
+    "visitante": "Cagliari"
+   },
+   {
+    "partido": "Alverca – Moreirense",
+    "liga": "Primeira Liga",
+    "fecha": "2026-12-07",
+    "hora": "14:15",
+    "seleccion": "Alverca +1.5 (hándicap asiático)",
+    "prob": 0.9104,
+    "momio_justo": 1.1,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Resultado",
+      "Alverca o empate",
+      0.7676
+     ],
+     [
+      "Goles",
+      "Moreirense: menos de 2.5 goles",
+      0.9167
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6593
+     ],
+     [
+      "Tarjetas",
+      "Menos de 6.5 amarillas",
+      0.8141
+     ]
+    ],
+    "nota": "Alverca llega con ventaja en el modelo",
+    "dep": "futbol",
+    "mercado": "Alverca +1.5 (hándicap asiático)",
+    "partido_id": "P1|Alverca|Moreirense|2026-12-07",
+    "local": "Alverca",
+    "visitante": "Moreirense"
+   }
+  ],
+  "prob": 0.4985,
+  "momio_justo": 2.01
+ },
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Southeast Missouri State @ Grand Canyon",
+    "liga": "NCAAW",
+    "fecha": "2026-12-07",
+    "hora": "19:00",
+    "seleccion": "Gana Grand Canyon",
+    "prob": 0.9026,
+    "momio_justo": 1.11,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Grand Canyon -14.5 (hándicap)",
+      0.597
+     ],
+     [
+      "Total",
+      "Más de 128.5",
+      0.6073
+     ],
+     [
+      "Por equipo",
+      "Grand Canyon: más de 71.5",
+      0.643
+     ]
+    ],
+    "nota": "Grand Canyon, amplio favorito en casa",
+    "dep": "usa",
+    "mercado": "Gana Grand Canyon",
+    "partido_id": "ncaaw-20261207-semo-gcu",
+    "local": "Grand Canyon",
+    "visitante": "Southeast Missouri State"
+   },
+   {
+    "partido": "Alabama State @ Oklahoma",
+    "liga": "NCAAM",
+    "fecha": "2026-12-07",
+    "hora": "20:00",
+    "seleccion": "Gana Oklahoma",
+    "prob": 0.9142,
+    "momio_justo": 1.09,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Oklahoma -13.5 (hándicap)",
+      0.6101
+     ],
+     [
+      "Total",
+      "Más de 144.5",
+      0.616
+     ],
+     [
+      "Por equipo",
+      "Oklahoma: más de 79.5",
+      0.639
+     ]
+    ],
+    "nota": "Oklahoma, amplio favorito en casa",
+    "dep": "usa",
+    "mercado": "Gana Oklahoma",
+    "partido_id": "ncaam-20261207-alst-ou",
+    "local": "Oklahoma",
+    "visitante": "Alabama State"
+   },
+   {
+    "partido": "Washington Capitals @ Vancouver Canucks",
+    "liga": "NHL",
+    "fecha": "2026-12-07",
+    "hora": "20:00",
+    "seleccion": "Washington Capitals +1.5 (hándicap)",
+    "prob": 0.8296,
+    "momio_justo": 1.21,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Washington Capitals",
+      0.7003
+     ],
+     [
+      "Hándicap",
+      "Vancouver Canucks +1.5 (hándicap)",
+      0.5888
+     ],
+     [
+      "Total",
+      "Más de 5.5",
+      0.6686
+     ]
+    ],
+    "nota": "Vancouver Canucks busca cortar 7 derrotas seguidas",
+    "dep": "usa",
+    "mercado": "Washington Capitals +1.5 (hándicap)",
+    "partido_id": "nhl-20261207-wsh-van",
+    "local": "Vancouver Canucks",
+    "visitante": "Washington Capitals"
+   },
+   {
+    "partido": "Colorado Avalanche @ New York Islanders",
+    "liga": "NHL",
+    "fecha": "2026-12-07",
+    "hora": "12:00",
+    "seleccion": "Colorado Avalanche +1.5 (hándicap)",
+    "prob": 0.8168,
+    "momio_justo": 1.22,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Colorado Avalanche",
+      0.5868
+     ],
+     [
+      "Hándicap",
+      "New York Islanders +1.5 (hándicap)",
+      0.6252
+     ],
+     [
+      "Total",
+      "Menos de 7.5",
+      0.7008
+     ]
+    ],
+    "nota": "Colorado Avalanche va por su 8.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "Colorado Avalanche +1.5 (hándicap)",
+    "partido_id": "nhl-20261207-col-nyi",
+    "local": "New York Islanders",
+    "visitante": "Colorado Avalanche"
+   }
+  ],
+  "prob": 0.5591,
+  "momio_justo": 1.79
+ }
+}

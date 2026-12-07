@@ -1,0 +1,975 @@
+{
+ "fecha": "2026-12-07",
+ "futbol": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Kasimpasa – Goztep",
+     "liga": "Superliga de Turquía",
+     "fecha": "2026-12-07",
+     "hora": "11:00",
+     "seleccion": "Adrian Benedyczak: 2 o más tiros (si es titular)",
+     "prob": 0.8239,
+     "momio_justo": 1.21,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Goztep o empate",
+       0.6285
+      ],
+      [
+       "Goles",
+       "Kasimpasa: menos de 2.5 goles",
+       0.8315
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6345
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7269
+      ]
+     ],
+     "nota": "Kasımpaşa y Göztepe, ambos con un sancionado"
+    },
+    {
+     "partido": "Venezia – Sassuolo",
+     "liga": "Serie A",
+     "fecha": "2026-12-07",
+     "hora": "11:30",
+     "seleccion": "Akor Adams: 2 o más tiros (si es titular)",
+     "prob": 0.8205,
+     "momio_justo": 1.22,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Venezia o Sassuolo",
+       0.7309
+      ],
+      [
+       "Goles",
+       "Venezia: más de 0.5 goles",
+       0.7919
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6573
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8521
+      ]
+     ],
+     "nota": "Partido parejo entre Venezia y Sassuolo"
+    },
+    {
+     "partido": "Sevilla – Málaga",
+     "liga": "LaLiga",
+     "fecha": "2026-12-07",
+     "hora": "14:00",
+     "seleccion": "Sevilla o empate",
+     "prob": 0.8761,
+     "momio_justo": 1.14,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Sevilla",
+       0.6753
+      ],
+      [
+       "Goles",
+       "Sevilla: más de 0.5 goles",
+       0.8802
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6417
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7001
+      ]
+     ],
+     "nota": "Sevilla parte como claro favorito"
+    },
+    {
+     "partido": "Fiorentina – Cagliari",
+     "liga": "Serie A",
+     "fecha": "2026-12-07",
+     "hora": "13:45",
+     "seleccion": "Fiorentina +1.5",
+     "prob": 0.9246,
+     "momio_justo": 1.08,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "Fiorentina o empate",
+       0.813
+      ],
+      [
+       "Goles",
+       "Fiorentina: más de 0.5 goles",
+       0.8562
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6551
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8419
+      ]
+     ],
+     "nota": "Fiorentina llega con ventaja en el modelo"
+    },
+    {
+     "partido": "Alverca – Moreirense",
+     "liga": "Primeira Liga",
+     "fecha": "2026-12-07",
+     "hora": "14:15",
+     "seleccion": "Alverca +1.5",
+     "prob": 0.9104,
+     "momio_justo": 1.1,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "Alverca o empate",
+       0.7676
+      ],
+      [
+       "Goles",
+       "Moreirense: menos de 2.5 goles",
+       0.9167
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6593
+      ],
+      [
+       "Tarjetas",
+       "Menos de 6.5 amarillas",
+       0.8141
+      ]
+     ],
+     "nota": "Alverca llega con ventaja en el modelo"
+    }
+   ],
+   "prob": 0.4985,
+   "momio_justo": 2.01
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "Kasimpasa – Goztep",
+     "liga": "Superliga de Turquía",
+     "fecha": "2026-12-07",
+     "hora": "11:00",
+     "seleccion": "Adrian Benedyczak: 1 o más tiros a puerta (si es titular)",
+     "prob": 0.7729,
+     "momio_justo": 1.29,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Goztep o empate",
+       0.6285
+      ],
+      [
+       "Goles",
+       "Kasimpasa: menos de 2.5 goles",
+       0.8315
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6345
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7269
+      ]
+     ],
+     "nota": "Kasımpaşa y Göztepe, ambos con un sancionado"
+    },
+    {
+     "partido": "Venezia – Sassuolo",
+     "liga": "Serie A",
+     "fecha": "2026-12-07",
+     "hora": "11:30",
+     "seleccion": "Akor Adams: 1 o más tiros a puerta (si es titular)",
+     "prob": 0.7502,
+     "momio_justo": 1.33,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Venezia o Sassuolo",
+       0.7309
+      ],
+      [
+       "Goles",
+       "Venezia: más de 0.5 goles",
+       0.7919
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6573
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8521
+      ]
+     ],
+     "nota": "Partido parejo entre Venezia y Sassuolo"
+    },
+    {
+     "partido": "Fiorentina – Cagliari",
+     "liga": "Serie A",
+     "fecha": "2026-12-07",
+     "hora": "13:45",
+     "seleccion": "Fiorentina o Cagliari",
+     "prob": 0.7675,
+     "momio_justo": 1.3,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "Fiorentina o empate",
+       0.813
+      ],
+      [
+       "Goles",
+       "Fiorentina: más de 0.5 goles",
+       0.8562
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6551
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8419
+      ]
+     ],
+     "nota": "Fiorentina llega con ventaja en el modelo"
+    },
+    {
+     "partido": "Sevilla – Málaga",
+     "liga": "LaLiga",
+     "fecha": "2026-12-07",
+     "hora": "14:00",
+     "seleccion": "Gana Sevilla",
+     "prob": 0.6753,
+     "momio_justo": 1.48,
+     "cuota": 1.42,
+     "grupo": "Resultado",
+     "cajas": [
+      [
+       "Resultado",
+       "Sevilla o empate",
+       0.8761
+      ],
+      [
+       "Goles",
+       "Sevilla: más de 0.5 goles",
+       0.8802
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6417
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7001
+      ]
+     ],
+     "nota": "Sevilla parte como claro favorito"
+    },
+    {
+     "partido": "Alverca – Moreirense",
+     "liga": "Primeira Liga",
+     "fecha": "2026-12-07",
+     "hora": "14:15",
+     "seleccion": "Alverca o empate",
+     "prob": 0.7676,
+     "momio_justo": 1.3,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "Alverca o Moreirense",
+       0.7261
+      ],
+      [
+       "Goles",
+       "Moreirense: menos de 2.5 goles",
+       0.9167
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6593
+      ],
+      [
+       "Tarjetas",
+       "Menos de 6.5 amarillas",
+       0.8141
+      ]
+     ],
+     "nota": "Alverca llega con ventaja en el modelo"
+    }
+   ],
+   "prob": 0.2307,
+   "momio_justo": 4.34
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Venezia – Sassuolo",
+     "liga": "Serie A",
+     "fecha": "2026-12-07",
+     "hora": "11:30",
+     "seleccion": "Armand Laurienté: 3 o más tiros (si es titular)",
+     "prob": 0.5976,
+     "momio_justo": 1.67,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Venezia o Sassuolo",
+       0.7309
+      ],
+      [
+       "Goles",
+       "Venezia: más de 0.5 goles",
+       0.7919
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6573
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8521
+      ]
+     ],
+     "nota": "Partido parejo entre Venezia y Sassuolo"
+    },
+    {
+     "partido": "Sevilla – Málaga",
+     "liga": "LaLiga",
+     "fecha": "2026-12-07",
+     "hora": "14:00",
+     "seleccion": "Sevilla: más de 1.5 goles",
+     "prob": 0.6136,
+     "momio_justo": 1.63,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Sevilla o empate",
+       0.8761
+      ],
+      [
+       "Goles",
+       "Sevilla: más de 0.5 goles",
+       0.8802
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6417
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7001
+      ]
+     ],
+     "nota": "Sevilla parte como claro favorito"
+    },
+    {
+     "partido": "Fiorentina – Cagliari",
+     "liga": "Serie A",
+     "fecha": "2026-12-07",
+     "hora": "13:45",
+     "seleccion": "Franco Mastantuono: 3 o más tiros (si es titular)",
+     "prob": 0.5617,
+     "momio_justo": 1.78,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Fiorentina o empate",
+       0.813
+      ],
+      [
+       "Goles",
+       "Fiorentina: más de 0.5 goles",
+       0.8562
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6551
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8419
+      ]
+     ],
+     "nota": "Fiorentina llega con ventaja en el modelo"
+    },
+    {
+     "partido": "Alverca – Moreirense",
+     "liga": "Primeira Liga",
+     "fecha": "2026-12-07",
+     "hora": "14:15",
+     "seleccion": "Menos de 4.5 amarillas",
+     "prob": 0.537,
+     "momio_justo": 1.86,
+     "cuota": null,
+     "grupo": "Amarillas",
+     "cajas": [
+      [
+       "Resultado",
+       "Alverca o empate",
+       0.7676
+      ],
+      [
+       "Goles",
+       "Moreirense: menos de 2.5 goles",
+       0.9167
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6593
+      ],
+      [
+       "Tarjetas",
+       "Menos de 6.5 amarillas",
+       0.8141
+      ]
+     ],
+     "nota": "Alverca llega con ventaja en el modelo"
+    },
+    {
+     "partido": "Kasimpasa – Goztep",
+     "liga": "Superliga de Turquía",
+     "fecha": "2026-12-07",
+     "hora": "11:00",
+     "seleccion": "Más de 8.5 tiros a puerta",
+     "prob": 0.5864,
+     "momio_justo": 1.71,
+     "cuota": null,
+     "grupo": "Tiros a puerta",
+     "cajas": [
+      [
+       "Resultado",
+       "Goztep o empate",
+       0.6285
+      ],
+      [
+       "Goles",
+       "Kasimpasa: menos de 2.5 goles",
+       0.8315
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6345
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7269
+      ]
+     ],
+     "nota": "Kasımpaşa y Göztepe, ambos con un sancionado"
+    }
+   ],
+   "prob": 0.0649,
+   "momio_justo": 15.42
+  }
+ ],
+ "creado": {
+  "futbol": "2026-12-07T08:27-06:00",
+  "usa": "2026-12-07T08:28-06:00"
+ },
+ "usa": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Southeast Missouri State @ Grand Canyon",
+     "liga": "NCAAW",
+     "fecha": "2026-12-07",
+     "hora": "19:00",
+     "seleccion": "Gana Grand Canyon",
+     "prob": 0.9026,
+     "momio_justo": 1.11,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Grand Canyon -14.5",
+       0.597
+      ],
+      [
+       "Total",
+       "Más de 128.5",
+       0.6073
+      ],
+      [
+       "Por equipo",
+       "Grand Canyon: más de 71.5",
+       0.643
+      ]
+     ],
+     "nota": "Grand Canyon, amplio favorito en casa"
+    },
+    {
+     "partido": "Alabama State @ Oklahoma",
+     "liga": "NCAAM",
+     "fecha": "2026-12-07",
+     "hora": "20:00",
+     "seleccion": "Gana Oklahoma",
+     "prob": 0.9142,
+     "momio_justo": 1.09,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Oklahoma -13.5",
+       0.6101
+      ],
+      [
+       "Total",
+       "Más de 144.5",
+       0.616
+      ],
+      [
+       "Por equipo",
+       "Oklahoma: más de 79.5",
+       0.639
+      ]
+     ],
+     "nota": "Oklahoma, amplio favorito en casa"
+    },
+    {
+     "partido": "Washington Capitals @ Vancouver Canucks",
+     "liga": "NHL",
+     "fecha": "2026-12-07",
+     "hora": "20:00",
+     "seleccion": "Washington Capitals +1.5",
+     "prob": 0.8296,
+     "momio_justo": 1.21,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Washington Capitals",
+       0.7003
+      ],
+      [
+       "Hándicap",
+       "Vancouver Canucks +1.5",
+       0.5888
+      ],
+      [
+       "Total",
+       "Más de 5.5",
+       0.6686
+      ]
+     ],
+     "nota": "Vancouver Canucks busca cortar 7 derrotas seguidas"
+    },
+    {
+     "partido": "Colorado Avalanche @ New York Islanders",
+     "liga": "NHL",
+     "fecha": "2026-12-07",
+     "hora": "12:00",
+     "seleccion": "Colorado Avalanche +1.5",
+     "prob": 0.8168,
+     "momio_justo": 1.22,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Colorado Avalanche",
+       0.5868
+      ],
+      [
+       "Hándicap",
+       "New York Islanders +1.5",
+       0.6252
+      ],
+      [
+       "Total",
+       "Menos de 7.5",
+       0.7008
+      ]
+     ],
+     "nota": "Colorado Avalanche va por su 8.ª victoria seguida"
+    }
+   ],
+   "prob": 0.5591,
+   "momio_justo": 1.79
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "Chicago State @ Illinois",
+     "liga": "NCAAW",
+     "fecha": "2026-12-07",
+     "hora": "11:00",
+     "seleccion": "Illinois: más de 86.5",
+     "prob": 0.6565,
+     "momio_justo": 1.52,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Hándicap",
+       "Illinois -36.5",
+       0.5969
+      ],
+      [
+       "Total",
+       "Más de 136.5",
+       0.6255
+      ],
+      [
+       "Por equipo",
+       "Chicago State: menos de 54.5",
+       0.6291
+      ]
+     ],
+     "nota": "Illinois va por su 8.ª victoria seguida"
+    },
+    {
+     "partido": "Kent State @ Michigan",
+     "liga": "NCAAW",
+     "fecha": "2026-12-07",
+     "hora": "18:00",
+     "seleccion": "Michigan: más de 84.5",
+     "prob": 0.6495,
+     "momio_justo": 1.54,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Hándicap",
+       "Michigan -29.5",
+       0.6052
+      ],
+      [
+       "Total",
+       "Más de 139.5",
+       0.6093
+      ],
+      [
+       "Por equipo",
+       "Kent State: menos de 59.5",
+       0.6465
+      ]
+     ],
+     "nota": "Michigan va por su 10.ª victoria seguida"
+    },
+    {
+     "partido": "Princeton @ Houston Christian",
+     "liga": "NCAAW",
+     "fecha": "2026-12-07",
+     "hora": "18:00",
+     "seleccion": "Menos de 127.5",
+     "prob": 0.6204,
+     "momio_justo": 1.61,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Princeton -19.5",
+       0.6075
+      ],
+      [
+       "Total",
+       "Más de 117.5",
+       0.6173
+      ],
+      [
+       "Por equipo",
+       "Houston Christian: menos de 53.5",
+       0.642
+      ]
+     ],
+     "nota": "Houston Christian busca cortar 8 derrotas seguidas"
+    },
+    {
+     "partido": "NJIT @ Seton Hall",
+     "liga": "NCAAM",
+     "fecha": "2026-12-07",
+     "hora": "18:00",
+     "seleccion": "NJIT +24.5",
+     "prob": 0.6326,
+     "momio_justo": 1.58,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Seton Hall -16.5",
+       0.6199
+      ],
+      [
+       "Total",
+       "Menos de 139.5",
+       0.6118
+      ],
+      [
+       "Por equipo",
+       "NJIT: menos de 61.5",
+       0.6585
+      ]
+     ],
+     "nota": "Seton Hall va por su 6.ª victoria seguida"
+    },
+    {
+     "partido": "North Carolina Central @ VCU",
+     "liga": "NCAAM",
+     "fecha": "2026-12-07",
+     "hora": "18:00",
+     "seleccion": "VCU -18.5",
+     "prob": 0.6263,
+     "momio_justo": 1.6,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "North Carolina Central +26.5",
+       0.6263
+      ],
+      [
+       "Total",
+       "Menos de 153.5",
+       0.618
+      ],
+      [
+       "Por equipo",
+       "North Carolina Central: menos de 66.5",
+       0.6324
+      ]
+     ],
+     "nota": "North Carolina Central busca cortar 7 derrotas seguidas"
+    }
+   ],
+   "prob": 0.1048,
+   "momio_justo": 9.54
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Princeton @ Houston Christian",
+     "liga": "NCAAW",
+     "fecha": "2026-12-07",
+     "hora": "18:00",
+     "seleccion": "Princeton -19.5",
+     "prob": 0.6075,
+     "momio_justo": 1.65,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Houston Christian +27.5",
+       0.6204
+      ],
+      [
+       "Total",
+       "Menos de 127.5",
+       0.6204
+      ],
+      [
+       "Por equipo",
+       "Houston Christian: menos de 53.5",
+       0.642
+      ]
+     ],
+     "nota": "Houston Christian busca cortar 8 derrotas seguidas"
+    },
+    {
+     "partido": "Chicago State @ Illinois",
+     "liga": "NCAAW",
+     "fecha": "2026-12-07",
+     "hora": "11:00",
+     "seleccion": "Illinois -36.5",
+     "prob": 0.5969,
+     "momio_justo": 1.68,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Chicago State +44.5",
+       0.6309
+      ],
+      [
+       "Total",
+       "Más de 136.5",
+       0.6255
+      ],
+      [
+       "Por equipo",
+       "Illinois: más de 86.5",
+       0.6565
+      ]
+     ],
+     "nota": "Illinois va por su 8.ª victoria seguida"
+    },
+    {
+     "partido": "Kent State @ Michigan",
+     "liga": "NCAAW",
+     "fecha": "2026-12-07",
+     "hora": "18:00",
+     "seleccion": "Más de 139.5",
+     "prob": 0.6093,
+     "momio_justo": 1.64,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Michigan -29.5",
+       0.6052
+      ],
+      [
+       "Total",
+       "Menos de 149.5",
+       0.6283
+      ],
+      [
+       "Por equipo",
+       "Michigan: más de 84.5",
+       0.6495
+      ]
+     ],
+     "nota": "Michigan va por su 10.ª victoria seguida"
+    },
+    {
+     "partido": "NJIT @ Seton Hall",
+     "liga": "NCAAM",
+     "fecha": "2026-12-07",
+     "hora": "18:00",
+     "seleccion": "Menos de 139.5",
+     "prob": 0.6118,
+     "momio_justo": 1.63,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Seton Hall -16.5",
+       0.6199
+      ],
+      [
+       "Total",
+       "Más de 129.5",
+       0.6128
+      ],
+      [
+       "Por equipo",
+       "NJIT: menos de 61.5",
+       0.6585
+      ]
+     ],
+     "nota": "Seton Hall va por su 6.ª victoria seguida"
+    },
+    {
+     "partido": "Mercyhurst @ Coppin State",
+     "liga": "NCAAM",
+     "fecha": "2026-12-07",
+     "hora": "18:00",
+     "seleccion": "Gana Mercyhurst",
+     "prob": 0.5773,
+     "momio_justo": 1.73,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Mercyhurst +1.5",
+       0.6246
+      ],
+      [
+       "Total",
+       "Menos de 140.5",
+       0.6144
+      ],
+      [
+       "Por equipo",
+       "Coppin State: menos de 70.5",
+       0.6459
+      ]
+     ],
+     "nota": "Duelo parejo: ninguno pasa de 58%"
+    }
+   ],
+   "prob": 0.078,
+   "momio_justo": 12.81
+  }
+ ]
+}
