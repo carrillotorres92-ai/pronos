@@ -214,63 +214,56 @@ function descargar(cv, nombre, boton) {
 
 const aBlob = (cv) => new Promise((ok) => cv.toBlob(ok, 'image/png'));
 const textoParlay = (p) => `${p.nombre || 'Parlay del día'} de PixelPicksMX: ${p.selecciones.length} selecciones. Son probabilidades, no consejo de apuesta. +18`;
+const SITIO = 'https://webpronos.carrillo-torres92.workers.dev/';
+const MOVIL = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+// Enlaces oficiales para publicar: X y Facebook abren su ventana (o su app en el celular) con el texto y el enlace.
+// Ninguna de las dos acepta una imagen por enlace, así que la imagen se descarga para adjuntarla.
+// Instagram no tiene enlace para publicar desde la web: en el celular la imagen se manda con el menú de compartir
+// del teléfono (ahí aparece Instagram); en la computadora se abre instagram.com y se descarga la imagen.
 const REDES = {
-  x: { nombre: 'X', url: (txt, sitio) => `https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(sitio)}` },
-  facebook: { nombre: 'Facebook', url: (_txt, sitio) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(sitio)}` },
-  instagram: { nombre: 'Instagram', url: null },
+  x: { nombre: 'X', url: (txt) => `https://x.com/intent/post?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(SITIO)}` },
+  facebook: { nombre: 'Facebook', url: (txt) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITIO)}&quote=${encodeURIComponent(txt)}` },
+  instagram: { nombre: 'Instagram', url: () => 'https://www.instagram.com/' },
 };
 
-/**
- * Comparte la imagen del parlay. Si el navegador puede compartir archivos (celulares), abre el menú del
- * sistema con la imagen y el usuario elige X, Facebook o Instagram. Si no, descarga la imagen y abre la
- * ventana de publicar de la red (X y Facebook no aceptan imágenes por enlace; Instagram solo desde su app).
- */
-async function compartir(cv, p, red, boton, aviso) {
+function bajar(blob, nombre) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = nombre; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+/** Lleva directo a la red elegida. Todo pasa dentro del clic (la imagen ya está lista), para que el navegador
+ *  no bloquee la ventana nueva ni el menú de compartir. */
+function compartir(listo, p, red, aviso) {
+  const r = REDES[red];
   const txt = textoParlay(p);
-  const sitio = location.origin + '/';
-  const nombre = nombreArchivo(p);
-  boton.disabled = true;
-  try {
-    const blob = await aBlob(cv);
-    if (!blob) throw new Error('sin imagen');
-    const archivo = new File([blob], nombre, { type: 'image/png' });
-    if (navigator.canShare?.({ files: [archivo] })) {
-      try {
-        await navigator.share({ files: [archivo], text: `${txt} ${sitio}` });
-        aviso.textContent = '';
-        return;
-      } catch (e) {
-        if (e?.name === 'AbortError') return;  // el usuario cerró el menú
-      }
-    }
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = nombre; document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-    const r = REDES[red];
-    if (r.url) {
-      window.open(r.url(txt, sitio), '_blank', 'noopener,width=600,height=560');
-      aviso.textContent = `Descargamos la imagen; adjúntala en la ventana de ${r.nombre} que se abrió.`;
-    } else {
-      aviso.textContent = 'Descargamos la imagen; súbela desde la app de Instagram (publicación o historia).';
-    }
-  } catch {
-    aviso.textContent = 'No se pudo crear la imagen.';
-  } finally {
-    boton.disabled = false;
+  const { blob, archivo } = listo;
+  if (red === 'instagram' && MOVIL && archivo && navigator.canShare?.({ files: [archivo] })) {
+    navigator.share({ files: [archivo] }).catch(() => {});
+    aviso.textContent = 'Elige Instagram en el menú para publicar la imagen (publicación o historia).';
+    return;
   }
+  if (blob) bajar(blob, archivo?.name || 'pixelpicks-parlay.png');
+  const v = window.open(r.url(txt), '_blank');  // con 'noopener' siempre regresa null; se corta a mano
+  if (v) v.opener = null;
+  else location.href = r.url(txt);  // ventana bloqueada: se va en la misma pestaña
+  aviso.textContent = red === 'instagram'
+    ? 'Descargamos la imagen; en Instagram pulsa «Crear» y súbela.'
+    : `Descargamos la imagen; adjúntala en la publicación de ${r.nombre} que se abrió.`;
 }
 
 function botonesCompartir(cv, p) {
   const caja = el('div', 'compartir');
   const aviso = el('p', 'ayuda');
   aviso.setAttribute('aria-live', 'polite');
-  const etiqueta = el('span', 'compartir__titulo', 'Compartir en');
-  caja.append(etiqueta);
+  caja.append(el('span', 'compartir__titulo', 'Compartir en'));
+  const listo = {};  // la imagen se prepara desde ya para no esperar dentro del clic
+  aBlob(cv).then((blob) => { if (blob) { listo.blob = blob; listo.archivo = new File([blob], nombreArchivo(p), { type: 'image/png' }); } });
   for (const [red, r] of Object.entries(REDES)) {
     const b = el('button', 'btn btn--quiet', r.nombre); b.type = 'button';
     b.setAttribute('aria-label', `Compartir imagen en ${r.nombre}`);
-    b.addEventListener('click', () => compartir(cv, p, red, b, aviso));
+    b.addEventListener('click', () => compartir(listo, p, red, aviso));
     caja.append(b);
   }
   return [caja, aviso];

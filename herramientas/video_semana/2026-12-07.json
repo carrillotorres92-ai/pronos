@@ -1,0 +1,13 @@
+{
+ "creado": "2026-12-08T11:40-06:00",
+ "id": "UCL-14",
+ "video": {
+  "src": "https://fpavfoflrogeydjawfeq.supabase.co/storage/v1/object/public/publico/video_semana/2026-12-07.mp4",
+  "poster": "https://fpavfoflrogeydjawfeq.supabase.co/storage/v1/object/public/publico/video_semana/2026-12-07.jpg",
+  "semana": "2026-12-07",
+  "liga": "Champions League",
+  "fecha": "2026-12-09",
+  "partido": "Arsenal vs Real Madrid",
+  "descripcion": "Video del partido de la semana: Arsenal contra Real Madrid, Champions League, Miércoles 9 de diciembre · 14:00 h (CDMX). Probabilidades del modelo: Arsenal 51%, empate 25%, Real Madrid 24%."
+ }
+}
