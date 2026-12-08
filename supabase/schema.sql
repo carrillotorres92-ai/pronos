@@ -160,6 +160,8 @@ grant select, insert, delete on public.mis_parlays to authenticated;
 grant select, insert, update, delete on public.mis_parlays to service_role;
 
 -- 5. Bucket público con lo que muestra la portada sin cuenta (portada.json: resultado del día y récords).
-insert into storage.buckets (id, name, public)
-values ('publico', 'publico', true)
-on conflict (id) do update set public = true;
+-- 8-dic-2026: también el video semanal de la portada (video_semana/<lunes>.mp4 y su imagen .jpg).
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('publico', 'publico', true, 5242880, array['application/json', 'video/mp4', 'image/jpeg'])
+on conflict (id) do update set public = true, file_size_limit = 5242880,
+  allowed_mime_types = array['application/json', 'video/mp4', 'image/jpeg'];
