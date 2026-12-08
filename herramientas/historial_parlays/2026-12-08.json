@@ -1,0 +1,335 @@
+{
+ "fecha": "2026-12-08",
+ "futbol": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Bayern Múnich – Slavia Prague",
+    "liga": "Champions League",
+    "fecha": "2026-12-08",
+    "hora": "14:00",
+    "seleccion": "Bayern Múnich o empate",
+    "prob": 0.9295,
+    "momio_justo": 1.08,
+    "cuota": null,
+    "grupo": "Doble oportunidad",
+    "cajas": [
+     [
+      "Resultado",
+      "Gana Bayern Múnich",
+      0.8181
+     ],
+     [
+      "Goles",
+      "Bayern Múnich: más de 1.5 goles",
+      0.8159
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6176
+     ],
+     [
+      "Tarjetas",
+      "Menos de 4.5 amarillas",
+      0.6651
+     ]
+    ],
+    "nota": "Bayern Múnich parte como claro favorito",
+    "dep": "futbol",
+    "mercado": "Bayern Múnich o empate",
+    "partido_id": "UCL|Bayern Munich|Slavia Prague|2026-12-08",
+    "local": "Bayern Múnich",
+    "visitante": "Slavia Prague"
+   },
+   {
+    "partido": "Villarreal – Sabah FK",
+    "liga": "Champions League",
+    "fecha": "2026-12-08",
+    "hora": "11:45",
+    "seleccion": "Gana Villarreal",
+    "prob": 0.836,
+    "momio_justo": 1.2,
+    "cuota": 1.1666666666666667,
+    "grupo": "Resultado",
+    "cajas": [
+     [
+      "Resultado",
+      "Villarreal o Sabah FK",
+      0.8953
+     ],
+     [
+      "Goles",
+      "Villarreal: más de 1.5 goles",
+      0.8345
+     ],
+     [
+      "Córners",
+      "Más de 8.5 córners",
+      0.631
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8241
+     ]
+    ],
+    "nota": "Villarreal parte como claro favorito",
+    "dep": "futbol",
+    "mercado": "Gana Villarreal",
+    "partido_id": "UCL|Villarreal|Sabah FK|2026-12-08",
+    "local": "Villarreal",
+    "visitante": "Sabah FK"
+   },
+   {
+    "partido": "Aston Villa – PSG",
+    "liga": "Champions League",
+    "fecha": "2026-12-08",
+    "hora": "14:00",
+    "seleccion": "PSG +1.5 (hándicap asiático)",
+    "prob": 0.8731,
+    "momio_justo": 1.15,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Resultado",
+      "PSG o empate",
+      0.7369
+     ],
+     [
+      "Goles",
+      "PSG: más de 0.5 goles",
+      0.8619
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6292
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8411
+     ]
+    ],
+    "nota": "PSG llega con ventaja en el modelo",
+    "dep": "futbol",
+    "mercado": "PSG +1.5 (hándicap asiático)",
+    "partido_id": "UCL|Aston Villa|Paris SG|2026-12-08",
+    "local": "Aston Villa",
+    "visitante": "PSG"
+   },
+   {
+    "partido": "AEK – Galatasaray",
+    "liga": "Champions League",
+    "fecha": "2026-12-08",
+    "hora": "14:00",
+    "seleccion": "Galatasaray +2.5 (hándicap asiático)",
+    "prob": 0.9232,
+    "momio_justo": 1.08,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Resultado",
+      "Galatasaray o empate",
+      0.6157
+     ],
+     [
+      "Goles",
+      "AEK: menos de 2.5 goles",
+      0.7983
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6361
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7961
+     ]
+    ],
+    "nota": "Partido parejo entre AEK y Galatasaray",
+    "dep": "futbol",
+    "mercado": "Galatasaray +2.5 (hándicap asiático)",
+    "partido_id": "UCL|AEK|Galatasaray|2026-12-08",
+    "local": "AEK",
+    "visitante": "Galatasaray"
+   },
+   {
+    "partido": "Roma – Sporting de Lisboa",
+    "liga": "Champions League",
+    "fecha": "2026-12-08",
+    "hora": "14:00",
+    "seleccion": "Roma: más de 0.5 goles",
+    "prob": 0.9128,
+    "momio_justo": 1.1,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "cajas": [
+     [
+      "Resultado",
+      "Roma o empate",
+      0.8382
+     ],
+     [
+      "Goles",
+      "Sporting de Lisboa: menos de 2.5 goles",
+      0.864
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6438
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.797
+     ]
+    ],
+    "nota": "Roma parte como claro favorito",
+    "dep": "futbol",
+    "mercado": "Roma: más de 0.5 goles",
+    "partido_id": "UCL|Roma|Sp Lisbon|2026-12-08",
+    "local": "Roma",
+    "visitante": "Sporting de Lisboa"
+   }
+  ],
+  "prob": 0.5717,
+  "momio_justo": 1.75
+ },
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Illinois @ Minnesota",
+    "liga": "NCAAM",
+    "fecha": "2026-12-08",
+    "hora": "18:00",
+    "seleccion": "Gana Illinois",
+    "prob": 0.7968,
+    "momio_justo": 1.26,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Illinois -6.5 (hándicap)",
+      0.6214
+     ],
+     [
+      "Total",
+      "Más de 146.5",
+      0.609
+     ],
+     [
+      "Por equipo",
+      "Illinois: más de 76.5",
+      0.657
+     ]
+    ],
+    "nota": "Illinois va por su 7.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "Gana Illinois",
+    "partido_id": "ncaam-20261208-ill-minn",
+    "local": "Minnesota",
+    "visitante": "Illinois"
+   },
+   {
+    "partido": "Furman @ UNC Asheville",
+    "liga": "NCAAW",
+    "fecha": "2026-12-08",
+    "hora": "17:30",
+    "seleccion": "Gana Furman",
+    "prob": 0.7911,
+    "momio_justo": 1.26,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Furman -6.5 (hándicap)",
+      0.6336
+     ],
+     [
+      "Total",
+      "Menos de 133.5",
+      0.6174
+     ],
+     [
+      "Por equipo",
+      "UNC Asheville: menos de 62.5",
+      0.6388
+     ]
+    ],
+    "nota": "Furman va por su 5.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "Gana Furman",
+    "partido_id": "ncaaw-20261208-fur-unca",
+    "local": "UNC Asheville",
+    "visitante": "Furman"
+   },
+   {
+    "partido": "New York Rangers @ Carolina Hurricanes",
+    "liga": "NHL",
+    "fecha": "2026-12-08",
+    "hora": "18:00",
+    "seleccion": "Carolina Hurricanes +1.5 (hándicap)",
+    "prob": 0.8722,
+    "momio_justo": 1.15,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Carolina Hurricanes",
+      0.7283
+     ],
+     [
+      "Total",
+      "Menos de 6.5",
+      0.5782
+     ]
+    ],
+    "nota": "New York Rangers llega con poco descanso",
+    "dep": "usa",
+    "mercado": "Carolina Hurricanes +1.5 (hándicap)",
+    "partido_id": "nhl-20261208-nyr-car",
+    "local": "Carolina Hurricanes",
+    "visitante": "New York Rangers"
+   },
+   {
+    "partido": "Águilas de Mexicali @ Venados de Mazatlán",
+    "liga": "LMP",
+    "fecha": "2026-12-08",
+    "hora": "20:30",
+    "seleccion": "Águilas de Mexicali +1.5 (hándicap)",
+    "prob": 0.7816,
+    "momio_justo": 1.28,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Águilas de Mexicali",
+      0.6151
+     ]
+    ],
+    "nota": "Águilas de Mexicali parte con ventaja (62%)",
+    "dep": "usa",
+    "mercado": "Águilas de Mexicali +1.5 (hándicap)",
+    "partido_id": "lmp-20261208-mxc-maz",
+    "local": "Venados de Mazatlán",
+    "visitante": "Águilas de Mexicali"
+   }
+  ],
+  "prob": 0.4297,
+  "momio_justo": 2.33
+ }
+}

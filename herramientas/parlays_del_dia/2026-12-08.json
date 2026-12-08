@@ -1,0 +1,960 @@
+{
+ "fecha": "2026-12-08",
+ "futbol": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Bayern Múnich – Slavia Prague",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "14:00",
+     "seleccion": "Bayern Múnich o empate",
+     "prob": 0.9295,
+     "momio_justo": 1.08,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Bayern Múnich",
+       0.8181
+      ],
+      [
+       "Goles",
+       "Bayern Múnich: más de 1.5 goles",
+       0.8159
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6176
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.6651
+      ]
+     ],
+     "nota": "Bayern Múnich parte como claro favorito"
+    },
+    {
+     "partido": "Villarreal – Sabah FK",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "11:45",
+     "seleccion": "Gana Villarreal",
+     "prob": 0.836,
+     "momio_justo": 1.2,
+     "cuota": 1.1666666666666667,
+     "grupo": "Resultado",
+     "cajas": [
+      [
+       "Resultado",
+       "Villarreal o Sabah FK",
+       0.8953
+      ],
+      [
+       "Goles",
+       "Villarreal: más de 1.5 goles",
+       0.8345
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.631
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8241
+      ]
+     ],
+     "nota": "Villarreal parte como claro favorito"
+    },
+    {
+     "partido": "Aston Villa – PSG",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "14:00",
+     "seleccion": "PSG +1.5",
+     "prob": 0.8731,
+     "momio_justo": 1.15,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "PSG o empate",
+       0.7369
+      ],
+      [
+       "Goles",
+       "PSG: más de 0.5 goles",
+       0.8619
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6292
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8411
+      ]
+     ],
+     "nota": "PSG llega con ventaja en el modelo"
+    },
+    {
+     "partido": "AEK – Galatasaray",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "14:00",
+     "seleccion": "Galatasaray +2.5",
+     "prob": 0.9232,
+     "momio_justo": 1.08,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "Galatasaray o empate",
+       0.6157
+      ],
+      [
+       "Goles",
+       "AEK: menos de 2.5 goles",
+       0.7983
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6361
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7961
+      ]
+     ],
+     "nota": "Partido parejo entre AEK y Galatasaray"
+    },
+    {
+     "partido": "Roma – Sporting de Lisboa",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "14:00",
+     "seleccion": "Roma: más de 0.5 goles",
+     "prob": 0.9128,
+     "momio_justo": 1.1,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Roma o empate",
+       0.8382
+      ],
+      [
+       "Goles",
+       "Sporting de Lisboa: menos de 2.5 goles",
+       0.864
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6438
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.797
+      ]
+     ],
+     "nota": "Roma parte como claro favorito"
+    }
+   ],
+   "prob": 0.5717,
+   "momio_justo": 1.75
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "Bayern Múnich – Slavia Prague",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "14:00",
+     "seleccion": "Bayern Múnich -1.5",
+     "prob": 0.6595,
+     "momio_justo": 1.52,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "Bayern Múnich o empate",
+       0.9295
+      ],
+      [
+       "Goles",
+       "Bayern Múnich: más de 1.5 goles",
+       0.8159
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6176
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.6651
+      ]
+     ],
+     "nota": "Bayern Múnich parte como claro favorito"
+    },
+    {
+     "partido": "Villarreal – Sabah FK",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "11:45",
+     "seleccion": "Villarreal -1.5",
+     "prob": 0.6439,
+     "momio_justo": 1.55,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Villarreal",
+       0.836
+      ],
+      [
+       "Goles",
+       "Villarreal: más de 1.5 goles",
+       0.8345
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.631
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8241
+      ]
+     ],
+     "nota": "Villarreal parte como claro favorito"
+    },
+    {
+     "partido": "Aston Villa – PSG",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "14:00",
+     "seleccion": "PSG o empate",
+     "prob": 0.7369,
+     "momio_justo": 1.36,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "Aston Villa o PSG",
+       0.758
+      ],
+      [
+       "Goles",
+       "PSG: más de 0.5 goles",
+       0.8619
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6292
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8411
+      ]
+     ],
+     "nota": "PSG llega con ventaja en el modelo"
+    },
+    {
+     "partido": "Viking – Feyenoord",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "11:45",
+     "seleccion": "Ambos marcan: sí",
+     "prob": 0.7182,
+     "momio_justo": 1.39,
+     "cuota": null,
+     "grupo": "Ambos marcan",
+     "cajas": [
+      [
+       "Resultado",
+       "Feyenoord o empate",
+       0.5524
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.8904
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6263
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.823
+      ]
+     ],
+     "nota": "Partido parejo entre Viking y Feyenoord"
+    },
+    {
+     "partido": "Barcelona – Manchester City",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "14:00",
+     "seleccion": "Ambos marcan: sí",
+     "prob": 0.7166,
+     "momio_justo": 1.4,
+     "cuota": null,
+     "grupo": "Ambos marcan",
+     "cajas": [
+      [
+       "Resultado",
+       "Barcelona o empate",
+       0.7006
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.8914
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6006
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8316
+      ]
+     ],
+     "nota": "Barcelona llega con ventaja en el modelo"
+    }
+   ],
+   "prob": 0.1611,
+   "momio_justo": 6.21
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Villarreal – Sabah FK",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "11:45",
+     "seleccion": "Villarreal: más de 2.5 goles",
+     "prob": 0.617,
+     "momio_justo": 1.62,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Villarreal",
+       0.836
+      ],
+      [
+       "Goles",
+       "Villarreal: más de 1.5 goles",
+       0.8345
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.631
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8241
+      ]
+     ],
+     "nota": "Villarreal parte como claro favorito"
+    },
+    {
+     "partido": "Bayern Múnich – Slavia Prague",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "14:00",
+     "seleccion": "Bayern Múnich: más de 2.5 goles",
+     "prob": 0.6129,
+     "momio_justo": 1.63,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Bayern Múnich o empate",
+       0.9295
+      ],
+      [
+       "Goles",
+       "Bayern Múnich: más de 1.5 goles",
+       0.8159
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6176
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.6651
+      ]
+     ],
+     "nota": "Bayern Múnich parte como claro favorito"
+    },
+    {
+     "partido": "Aston Villa – PSG",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "14:00",
+     "seleccion": "Gana PSG",
+     "prob": 0.4949,
+     "momio_justo": 2.02,
+     "cuota": 1.9523809523809523,
+     "grupo": "Resultado",
+     "cajas": [
+      [
+       "Resultado",
+       "PSG o empate",
+       0.7369
+      ],
+      [
+       "Goles",
+       "PSG: más de 0.5 goles",
+       0.8619
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6292
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8411
+      ]
+     ],
+     "nota": "PSG llega con ventaja en el modelo"
+    },
+    {
+     "partido": "AEK – Galatasaray",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "14:00",
+     "seleccion": "Galatasaray o empate",
+     "prob": 0.6157,
+     "momio_justo": 1.62,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "AEK o empate",
+       0.6516
+      ],
+      [
+       "Goles",
+       "AEK: menos de 2.5 goles",
+       0.7983
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6361
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7961
+      ]
+     ],
+     "nota": "Partido parejo entre AEK y Galatasaray"
+    },
+    {
+     "partido": "Manchester United – RB Leipzig",
+     "liga": "Champions League",
+     "fecha": "2026-12-08",
+     "hora": "14:00",
+     "seleccion": "Más de 9.5 tiros a puerta",
+     "prob": 0.6113,
+     "momio_justo": 1.64,
+     "cuota": null,
+     "grupo": "Tiros a puerta",
+     "cajas": [
+      [
+       "Resultado",
+       "Manchester United o empate",
+       0.7058
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.8918
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6112
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8253
+      ]
+     ],
+     "nota": "Manchester United llega con ventaja en el modelo"
+    }
+   ],
+   "prob": 0.0704,
+   "momio_justo": 14.2
+  }
+ ],
+ "creado": {
+  "futbol": "2026-12-08T05:57-06:00",
+  "usa": "2026-12-08T05:58-06:00"
+ },
+ "usa": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Illinois @ Minnesota",
+     "liga": "NCAAM",
+     "fecha": "2026-12-08",
+     "hora": "18:00",
+     "seleccion": "Gana Illinois",
+     "prob": 0.7968,
+     "momio_justo": 1.26,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Illinois -6.5",
+       0.6214
+      ],
+      [
+       "Total",
+       "Más de 146.5",
+       0.609
+      ],
+      [
+       "Por equipo",
+       "Illinois: más de 76.5",
+       0.657
+      ]
+     ],
+     "nota": "Illinois va por su 7.ª victoria seguida"
+    },
+    {
+     "partido": "Furman @ UNC Asheville",
+     "liga": "NCAAW",
+     "fecha": "2026-12-08",
+     "hora": "17:30",
+     "seleccion": "Gana Furman",
+     "prob": 0.7911,
+     "momio_justo": 1.26,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Furman -6.5",
+       0.6336
+      ],
+      [
+       "Total",
+       "Menos de 133.5",
+       0.6174
+      ],
+      [
+       "Por equipo",
+       "UNC Asheville: menos de 62.5",
+       0.6388
+      ]
+     ],
+     "nota": "Furman va por su 5.ª victoria seguida"
+    },
+    {
+     "partido": "New York Rangers @ Carolina Hurricanes",
+     "liga": "NHL",
+     "fecha": "2026-12-08",
+     "hora": "18:00",
+     "seleccion": "Carolina Hurricanes +1.5",
+     "prob": 0.8722,
+     "momio_justo": 1.15,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Carolina Hurricanes",
+       0.7283
+      ],
+      [
+       "Total",
+       "Menos de 6.5",
+       0.5782
+      ]
+     ],
+     "nota": "New York Rangers llega con poco descanso"
+    },
+    {
+     "partido": "Águilas de Mexicali @ Venados de Mazatlán",
+     "liga": "LMP",
+     "fecha": "2026-12-08",
+     "hora": "20:30",
+     "seleccion": "Águilas de Mexicali +1.5",
+     "prob": 0.7816,
+     "momio_justo": 1.28,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Águilas de Mexicali",
+       0.6151
+      ]
+     ],
+     "nota": "Águilas de Mexicali parte con ventaja (62%)"
+    }
+   ],
+   "prob": 0.4297,
+   "momio_justo": 2.33
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "North Carolina Central @ Tennessee",
+     "liga": "NCAAW",
+     "fecha": "2026-12-08",
+     "hora": "18:00",
+     "seleccion": "Tennessee: más de 88.5",
+     "prob": 0.6565,
+     "momio_justo": 1.52,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Hándicap",
+       "Tennessee -33.5",
+       0.5965
+      ],
+      [
+       "Total",
+       "Más de 143.5",
+       0.6259
+      ],
+      [
+       "Por equipo",
+       "North Carolina Central: menos de 59.5",
+       0.6288
+      ]
+     ],
+     "nota": "North Carolina Central busca cortar 10 derrotas seguidas"
+    },
+    {
+     "partido": "Mississippi Valley State @ UConn",
+     "liga": "NCAAM",
+     "fecha": "2026-12-08",
+     "hora": "18:00",
+     "seleccion": "UConn -28.5",
+     "prob": 0.6235,
+     "momio_justo": 1.6,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Mississippi Valley State +36.5",
+       0.6291
+      ],
+      [
+       "Total",
+       "Menos de 146.5",
+       0.6163
+      ],
+      [
+       "Por equipo",
+       "Mississippi Valley State: menos de 58.5",
+       0.6469
+      ]
+     ],
+     "nota": "Mississippi Valley State busca cortar 8 derrotas seguidas"
+    },
+    {
+     "partido": "North Dakota @ Nebraska",
+     "liga": "NCAAW",
+     "fecha": "2026-12-08",
+     "hora": "19:00",
+     "seleccion": "Nebraska: más de 82.5",
+     "prob": 0.6409,
+     "momio_justo": 1.56,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Hándicap",
+       "Nebraska -29.5",
+       0.6177
+      ],
+      [
+       "Total",
+       "Más de 134.5",
+       0.6106
+      ],
+      [
+       "Por equipo",
+       "North Dakota: menos de 56.5",
+       0.6361
+      ]
+     ],
+     "nota": "Nebraska, amplio favorito en casa"
+    },
+    {
+     "partido": "Grambling @ USC",
+     "liga": "NCAAW",
+     "fecha": "2026-12-08",
+     "hora": "21:00",
+     "seleccion": "Más de 133.5",
+     "prob": 0.6299,
+     "momio_justo": 1.59,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "USC -29.5",
+       0.619
+      ],
+      [
+       "Total",
+       "Menos de 143.5",
+       0.6079
+      ],
+      [
+       "Por equipo",
+       "USC: más de 82.5",
+       0.6389
+      ]
+     ],
+     "nota": "USC va por su 6.ª victoria seguida"
+    },
+    {
+     "partido": "Wagner @ St. John's",
+     "liga": "NCAAM",
+     "fecha": "2026-12-08",
+     "hora": "17:30",
+     "seleccion": "St. John's -22.5",
+     "prob": 0.6236,
+     "momio_justo": 1.6,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Wagner +30.5",
+       0.629
+      ],
+      [
+       "Total",
+       "Menos de 147.5",
+       0.6085
+      ],
+      [
+       "Por equipo",
+       "Wagner: menos de 62.5",
+       0.6579
+      ]
+     ],
+     "nota": "Wagner busca cortar 7 derrotas seguidas"
+    }
+   ],
+   "prob": 0.103,
+   "momio_justo": 9.7
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Grambling @ USC",
+     "liga": "NCAAW",
+     "fecha": "2026-12-08",
+     "hora": "21:00",
+     "seleccion": "USC -29.5",
+     "prob": 0.619,
+     "momio_justo": 1.62,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Grambling +37.5",
+       0.6089
+      ],
+      [
+       "Total",
+       "Más de 133.5",
+       0.6299
+      ],
+      [
+       "Por equipo",
+       "USC: más de 82.5",
+       0.6389
+      ]
+     ],
+     "nota": "USC va por su 6.ª victoria seguida"
+    },
+    {
+     "partido": "North Dakota @ Nebraska",
+     "liga": "NCAAW",
+     "fecha": "2026-12-08",
+     "hora": "19:00",
+     "seleccion": "Nebraska -29.5",
+     "prob": 0.6177,
+     "momio_justo": 1.62,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "North Dakota +37.5",
+       0.6102
+      ],
+      [
+       "Total",
+       "Más de 134.5",
+       0.6106
+      ],
+      [
+       "Por equipo",
+       "Nebraska: más de 82.5",
+       0.6409
+      ]
+     ],
+     "nota": "Nebraska, amplio favorito en casa"
+    },
+    {
+     "partido": "North Carolina Central @ Tennessee",
+     "liga": "NCAAW",
+     "fecha": "2026-12-08",
+     "hora": "18:00",
+     "seleccion": "Más de 148.5",
+     "prob": 0.5073,
+     "momio_justo": 1.97,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Tennessee -33.5",
+       0.5965
+      ],
+      [
+       "Total",
+       "Más de 143.5",
+       0.6259
+      ],
+      [
+       "Por equipo",
+       "Tennessee: más de 88.5",
+       0.6565
+      ]
+     ],
+     "nota": "North Carolina Central busca cortar 10 derrotas seguidas"
+    },
+    {
+     "partido": "Jackson State @ Texas",
+     "liga": "NCAAM",
+     "fecha": "2026-12-08",
+     "hora": "19:00",
+     "seleccion": "Más de 150.5",
+     "prob": 0.6097,
+     "momio_justo": 1.64,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Texas -21.5",
+       0.6156
+      ],
+      [
+       "Total",
+       "Menos de 160.5",
+       0.6148
+      ],
+      [
+       "Por equipo",
+       "Texas: más de 86.5",
+       0.6371
+      ]
+     ],
+     "nota": "Texas va por su 10.ª victoria seguida"
+    },
+    {
+     "partido": "Stony Brook @ Florida Atlantic",
+     "liga": "NCAAW",
+     "fecha": "2026-12-08",
+     "hora": "10:00",
+     "seleccion": "Gana Stony Brook",
+     "prob": 0.5735,
+     "momio_justo": 1.74,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Stony Brook +1.5",
+       0.6162
+      ],
+      [
+       "Total",
+       "Menos de 123.5",
+       0.6111
+      ],
+      [
+       "Por equipo",
+       "Florida Atlantic: menos de 62.5",
+       0.6576
+      ]
+     ],
+     "nota": "Duelo parejo: ninguno pasa de 57%"
+    }
+   ],
+   "prob": 0.0678,
+   "momio_justo": 14.74
+  }
+ ]
+}
