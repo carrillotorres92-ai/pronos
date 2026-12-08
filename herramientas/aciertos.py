@@ -117,14 +117,35 @@ def _jugadores(E, desde):
     return out
 
 
-def aciertos(t, principales, n=10):
-    """Lista de hasta n aciertos recientes, uno por partido, variados por tipo, para la portada."""
+def ultimo_dia(t):
+    """El último día con partidos de fútbol evaluados antes de hoy (normalmente ayer)."""
     hoy = t.date().isoformat()
     desde = (t.date() - timedelta(days=4)).isoformat()
-    E = [e for e in _leer(DATOS / "dashboard" / "evaluados.json", []) if desde <= e.get("fecha", "") < hoy]
-    if E:  # «Nuestros resultados»: solo el último día con partidos (normalmente ayer)
-        ultimo = max(e["fecha"] for e in E)
-        E = [e for e in E if e["fecha"] == ultimo]
+    F = [e["fecha"] for e in _leer(DATOS / "dashboard" / "evaluados.json", []) if desde <= e.get("fecha", "") < hoy]
+    return max(F) if F else None
+
+
+def fallo_futbol(dia):
+    """La recomendación del modelo con más probabilidad que NO se cumplió ese día (para ser honestos en la portada)."""
+    E = [e for e in _leer(DATOS / "dashboard" / "evaluados.json", [])
+         if e.get("fecha") == dia and e.get("recomendacion_ok") == 0 and e.get("recomendacion_ok") is not None and e.get("p_recomendacion")]
+    if not E:
+        return None
+    e = max(E, key=lambda e: e["p_recomendacion"])
+    loc, _, vis = e["partido"].partition(" – ")
+    return {"fecha": e["fecha"], "liga": e["liga"], "local": loc.strip(), "visitante": vis.strip(),
+            "marcador": e["marcador"], "resultado": e["resultado"], "p_local": e["p_local"],
+            "p_empate": e["p_empate"], "p_visita": e["p_visita"], "tipo": "Recomendación",
+            "acierto": e["recomendacion"], "prob": round(e["p_recomendacion"], 4), "real": f"Final {e['marcador']}",
+            "fallo": True}
+
+
+def aciertos(t, principales, n=10, dia=None):
+    """Lista de hasta n aciertos de un día (por omisión el último con partidos), uno por partido,
+    variados por tipo, para la portada."""
+    dia = dia or ultimo_dia(t)
+    desde = (t.date() - timedelta(days=4)).isoformat()
+    E = [e for e in _leer(DATOS / "dashboard" / "evaluados.json", []) if e.get("fecha") == dia]
     hist = _leer(HIST, {})
     try:
         jug = _jugadores(E, desde)

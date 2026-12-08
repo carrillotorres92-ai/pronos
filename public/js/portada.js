@@ -17,7 +17,7 @@ function barra(hp, r) {
   sx.style.setProperty('--w', `${(r.p_empate * 100).toFixed(1)}%`);
   s2.style.setProperty('--w', `${(r.p_visita * 100).toFixed(1)}%`);
   ({ Local: s1, Empate: sx, Visitante: s2 }[r.resultado])?.classList.add('hit');
-  hp.setAttribute('aria-label', `Antes del partido: ${r.local} ${pct(r.p_local)}, empate ${pct(r.p_empate)}, ${r.visitante} ${pct(r.p_visita)}. Pasó: ${r.resultado === 'Empate' ? 'empate' : `gana ${r.real}`}.`);
+  hp.setAttribute('aria-label', `Antes del partido: ${r.local} ${pct(r.p_local)}, ${r.p_empate ? `empate ${pct(r.p_empate)}, ` : ''}${r.visitante} ${pct(r.p_visita)}. Pasó: ${r.resultado === 'Empate' ? 'empate' : `gana ${r.real}`}.`);
 }
 
 // lo que el modelo esperaba y lo que pasó (igual que «Ver detalle» en Resultados)
@@ -78,13 +78,14 @@ function records(filas) {
   for (const r of filas) {
     const tr = el('tr');
     const fe = el('td', 'nw', dia(r.fecha, { day: 'numeric', month: 'short' }).replace('.', '')); fe.dataset.label = 'Fecha';
-    const th = el('th', null, `${r.local} vs ${r.visitante}`); th.scope = 'row';
+    const th = el('th', null, `${r.local} ${r.sep || 'vs'} ${r.visitante}`); th.scope = 'row';
     th.append(el('small', null, r.liga));
     const mini = el('td', 'mini'); const hp = el('div', 'hp'); hp.setAttribute('role', 'img');
     hp.append(el('span', 'p1'), el('span', 'px'), el('span', 'p2'));
     barra(hp, { ...r, real: r.resultado === 'Local' ? r.local : r.resultado === 'Visitante' ? r.visitante : 'Empate' }); mini.append(hp);
     const fin = el('td', 'num fig nw', r.marcador); fin.dataset.label = 'Final';
-    const ac = el('td', 'rec si', `✓ ${r.acierto}, ${pct(r.prob)}`); ac.dataset.label = 'Pronóstico cumplido';
+    const ac = el('td', r.fallo ? 'rec no' : 'rec si', `${r.fallo ? '✗' : '✓'} ${r.acierto}, ${pct(r.prob)}`); ac.dataset.label = 'Pronóstico';
+    if (r.fallo) { ac.append(el('small', null, 'No se cumplió')); tr.className = 'fallo'; }
     const real = el('td', null, r.real); real.dataset.label = 'Qué pasó';
     tr.append(fe, th, mini, fin, ac, real);
     tb.append(tr);
@@ -95,19 +96,33 @@ function records(filas) {
 const vid = $('[data-recorrido]');
 if (vid && matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.removeAttribute('autoplay'); vid.pause(); vid.controls = true; }
 
+// 8-dic-2026: el video cambia cada semana (el partido más atractivo); sin él, el recorrido de siempre
+function ponerVideo(v) {
+  if (!vid) return;
+  if (v?.src) {
+    vid.poster = v.poster || vid.poster;
+    if (v.descripcion) vid.setAttribute('aria-label', v.descripcion);
+    vid.src = v.src;
+  } else vid.src = vid.dataset.src;
+  if (vid.autoplay) vid.play?.().catch(() => {});
+}
+
 try {
   const r = await fetch(URL_PORTADA, { cache: 'no-cache' });
   if (!r.ok) throw new Error(r.status);
   const d = await r.json();
+  ponerVideo(d.video);
   const top = d.destacados?.length ? d.destacados : (d.emblematico ? [d.emblematico] : []);
   if (top.length) cintilla(top, d.dia);
-  if (d.aciertos?.length) {
-    records(d.aciertos);
+  const filas = d.resultados?.length ? d.resultados : d.aciertos;
+  if (filas?.length) {
+    records(filas);
     // «del día de ayer» solo si de verdad fue ayer; si no, se dice la fecha
-    const f = d.aciertos[0].fecha, ayer = new Date(Date.now() - 864e5).toLocaleDateString('en-CA');
+    const f = filas[0].fecha, ayer = new Date(Date.now() - 864e5).toLocaleDateString('en-CA');
     const lead = $('[data-records-lead]');
-    if (lead && f !== ayer) lead.textContent = `Algunos de nuestros resultados del ${dia(f, { weekday: 'long', day: 'numeric', month: 'long' })}.`;
+    if (lead && f !== ayer) lead.textContent = `Aciertos de fútbol y de otros deportes del ${dia(f, { weekday: 'long', day: 'numeric', month: 'long' })}, y también un pronóstico que falló.`;
   } else $('#records').hidden = true;
 } catch {
+  if (vid && !vid.src) ponerVideo(null);
   $('#records').hidden = true; // sin datos no se muestra una tabla vacía; el héroe queda oculto
 }

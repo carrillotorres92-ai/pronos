@@ -325,9 +325,70 @@ def portada(semana, t):
     peso = lambda r: (r["liga"] in LIGAS_PRINCIPALES) * 2 + grande(r) * 3 + (r["recomendacion_ok"] or 0) + (r["p_favorito"] or 0)
     emblema = max(del_dia, key=peso)
     destacados = sorted(del_dia, key=peso, reverse=True)[:3]  # la cintilla de la portada
-    # tabla de récords: 10 pronósticos que se cumplieron, de tipos variados (resultado, goles, tarjetas, tiros, jugadores)
-    from aciertos import aciertos
-    return {"dia": dia, "emblematico": emblema, "destacados": destacados, "aciertos": aciertos(t, LIGAS_PRINCIPALES, n=10)}
+    filas = records_portada(t)
+    # «resultados» lo lee la portada nueva (con el fallo); «aciertos» queda solo con aciertos para la versión anterior
+    return {"dia": dia, "emblematico": emblema, "destacados": destacados, "resultados": filas,
+            "aciertos": [f for f in filas if not f.get("fallo")]}
+
+
+def _fila_usa(r, acierto=True):
+    """Un juego de NBA/NFL/NHL/MLB/LMP/NCAA como fila de la tabla de récords. Se muestra «visitante @ local»
+    (como el marcador, que viene visitante-local), así que local/visitante van en ese orden."""
+    if acierto and r.get("rec_acierto") == 1 and r.get("rec_mercado"):
+        merc, prob = r["rec_mercado"], r.get("rec_prob")
+    elif acierto and r.get("acierto_ganador") == 1:
+        merc, prob = f"Gana {r['ganador_previsto']}", r.get("prob_ganador_previsto")
+    elif not acierto and r.get("rec_acierto") == 0 and r.get("rec_mercado"):
+        merc, prob = r["rec_mercado"], r.get("rec_prob")
+    elif not acierto and r.get("acierto_ganador") == 0:
+        merc, prob = f"Gana {r['ganador_previsto']}", r.get("prob_ganador_previsto")
+    else:
+        return None
+    if prob is None:
+        return None
+    p_vis = r["prob_ganador_previsto"] if r.get("ganador_previsto") == r["visitante"] else 1 - (r.get("prob_ganador_previsto") or 0.5)
+    pts = "carreras" if r["liga"] in ("MLB", "LMP", "LMB") else "goles" if r["liga"] == "NHL" else "puntos"
+    real = f"Final {r['marcador']}"
+    if "más de" in merc.lower() or "menos de" in merc.lower():
+        eq = merc.split(":")[0] if ":" in merc else None
+        try:
+            vis, loc = (int(x) for x in r["marcador"].split("-"))
+        except (ValueError, AttributeError):
+            vis = loc = None
+        if eq in (r["local"], r["visitante"]) and vis is not None:  # total de un equipo
+            real = f"{eq} hizo {loc if eq == r['local'] else vis} {pts}"
+        elif r.get("total_real") is not None:
+            real = f"Hubo {int(r['total_real'])} {pts}"
+    return {"fecha": r["fecha"], "liga": r["liga"], "local": r["visitante"], "visitante": r["local"], "sep": "@",
+            "marcador": r["marcador"], "resultado": "Local" if r.get("ganador_real") == r["visitante"] else "Visitante",
+            "p_local": round(p_vis, 4), "p_empate": 0, "p_visita": round(1 - p_vis, 4), "tipo": "Recomendación",
+            "acierto": merc, "prob": round(prob, 4), "real": real, **({} if acierto else {"fallo": True})}
+
+
+def records_portada(t):
+    """Tabla «Nuestros resultados» (8-dic-2026, pedido del usuario): del día anterior, 4 aciertos de fútbol,
+    4 de los otros deportes y 1 fallo (el pronóstico con más probabilidad que no se cumplió, de cualquiera)."""
+    from aciertos import aciertos, ultimo_dia, fallo_futbol
+    dia = (t.date() - timedelta(days=1)).isoformat()
+    try:
+        usa = [r for r in resultados_usa(t) if r["fecha"] == dia] if (USA / "juegos.json").exists() else []
+    except Exception as ex:
+        print(f"(sin resultados de otros deportes para la portada: {ex})")
+        usa = []
+    fut = aciertos(t, LIGAS_PRINCIPALES, n=8, dia=dia)
+    if not fut and not usa:  # ayer no hubo nada: el último día con partidos de fútbol
+        dia = ultimo_dia(t)
+        fut = aciertos(t, LIGAS_PRINCIPALES, n=8, dia=dia) if dia else []
+    ok_usa = [f for f in (_fila_usa(r) for r in usa) if f]
+    ok_usa.sort(key=lambda f: (f["liga"] in LIGAS_USA_PRINCIPALES, f["prob"]), reverse=True)
+    # mitad y mitad; si un lado no completa 4, el otro llena hasta 8
+    n_f = min(len(fut), max(4, 8 - len(ok_usa)))
+    n_u = min(len(ok_usa), 8 - n_f)
+    filas = fut[:n_f] + ok_usa[:n_u]
+    fallos = [f for f in [fallo_futbol(dia)] + [_fila_usa(r, acierto=False) for r in usa] if f]
+    if fallos:
+        filas.append(max(fallos, key=lambda f: f["prob"]))
+    return filas
 
 
 # ---------------------------------------------------------------- NBA, NFL, NHL, MLB, LMP y NCAA (solo plan VIP)
@@ -676,6 +737,15 @@ if __name__ == "__main__":
         if u:
             print(f"NBA/NFL/NHL/MLB/NCAA: {len(u['usa/juegos.json'])} juegos, {len(u['usa/parlays.json']['parlays'])} parlays, "
                   f"{len(u['usa/resultados.json'])} resultados")
+    if "publico/portada.json" in arch:  # 8-dic-2026: video de la portada, uno por semana (ver video_semana.py)
+        try:
+            import video_semana
+            v = video_semana.semanal(ahora(), leer("partidos.json"), CLUBES_GRANDES, subir=a.subir)
+        except Exception as ex:
+            print(f"(video de la semana omitido: {ex})")
+            v = video_semana.vigente() if "video_semana" in sys.modules else None
+        if v:
+            arch["publico/portada.json"]["video"] = v
     etiquetar_handicaps(arch)
     if a.demo:
         escribir_demo(arch)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PixelPicksMx: el pick justo para cada partido</title>
-<meta name="description" content="Probabilidad y momio justo de cada partido de 20 ligas y copas, con análisis por partido. Fútbol desde $99 MXN por 7 días; VIP con NBA, NFL, NHL, MLB, Liga Mexicana del Pacífico y NCAA. 1 parlay gratis.">
+<meta name="description" content="Probabilidad y momio justo de cada partido de 20 ligas y copas, con análisis por partido. Fútbol desde $99 MXN por 15 días; VIP con NBA, NFL, NHL, MLB, Liga Mexicana del Pacífico y NCAA. 1 parlay gratis.">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#13163a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,8 +47,9 @@
         <h2 class="sr-only" id="h-cintilla">Resultados destacados del día anterior</h2>
       </section>
       <figure class="pantalla video-recorrido">
-        <video src="media/recorrido.mp4" poster="media/recorrido.jpg" autoplay muted loop playsinline preload="metadata"
-          aria-label="Recorrido de 50 segundos por lo que incluye la suscripción" data-recorrido></video>
+        <video poster="media/recorrido.jpg" autoplay muted loop playsinline preload="metadata"
+          aria-label="Recorrido de 50 segundos por lo que incluye la suscripción" data-recorrido data-src="media/recorrido.mp4"></video>
+        <noscript><video src="media/recorrido.mp4" poster="media/recorrido.jpg" muted loop playsinline controls aria-label="Recorrido de 50 segundos por lo que incluye la suscripción"></video></noscript>
       </figure>
       </div>
     </div>
@@ -112,11 +113,11 @@
     <div class="container records">
       <div class="cabeza cabeza--lado">
         <div class="con-pixi"><img class="pixi" src="media/pixi-se-cumplio.png" width="224" height="272" alt="" aria-hidden="true"><h2 class="titulo" id="h-records">Nuestros resultados</h2></div>
-        <p class="lead" data-records-lead>Algunos de nuestros resultados del día de ayer.</p>
+        <p class="lead" data-records-lead>Aciertos de fútbol y de otros deportes del día de ayer, y también un pronóstico que falló: así de claro.</p>
       </div>
       <div class="pantalla records__tabla tablewrap" tabindex="0" role="region" aria-labelledby="h-records">
         <table>
-          <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col" class="mini">1X2 antes</th><th scope="col" class="num">Final</th><th scope="col">Pronóstico cumplido</th><th scope="col">Qué pasó</th></tr></thead>
+          <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col" class="mini">Antes</th><th scope="col" class="num">Final</th><th scope="col">Pronóstico</th><th scope="col">Qué pasó</th></tr></thead>
           <tbody data-records></tbody>
         </table>
       </div>
@@ -137,12 +138,12 @@
           <a class="btn btn--quiet" href="cuenta.html#prueba">Probar gratis</a>
         </li>
         <li class="cart">
-          <div class="cart__screen scr-blue"><span class="cart__num">$99</span><span>MXN por 7 días</span><span class="cart__solo">Solo ligas de fútbol</span></div>
+          <div class="cart__screen scr-blue"><span class="cart__num">$99</span><span>MXN por 15 días</span><span class="cart__solo">Solo ligas de fútbol</span></div>
           <p class="cart__plate">Básica</p>
           <a class="btn btn--quiet" href="cuenta.html?plan=basica">Elegir básica</a>
         </li>
         <li class="cart">
-          <div class="cart__screen scr-green"><span class="cart__num">$149</span><span>MXN por 15 días</span><span class="cart__solo">Solo ligas de fútbol</span></div>
+          <div class="cart__screen scr-green"><span class="cart__num">$149</span><span>MXN por 30 días</span><span class="cart__solo">Solo ligas de fútbol</span></div>
           <p class="cart__plate">Avanzada</p>
           <a class="btn btn--quiet" href="cuenta.html?plan=avanzada">Elegir avanzada</a>
         </li>
@@ -161,11 +162,14 @@
             <tr><th scope="row">Mercados por partido: goles, tarjetas, tiros y córners</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica"><span class="si" aria-label="Incluido">✓</span></td><td data-label="Avanzada"><span class="si" aria-label="Incluido">✓</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
             <tr><th scope="row">Pronósticos por jugador</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica"><span class="si" aria-label="Incluido">✓</span></td><td data-label="Avanzada"><span class="si" aria-label="Incluido">✓</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
             <tr><th scope="row">Análisis de cada partido</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica"><span class="si" aria-label="Incluido">✓</span></td><td data-label="Avanzada"><span class="si" aria-label="Incluido">✓</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
-            <tr><th scope="row">Recomendaciones de la casa: parlays por nivel de riesgo</th><td data-label="Prueba">1 parlay de fútbol</td><td data-label="Básica"><span class="si" aria-label="Incluido">✓</span></td><td data-label="Avanzada"><span class="si" aria-label="Incluido">✓</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
+            <tr><th scope="row">Parlays del día por nivel de riesgo</th><td data-label="Prueba">1 parlay de fútbol</td><td data-label="Básica"><span class="si" aria-label="Incluido">✓</span></td><td data-label="Avanzada"><span class="si" aria-label="Incluido">✓</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
             <tr><th scope="row">Resultados de los últimos 7 días, con lo que se cumplió</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica"><span class="si" aria-label="Incluido">✓</span></td><td data-label="Avanzada"><span class="si" aria-label="Incluido">✓</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
             <tr><th scope="row">Generador de parlays (3 combinaciones de 5)</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica">Hasta 4 ligas de fútbol</td><td data-label="Avanzada">Todas las ligas de fútbol</td><td data-label="VIP">Todas, de todos los deportes</td></tr>
+            <tr><th scope="row">Imagen de los parlays del día para compartir en X, Facebook e Instagram</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica"><span class="si" aria-label="Incluido">✓</span></td><td data-label="Avanzada"><span class="si" aria-label="Incluido">✓</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
+            <tr><th scope="row">Posiciones y tendencias: rachas de equipos y temporada</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Avanzada"><span class="si" aria-label="Incluido">✓</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
+            <tr><th scope="row">Mi parlay: arma tu boleto a mano y calcula cuánto puedes ganar</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Avanzada"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
             <tr><th scope="row">NBA, NFL, NHL, MLB, LMP y NCAA</th><td data-label="Prueba"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Básica"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="Avanzada"><span class="no-inc" aria-label="No incluido">–</span></td><td data-label="VIP"><span class="si" aria-label="Incluido">✓</span></td></tr>
-            <tr><th scope="row">Duración</th><td data-label="Prueba">Una vez</td><td data-label="Básica">7 días</td><td data-label="Avanzada">15 días</td><td data-label="VIP">30 días</td></tr>
+            <tr><th scope="row">Duración</th><td data-label="Prueba">Una vez</td><td data-label="Básica">15 días</td><td data-label="Avanzada">30 días</td><td data-label="VIP">30 días</td></tr>
             <tr><th scope="row">Precio</th><td data-label="Prueba">Gratis</td><td data-label="Básica">$99 MXN</td><td data-label="Avanzada">$149 MXN</td><td data-label="VIP">$250 MXN</td></tr>
           </tbody>
         </table>

@@ -15,7 +15,7 @@ const q = new URLSearchParams(location.search);
 if (DEMO) aviso('Modo demo: los pagos y las cuentas todavía no están conectados. Nada se cobra ni se guarda en un servidor.');
 if (q.get('pago') === 'cancelado') aviso('Cancelaste el pago. No se hizo ningún cargo.');
 
-const NOMBRE = { basica: 'Básica, 7 días (solo fútbol)', avanzada: 'Avanzada, 15 días (solo fútbol)', vip: 'VIP, 30 días (todos los deportes)' };
+const NOMBRE = { basica: 'Básica, 15 días (solo fútbol)', avanzada: 'Avanzada, 30 días (solo fútbol)', vip: 'VIP, 30 días (todos los deportes)' };
 const ESTADO = { active: 'Activo', trialing: 'Activo', past_due: 'Pago pendiente', canceled: 'Cancelado', unpaid: 'Sin pago', incomplete: 'Pago incompleto', sin_plan: 'Sin plan', demo: 'Demo' };
 
 async function pintar() {

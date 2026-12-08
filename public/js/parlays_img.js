@@ -212,6 +212,70 @@ function descargar(cv, nombre, boton) {
   }, 'image/png');
 }
 
+const aBlob = (cv) => new Promise((ok) => cv.toBlob(ok, 'image/png'));
+const textoParlay = (p) => `${p.nombre || 'Parlay del día'} de PixelPicksMX: ${p.selecciones.length} selecciones. Son probabilidades, no consejo de apuesta. +18`;
+const REDES = {
+  x: { nombre: 'X', url: (txt, sitio) => `https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(sitio)}` },
+  facebook: { nombre: 'Facebook', url: (_txt, sitio) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(sitio)}` },
+  instagram: { nombre: 'Instagram', url: null },
+};
+
+/**
+ * Comparte la imagen del parlay. Si el navegador puede compartir archivos (celulares), abre el menú del
+ * sistema con la imagen y el usuario elige X, Facebook o Instagram. Si no, descarga la imagen y abre la
+ * ventana de publicar de la red (X y Facebook no aceptan imágenes por enlace; Instagram solo desde su app).
+ */
+async function compartir(cv, p, red, boton, aviso) {
+  const txt = textoParlay(p);
+  const sitio = location.origin + '/';
+  const nombre = nombreArchivo(p);
+  boton.disabled = true;
+  try {
+    const blob = await aBlob(cv);
+    if (!blob) throw new Error('sin imagen');
+    const archivo = new File([blob], nombre, { type: 'image/png' });
+    if (navigator.canShare?.({ files: [archivo] })) {
+      try {
+        await navigator.share({ files: [archivo], text: `${txt} ${sitio}` });
+        aviso.textContent = '';
+        return;
+      } catch (e) {
+        if (e?.name === 'AbortError') return;  // el usuario cerró el menú
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = nombre; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    const r = REDES[red];
+    if (r.url) {
+      window.open(r.url(txt, sitio), '_blank', 'noopener,width=600,height=560');
+      aviso.textContent = `Descargamos la imagen; adjúntala en la ventana de ${r.nombre} que se abrió.`;
+    } else {
+      aviso.textContent = 'Descargamos la imagen; súbela desde la app de Instagram (publicación o historia).';
+    }
+  } catch {
+    aviso.textContent = 'No se pudo crear la imagen.';
+  } finally {
+    boton.disabled = false;
+  }
+}
+
+function botonesCompartir(cv, p) {
+  const caja = el('div', 'compartir');
+  const aviso = el('p', 'ayuda');
+  aviso.setAttribute('aria-live', 'polite');
+  const etiqueta = el('span', 'compartir__titulo', 'Compartir en');
+  caja.append(etiqueta);
+  for (const [red, r] of Object.entries(REDES)) {
+    const b = el('button', 'btn btn--quiet', r.nombre); b.type = 'button';
+    b.setAttribute('aria-label', `Compartir imagen en ${r.nombre}`);
+    b.addEventListener('click', () => compartir(cv, p, red, b, aviso));
+    caja.append(b);
+  }
+  return [caja, aviso];
+}
+
 /** Dibuja un parlay suelto (p. ej. del generador) y lo descarga como PNG. */
 export async function descargarParlayImagen(p, nombreLiga, boton) {
   await cargarFuentes();
@@ -238,7 +302,7 @@ export async function dibujarParlaysImagen(caja, parlays, nombreLiga = (l) => l)
     img.draggable = false;
     const b = el('button', 'btn btn--primary', 'Descargar imagen'); b.type = 'button';
     b.addEventListener('click', () => descargar(cv, nombreArchivo(p), b));
-    fig.append(img, b);
+    fig.append(img, b, ...botonesCompartir(cv, p));
     caja.append(fig);
   }
   const n = el('p', 'nota', 'Cada imagen mide 1080 de ancho; las más largas se pueden recortar para historias. Son probabilidades, no consejo de apuesta. +18.');

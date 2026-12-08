@@ -12,7 +12,7 @@ create table if not exists public.suscripciones (
   user_id             uuid primary key references auth.users (id) on delete cascade,
   stripe_customer     text unique,
   stripe_subscription text unique,
-  plan                text,                               -- basica (7 días), avanzada (15 días) o vip (30 días)
+  plan                text,                               -- basica (15 días), avanzada (30 días) o vip (30 días); desde el 8-dic-2026
   estado              text not null default 'sin_plan',   -- active, trialing, past_due, canceled, sin_plan...
   vence               timestamptz,                        -- fin del periodo pagado
   actualizado         timestamptz not null default now()
@@ -102,6 +102,37 @@ drop policy if exists "vip leen deportes de EEUU" on storage.objects;
 create policy "vip leen deportes de EEUU" on storage.objects
   for select to authenticated
   using (bucket_id = 'datos' and (storage.foldername(name))[1] = 'usa' and public.tiene_vip());
+
+-- 4b2. Posiciones y tendencias de fútbol: solo Avanzada y VIP (desde el 8-dic-2026). La Básica abre partidos,
+--      análisis, parlays del día, resultados y el generador; «Mi parlay» (VIP) se guarda en el navegador.
+create or replace function public.tiene_avanzada()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.suscripciones s
+    where s.user_id = (select auth.uid())
+      and s.plan in ('avanzada', 'vip')
+      and s.estado in ('active', 'trialing', 'past_due')
+      and (s.vence is null or s.vence > now())
+  );
+$$;
+revoke all on function public.tiene_avanzada() from public;
+grant execute on function public.tiene_avanzada() to authenticated, service_role;
+
+drop policy if exists "suscriptores leen datos" on storage.objects;
+create policy "suscriptores leen datos" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'datos' and (storage.foldername(name))[1] = 'web' and public.tiene_acceso()
+         and name not in ('web/posiciones.json', 'web/tendencias.json'));
+
+drop policy if exists "avanzada leen posiciones y tendencias" on storage.objects;
+create policy "avanzada leen posiciones y tendencias" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'datos' and name in ('web/posiciones.json', 'web/tendencias.json') and public.tiene_avanzada());
 
 -- 4c. Parlays guardados por cada usuario (desde el 22-nov-2026). Cada quien ve, guarda y borra solo los suyos;
 --     el estado de cada selección (acierto, fallo, anulada) lo escribe el servidor al revisar los resultados.

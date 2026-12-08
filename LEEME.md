@@ -47,9 +47,11 @@ Las cuentas las creas tú; nunca me pases contraseñas ni llaves secretas por el
 1. Crea la cuenta en stripe.com y verifica tu negocio en México. Antes de activarla, revisa que sus condiciones
    permitan vender pronósticos deportivos; si no, la alternativa es Mercado Pago y hay que adaptar las funciones.
 2. Catálogo de productos > «Pronósticos de Fútbol» con tres precios recurrentes en MXN (periodo personalizado en días):
-   - Básica: $50 cada 7 días (código interno `basica`).
-   - Avanzada: $99 cada 15 días (código `avanzada`).
-   - VIP: $150 cada 30 días (código `vip`).
+   - Básica: $99 cada 15 días (código interno `basica`).
+   - Avanzada: $149 cada 30 días (código `avanzada`).
+   - VIP: $250 cada 30 días (código `vip`).
+   (8-dic-2026: la Básica pasó de 7 a 15 días y la Avanzada de 15 a 30, con los mismos precios. En Stripe un precio
+   no cambia de periodo: se crean precios nuevos y se actualizan STRIPE_PRICE_BASICA y STRIPE_PRICE_AVANZADA.)
    Copia el id de cada precio (`price_...`). La prueba gratis (1 parlay) no pasa por Stripe.
 3. Configuración > Portal de clientes: actívalo (cambiar de plan, cancelar, actualizar tarjeta).
 4. Desarrolladores > Webhooks > Añadir destino:

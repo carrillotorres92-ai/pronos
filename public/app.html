@@ -23,10 +23,10 @@
       <a href="?vista=analisis" data-vista="analisis">Análisis</a>
       <a href="?vista=parlays" data-vista="parlays">Parlays</a>
       <a href="?vista=resultados" data-vista="resultados">Resultados</a>
-      <a href="?vista=posiciones" data-vista="posiciones">Posiciones</a>
-      <a href="?vista=tendencias" data-vista="tendencias">Tendencias</a>
+      <a href="?vista=posiciones" data-vista="posiciones">Posiciones<small data-plan-min="avanzada" hidden>Avanzada</small></a>
+      <a href="?vista=tendencias" data-vista="tendencias">Tendencias<small data-plan-min="avanzada" hidden>Avanzada</small></a>
       <a href="?vista=mis" data-vista="mis">Generador</a>
-      <a href="?vista=armar" data-vista="armar">Mi parlay</a>
+      <a href="?vista=armar" data-vista="armar">Mi parlay<small data-plan-min="vip" hidden>VIP</small></a>
     </nav>
     <div class="top__der"><a href="cuenta.html">Mi cuenta</a><button class="linkbtn" type="button" data-salir>Salir</button></div>
   </div>
@@ -42,6 +42,13 @@
     <div class="con-pixi"><img class="pixi" src="media/pixi-hola.png" width="224" height="272" alt="" aria-hidden="true"><h1 class="titulo" id="h-bloqueo">Solo con el plan VIP</h1></div>
     <p>NBA, NFL, NHL, MLB, la Liga Mexicana del Pacífico y el basquetbol universitario (NCAA) vienen en el plan VIP: $250 MXN por 30 días, con todas las ligas de fútbol incluidas.</p>
     <div class="controles"><a class="btn btn--primary" href="cuenta.html?plan=vip">Pasarme a VIP</a><a class="btn btn--quiet" href="?dep=futbol">Volver al fútbol</a></div>
+  </section>
+
+  <!-- 8-dic-2026: Básica = partidos, análisis, parlays, resultados y generador; Avanzada = todo menos Mi parlay; VIP = todo -->
+  <section class="pantalla bloqueo" data-plan-bloqueo hidden aria-labelledby="h-plan-bloqueo">
+    <div class="con-pixi"><img class="pixi" src="media/pixi-hola.png" width="224" height="272" alt="" aria-hidden="true"><h1 class="titulo" id="h-plan-bloqueo" data-plan-bloqueo-titulo>Mejora tu plan</h1></div>
+    <p data-plan-bloqueo-texto></p>
+    <div class="controles"><a class="btn btn--primary" href="cuenta.html" data-plan-bloqueo-boton>Mejorar mi plan</a><a class="btn btn--quiet" href="?vista=partidos">Volver a partidos</a></div>
   </section>
 
   <section data-panel="partidos" aria-labelledby="h-partidos">

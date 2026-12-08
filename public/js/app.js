@@ -21,6 +21,17 @@ $('[data-salir]').addEventListener('click', async () => { await salir(); locatio
 const estado = () => Object.fromEntries(new URLSearchParams(location.search));
 const deporte = () => (estado().dep === 'usa' ? 'usa' : 'futbol');
 const VIP = !!sub?.demo || sub?.plan === 'vip';
+// 8-dic-2026 (pedido del usuario): qué secciones abre cada plan.
+// Básica: partidos, análisis, parlays del día, resultados y generador (con su límite de ligas).
+// Avanzada: todo lo de fútbol menos «Mi parlay». VIP: todo, también NBA, NFL, NHL, MLB, LMP y NCAA.
+const PLAN = sub?.demo ? 'vip' : (sub?.plan || 'basica');
+const NIVEL = { basica: 1, avanzada: 2, vip: 3 };
+const PLAN_MIN = { posiciones: 'avanzada', tendencias: 'avanzada', armar: 'vip' };
+const NOMBRE_PLAN = { avanzada: 'Avanzada', vip: 'VIP' };
+const PRECIO_PLAN = { avanzada: '$149 MXN por 30 días', vip: '$250 MXN por 30 días, con NBA, NFL, NHL, MLB, LMP y NCAA incluidos' };
+const QUE_ES = { posiciones: 'Las tablas de posiciones', tendencias: 'Las tendencias y rachas', armar: '«Mi parlay», para armar tu boleto a mano con la información del modelo,' };
+const permitida = (v) => !PLAN_MIN[v] || (NIVEL[PLAN] ?? 1) >= NIVEL[PLAN_MIN[v]];
+document.querySelectorAll('[data-plan-min]').forEach((s) => { s.hidden = (NIVEL[PLAN] ?? 1) >= NIVEL[s.dataset.planMin]; });
 // rellena un par de selectores de filtro cuando cambia el deporte (no a cada repintado)
 function filtros(sl, sd, ligas, fechas, fmt, alCambiar) {
   if (sl.dataset.dep !== deporte()) {
@@ -754,12 +765,22 @@ function pintar() {
     : { partidos: vistaPartidos, analisis: vistaAnalisis, parlays: vistaParlays, resultados: vistaResultados, posiciones: vistaPosiciones, mis: vistaMis, armar: () => vistaArmar('futbol'), tendencias: vistaTendencias };
   $('[data-tend-fut]').hidden = dep === 'usa'; $('[data-tend-usa]').hidden = dep !== 'usa';
   const v = VISTAS[estado().vista] ? estado().vista : 'partidos';
-  document.querySelectorAll('[data-panel]').forEach((s) => { s.hidden = bloqueado || s.dataset.panel !== v; });
+  const sinPlan = !bloqueado && !permitida(v);
+  const pb = $('[data-plan-bloqueo]');
+  pb.hidden = !sinPlan;
+  if (sinPlan) {
+    const min = PLAN_MIN[v];
+    $('[data-plan-bloqueo-titulo]').textContent = `Solo con el plan ${NOMBRE_PLAN[min]}${min === 'avanzada' ? ' o VIP' : ''}`;
+    $('[data-plan-bloqueo-texto]').textContent = `${QUE_ES[v]} vienen en el plan ${NOMBRE_PLAN[min]}: ${PRECIO_PLAN[min]}.`;
+    $('[data-plan-bloqueo-boton]').href = `cuenta.html?plan=${min}`;
+    $('[data-plan-bloqueo-boton]').textContent = `Pasarme a ${NOMBRE_PLAN[min]}`;
+  }
+  document.querySelectorAll('[data-panel]').forEach((s) => { s.hidden = bloqueado || sinPlan || s.dataset.panel !== v; });
   document.querySelectorAll('[data-vista]').forEach((a) => (a.dataset.vista === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   const actual = document.querySelector('.tabs [aria-current="page"]');
   const tabs = actual?.parentElement;
   if (tabs && tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: actual.offsetLeft - tabs.offsetLeft - 16, behavior: 'instant' });
-  if (!bloqueado) VISTAS[v]();
+  if (!bloqueado && !sinPlan) VISTAS[v]();
 }
 document.querySelectorAll('[data-dep]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();

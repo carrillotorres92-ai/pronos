@@ -147,6 +147,8 @@ td.oro { color: var(--color-px); font-size: var(--px-m); }
 .si { color: var(--color-success); }
 .no { color: var(--color-error); }
 .records__tabla td.rec { font-weight: 600; }
+.records__tabla td.rec small { display: block; font-weight: 400; font-size: var(--text-xs); }
+.records__tabla tr.fallo { background: color-mix(in srgb, var(--color-error) 8%, transparent); }
 .vs[hidden], .sec[hidden] { display: none; }
 
 /* planes: a qué deportes da acceso cada uno; subtítulo de los deportes de VIP */
