@@ -212,63 +212,6 @@ function descargar(cv, nombre, boton) {
   }, 'image/png');
 }
 
-const aBlob = (cv) => new Promise((ok) => cv.toBlob(ok, 'image/png'));
-const textoParlay = (p) => `${p.nombre || 'Parlay del día'} de PixelPicksMX: ${p.selecciones.length} selecciones. Son probabilidades, no consejo de apuesta. +18`;
-const SITIO = 'https://webpronos.carrillo-torres92.workers.dev/';
-const MOVIL = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
-// Enlaces oficiales para publicar: X y Facebook abren su ventana (o su app en el celular) con el texto y el enlace.
-// Ninguna de las dos acepta una imagen por enlace, así que la imagen se descarga para adjuntarla.
-// Instagram no tiene enlace para publicar desde la web: en el celular la imagen se manda con el menú de compartir
-// del teléfono (ahí aparece Instagram); en la computadora se abre instagram.com y se descarga la imagen.
-const REDES = {
-  x: { nombre: 'X', url: (txt) => `https://x.com/intent/post?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(SITIO)}` },
-  facebook: { nombre: 'Facebook', url: (txt) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITIO)}&quote=${encodeURIComponent(txt)}` },
-  instagram: { nombre: 'Instagram', url: () => 'https://www.instagram.com/' },
-};
-
-function bajar(blob, nombre) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = nombre; document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-}
-
-/** Lleva directo a la red elegida. Todo pasa dentro del clic (la imagen ya está lista), para que el navegador
- *  no bloquee la ventana nueva ni el menú de compartir. */
-function compartir(listo, p, red, aviso) {
-  const r = REDES[red];
-  const txt = textoParlay(p);
-  const { blob, archivo } = listo;
-  if (red === 'instagram' && MOVIL && archivo && navigator.canShare?.({ files: [archivo] })) {
-    navigator.share({ files: [archivo] }).catch(() => {});
-    aviso.textContent = 'Elige Instagram en el menú para publicar la imagen (publicación o historia).';
-    return;
-  }
-  if (blob) bajar(blob, archivo?.name || 'pixelpicks-parlay.png');
-  const v = window.open(r.url(txt), '_blank');  // con 'noopener' siempre regresa null; se corta a mano
-  if (v) v.opener = null;
-  else location.href = r.url(txt);  // ventana bloqueada: se va en la misma pestaña
-  aviso.textContent = red === 'instagram'
-    ? 'Descargamos la imagen; en Instagram pulsa «Crear» y súbela.'
-    : `Descargamos la imagen; adjúntala en la publicación de ${r.nombre} que se abrió.`;
-}
-
-function botonesCompartir(cv, p) {
-  const caja = el('div', 'compartir');
-  const aviso = el('p', 'ayuda');
-  aviso.setAttribute('aria-live', 'polite');
-  caja.append(el('span', 'compartir__titulo', 'Compartir en'));
-  const listo = {};  // la imagen se prepara desde ya para no esperar dentro del clic
-  aBlob(cv).then((blob) => { if (blob) { listo.blob = blob; listo.archivo = new File([blob], nombreArchivo(p), { type: 'image/png' }); } });
-  for (const [red, r] of Object.entries(REDES)) {
-    const b = el('button', 'btn btn--quiet', r.nombre); b.type = 'button';
-    b.setAttribute('aria-label', `Compartir imagen en ${r.nombre}`);
-    b.addEventListener('click', () => compartir(listo, p, red, aviso));
-    caja.append(b);
-  }
-  return [caja, aviso];
-}
-
 /** Dibuja un parlay suelto (p. ej. del generador) y lo descarga como PNG. */
 export async function descargarParlayImagen(p, nombreLiga, boton) {
   await cargarFuentes();
@@ -295,7 +238,7 @@ export async function dibujarParlaysImagen(caja, parlays, nombreLiga = (l) => l)
     img.draggable = false;
     const b = el('button', 'btn btn--primary', 'Descargar imagen'); b.type = 'button';
     b.addEventListener('click', () => descargar(cv, nombreArchivo(p), b));
-    fig.append(img, b, ...botonesCompartir(cv, p));
+    fig.append(img, b);
     caja.append(fig);
   }
   const n = el('p', 'nota', 'Cada imagen mide 1080 de ancho; las más largas se pueden recortar para historias. Son probabilidades, no consejo de apuesta. +18.');

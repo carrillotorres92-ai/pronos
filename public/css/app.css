@@ -61,11 +61,7 @@
 /* parlays del día como imagen 9:16 descargable (24-nov-2026) */
 .parlay-img { margin: 0; display: grid; gap: var(--space-sm); justify-items: center; align-content: start; }
 .parlay-img img { width: 100%; max-width: 360px; height: auto; display: block; border: 3px solid var(--color-cart-3, #262955); box-shadow: 6px 6px 0 rgba(0, 0, 0, .45); -webkit-user-drag: none; }
-.parlay-img > .btn { width: 100%; max-width: 360px; }
-.parlay-img .compartir { display: flex; flex-wrap: wrap; gap: var(--space-xs, 6px); align-items: center; justify-content: center; width: 100%; max-width: 360px; }
-.parlay-img .compartir__titulo { width: 100%; text-align: center; font-size: .85em; opacity: .8; }
-.parlay-img .compartir .btn { flex: 1 1 0; min-width: 0; padding-inline: 6px; }
-.parlay-img .ayuda { max-width: 360px; margin: 0; text-align: center; }
+.parlay-img .btn { width: 100%; max-width: 360px; }
 .parlay .cart__num { font-family: var(--font-display); font-weight: 400; font-size: var(--px-xl); }
 .parlay ol { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs); color: var(--color-plate-ink); background: var(--color-plate); padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-xl); font-size: var(--text-sm); }
 .parlay ol small { display: block; color: var(--color-cart-3); }
