@@ -15,7 +15,8 @@ from pathlib import Path
 
 SLUG = {"MEX": "mex.1", "SP1": "esp.1", "E0": "eng.1", "I1": "ita.1", "D1": "ger.1", "F1": "fra.1", "N1": "ned.1",
         "P1": "por.1", "USA": "usa.1", "SAU": "ksa.1", "BRA": "bra.1", "ARG": "arg.1", "T1": "tur.1",
-        "AUT": "aut.1", "B1": "bel.1", "D2": "ger.2", "NOR": "nor.1", "G1": "gre.1", "DNK": "den.1"}
+        "AUT": "aut.1", "B1": "bel.1", "D2": "ger.2", "NOR": "nor.1", "G1": "gre.1", "DNK": "den.1",
+        "E1": "eng.2", "E2": "eng.3", "E3": "eng.4", "CIT": "ita.coppa_italia", "FAC": "eng.fa", "SCC": "sco.tennents"}
 URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={y}&limit=1000"
 FRESCO = 6 * 3600
 

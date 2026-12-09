@@ -3,6 +3,7 @@
 // de 5 selecciones, una por partido (o varias del mismo partido si eliges pocos), con la mejor opción del modelo.
 import { el, pct, fechaCorta, justo, lineaMomios } from './supa.js';
 import { descargarParlayImagen } from './parlays_img.js';
+import { CATEGORIAS, categoria } from './categorias.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const LIGAS_USA = { NBA: 'NBA', NFL: 'NFL', NHL: 'NHL', MLB: 'MLB', LMP: 'Liga Mexicana del Pacífico', NCAAM: 'NCAA varonil', NCAAW: 'NCAA femenil', LMP: 'Liga Mexicana del Pacífico' };
@@ -170,15 +171,17 @@ async function pintarGenerador() {
   let ligas = [];
   try { ligas = [...new Set((await ctx.datos('partidos')).map((x) => x.liga))].sort().map((l) => ['futbol', l, l]); } catch { /* sin datos */ }
   if (r.usa) { try { ligas.push(...[...new Set((await ctx.datos('usa/juegos')).map((x) => x.liga))].sort().map((l) => ['usa', l, LIGAS_USA[l] ?? l])); } catch { /* sin datos */ } }
-  const grupo = (titulo, dep) => {
+  const grupo = (titulo, dep, cat) => {
     const fs = el('fieldset', 'gen__grupo'); fs.append(el('legend', null, titulo));
-    for (const [d, l, nombre] of ligas.filter((x) => x[0] === dep)) {
+    for (const [d, l, nombre] of ligas.filter((x) => x[0] === dep && (!cat || categoria(x[1]) === cat))) {
       const lab = el('label', 'gen__liga'); const i = el('input'); i.type = 'checkbox'; i.value = `${d}|${l}`;
       lab.append(i, document.createTextNode(` ${nombre}`)); fs.append(lab);
     }
     return fs;
   };
-  caja.replaceChildren(grupo('Fútbol', 'futbol'));
+  // fútbol en tres grupos: ligas profesionales, copas y divisiones inferiores (9-dic-2026)
+  caja.replaceChildren(...CATEGORIAS.filter(([k]) => ligas.some((x) => x[0] === 'futbol' && categoria(x[1]) === k))
+    .map(([k, titulo]) => grupo(`Fútbol: ${titulo.toLowerCase()}`, 'futbol', k)));
   if (r.usa) caja.append(grupo('NBA, NFL, NHL, MLB, Liga Mexicana del Pacífico y NCAA', 'usa'));
   caja.addEventListener('change', () => {
     const n = caja.querySelectorAll('input:checked').length;

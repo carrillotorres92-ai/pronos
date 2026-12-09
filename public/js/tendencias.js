@@ -1,6 +1,7 @@
 // Fútbol (6-dic-2026): pestaña Tendencias (rachas vigentes y porcentajes de la temporada) y la forma de cada equipo
 // en la ficha del partido (últimos 5 y temporada actual contra la anterior). Datos: web/tendencias.json y web/equipos.json.
 import { el, pct } from './supa.js';
+import { opcionesPorCategoria } from './categorias.js';
 
 const $ = (s) => document.querySelector(s);
 // archivo nuevo que aún no se sube: Supabase responde igual que sin permiso, pero el plan ya se revisó al entrar
@@ -114,7 +115,7 @@ function pintarControles() {
   const caja = $('[data-tend-controles]');
   const sl = el('select', 'selector'); sl.id = 'td-liga';
   sl.append(new Option('Todas las ligas', ''));
-  t.ligas.forEach((l) => sl.append(new Option(l, l)));
+  opcionesPorCategoria(sl, t.ligas, { conTodas: false });
   sl.value = f.liga;
   const sr = el('select', 'selector'); sr.id = 'td-racha';
   sr.append(new Option('Todas las rachas', ''));

@@ -17,10 +17,10 @@ from pathlib import Path
 LABEL = {"MEX": "Liga MX", "SP1": "LaLiga", "E0": "Premier League", "I1": "Serie A", "D1": "Bundesliga",
          "F1": "Ligue 1", "N1": "Eredivisie", "P1": "Primeira Liga", "UCL": "Champions League", "UEL": "Europa League",
          "UECL": "Conference League", "USA": "MLS", "SAU": "Saudi Pro League", "BRA": "Brasileirão",
-         "ARG": "Liga Profesional Argentina", "CDR": "Copa del Rey", "CRB": "Carabao Cup", "UNL": "Liga de Naciones UEFA",
+         "ARG": "Liga Profesional Argentina", "CDR": "Copa del Rey", "CRB": "Carabao Cup", "CIT": "Copa Italia", "FAC": "FA Cup", "SCC": "Copa de Escocia", "E1": "Championship", "E2": "League One", "E3": "League Two", "UNL": "Liga de Naciones UEFA",
          "CNL": "Liga de Naciones Concacaf", "T1": "Superliga de Turquía", "AUT": "Bundesliga de Austria", "G1": "Superliga de Grecia", "DNK": "Superliga de Dinamarca",
          "B1": "Primera División de Bélgica", "D2": "2. Bundesliga", "NOR": "Eliteserien"}
-COPAS = {"UCL", "UEL", "UECL", "CDR", "CRB", "UNL", "CNL"}
+COPAS = {"UCL", "UEL", "UECL", "CDR", "CRB", "CIT", "FAC", "SCC", "UNL", "CNL"}
 LIGAS = [k for k in LABEL if k not in COPAS]          # ligas con tabla: temporada y tendencias
 ACTIVA_DIAS = 45                                       # liga con partidos en los últimos 45 días = temporada en curso
 MIN_PJ = 5                                             # mínimo de partidos para salir en los porcentajes

@@ -4,6 +4,7 @@
 // como imagen con el mismo diseño que los parlays del día.
 import { el, pct, fechaCorta, americano } from './supa.js';
 import { descargarParlayImagen } from './parlays_img.js';
+import { CATEGORIAS, categoria } from './categorias.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const LIGAS_USA = { NBA: 'NBA', NFL: 'NFL', NHL: 'NHL', MLB: 'MLB', LMP: 'Liga Mexicana del Pacífico', LMB: 'Liga Mexicana de Beisbol', NCAAM: 'NCAA varonil', NCAAW: 'NCAA femenil' };
@@ -74,6 +75,8 @@ async function refrescar() {
 // ---------- explorador: liga, partido y mercados ----------
 // 5-dic-2026: un solo selector de liga con todos los deportes. Fútbol para todos los planes; con VIP, también
 // NBA, NFL, NHL, MLB, LMP, LMB y NCAA, para armar un boleto mixto sin cambiar de deporte arriba.
+// en fútbol, primero las ligas profesionales, luego copas y divisiones inferiores
+const ordenCat = (d, l) => (d === 'futbol' ? CATEGORIAS.findIndex(([k]) => k === categoria(l)) : 0);
 const esVip = () => ctx?.plan === 'vip';
 const NOMBRE_DEP = { futbol: 'Fútbol', usa: 'NBA, NFL, NHL, MLB, LMP, LMB y NCAA' };
 let estado = { dep: null, liga: '', partido: '', buscar: '' };
@@ -89,7 +92,7 @@ async function pintarExplorador(dep) {
     return;
   }
   // ligas de cada deporte, con su valor «deporte|liga»
-  const grupos = deps.filter((d) => cats[d]?.partidos.length).map((d) => [d, [...new Set(cats[d].partidos.map((x) => x.liga))].sort((a, b) => nombreLiga(a).localeCompare(nombreLiga(b)))]);
+  const grupos = deps.filter((d) => cats[d]?.partidos.length).map((d) => [d, [...new Set(cats[d].partidos.map((x) => x.liga))].sort((a, b) => ordenCat(d, a) - ordenCat(d, b) || nombreLiga(a).localeCompare(nombreLiga(b)))]);
   if (!grupos.length) { caja.replaceChildren(el('p', 'nota', 'No hay partidos por empezar en los próximos días.')); return; }
   const valores = grupos.flatMap(([d, ls]) => ls.map((l) => `${d}|${l}`));
   // al entrar desde el selector de deporte de arriba, abre en la primera liga de ese deporte
@@ -103,9 +106,15 @@ async function pintarExplorador(dep) {
   const campo = (id, texto, ctrl) => { const d = el('div', 'campo'); const l = el('label', null, texto); l.htmlFor = id; ctrl.id = id; d.append(l, ctrl); return d; };
   const sl = el('select', 'selector');
   for (const [d, ls] of grupos) {
-    const og = document.createElement('optgroup'); og.label = NOMBRE_DEP[d];
-    ls.forEach((l) => og.append(new Option(nombreLiga(l), `${d}|${l}`)));
-    sl.append(og);
+    // fútbol: un grupo por categoría (ligas profesionales, copas, divisiones inferiores), 9-dic-2026
+    const partes = d === 'futbol'
+      ? CATEGORIAS.map(([k, t]) => [`Fútbol: ${t.toLowerCase()}`, ls.filter((l) => categoria(l) === k)]).filter(([, xs]) => xs.length)
+      : [[NOMBRE_DEP[d], ls]];
+    for (const [titulo, xs] of partes) {
+      const og = document.createElement('optgroup'); og.label = titulo;
+      xs.forEach((l) => og.append(new Option(nombreLiga(l), `${d}|${l}`)));
+      sl.append(og);
+    }
   }
   sl.value = `${estado.dep}|${estado.liga}`;
   const sp = el('select', 'selector');
