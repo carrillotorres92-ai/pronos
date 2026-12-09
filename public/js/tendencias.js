@@ -1,7 +1,7 @@
 // Fútbol (6-dic-2026): pestaña Tendencias (rachas vigentes y porcentajes de la temporada) y la forma de cada equipo
 // en la ficha del partido (últimos 5 y temporada actual contra la anterior). Datos: web/tendencias.json y web/equipos.json.
 import { el, pct } from './supa.js';
-import { opcionesPorCategoria } from './categorias.js';
+import { opcionesTipo, ligasDeTipo, enTipo, todasTxt } from './categorias.js';
 
 const $ = (s) => document.querySelector(s);
 // archivo nuevo que aún no se sube: Supabase responde igual que sin permiso, pero el plan ya se revisó al entrar
@@ -104,7 +104,9 @@ export async function formaEn(caja, local, visitante, antes = null) {
 
 // ---------- pestaña Tendencias ----------
 let t = null;
-let f = { liga: '', racha: '', orden: 'over25' };
+let f = { tipo: '', liga: '', racha: '', orden: 'over25' };
+// equipo dentro del filtro de tipo de competencia y liga (9-dic-2026)
+const pasa = (x) => enTipo(f.tipo, x.liga) && (!f.liga || x.liga === f.liga);
 const COLS = [['pj', 'PJ', (x) => String(x.pj)], ['ppp', 'Pts/PJ', (x) => num(x.ppp, 2)], ['gf', 'GF/PJ', (x) => num(x.gf, 2)], ['gc', 'GC/PJ', (x) => num(x.gc, 2)],
   ['over25', '+2.5', (x) => pct(x.over25)], ['btts', 'Ambos', (x) => pct(x.btts)], ['cero', 'A cero', (x) => pct(x.cero)],
   ['cor_f', 'Córners', (x) => (x.cor_f == null ? '—' : num(x.cor_f + x.cor_c))], ['ama_f', 'Amarillas', (x) => (x.ama_f == null ? '—' : num(x.ama_f + x.ama_c))]];
@@ -113,20 +115,23 @@ const TITULO_COL = { pj: 'Partidos jugados', ppp: 'Puntos por partido', gf: 'Gol
 
 function pintarControles() {
   const caja = $('[data-tend-controles]');
+  const st = el('select', 'selector'); st.id = 'td-tipo';
+  opcionesTipo(st, t.ligas); st.value = f.tipo;
   const sl = el('select', 'selector'); sl.id = 'td-liga';
-  sl.append(new Option('Todas las ligas', ''));
-  opcionesPorCategoria(sl, t.ligas, { conTodas: false });
+  sl.append(new Option(todasTxt(f.tipo), ''), ...ligasDeTipo(t.ligas, f.tipo).map((l) => new Option(l, l)));
   sl.value = f.liga;
+  st.onchange = () => { f.tipo = st.value; f.liga = ''; pintarTendencias(); };
   const sr = el('select', 'selector'); sr.id = 'td-racha';
   sr.append(new Option('Todas las rachas', ''));
   t.rachas.forEach((r) => sr.append(new Option(r.titulo, r.codigo)));
   sr.value = f.racha;
   sl.onchange = () => { f.liga = sl.value; pintarTendencias(); };
   sr.onchange = () => { f.racha = sr.value; pintarTendencias(); };
-  const c1 = el('div', 'campo'), c2 = el('div', 'campo');
-  const l1 = el('label', null, 'Liga'); l1.htmlFor = 'td-liga'; const l2 = el('label', null, 'Racha'); l2.htmlFor = 'td-racha';
-  c1.append(l1, sl); c2.append(l2, sr);
-  caja.replaceChildren(c1, c2);
+  const c0 = el('div', 'campo'), c1 = el('div', 'campo'), c2 = el('div', 'campo');
+  const l0 = el('label', null, 'Tipo de competencia'); l0.htmlFor = 'td-tipo';
+  const l1 = el('label', null, 'Liga o copa'); l1.htmlFor = 'td-liga'; const l2 = el('label', null, 'Racha'); l2.htmlFor = 'td-racha';
+  c0.append(l0, st); c1.append(l1, sl); c2.append(l2, sr);
+  caja.replaceChildren(c0, c1, c2);
 }
 
 function pintarRachas() {
@@ -134,7 +139,7 @@ function pintarRachas() {
   const out = [];
   for (const r of t.rachas) {
     if (f.racha && r.codigo !== f.racha) continue;
-    const eqs = r.equipos.filter((e) => !f.liga || e.liga === f.liga).slice(0, f.racha ? 40 : t.top);
+    const eqs = r.equipos.filter(pasa).slice(0, f.racha ? 40 : t.top);
     // con una liga elegida, las rachas nuevas (primer gol, rojas, amarillas, córners) salen aunque estén vacías
     if (!eqs.length && !(f.liga && NUEVAS.has(r.codigo))) continue;
     const s = el('section', 'pantalla racha-caja');
@@ -162,7 +167,7 @@ function pintarRachas() {
 
 function pintarTabla() {
   const caja = $('[data-tend-tabla]');
-  const filas = t.temporada.filter((x) => !f.liga || x.liga === f.liga)
+  const filas = t.temporada.filter(pasa)
     .sort((a, b) => (b[f.orden] ?? -1) - (a[f.orden] ?? -1) || a.equipo.localeCompare(b.equipo));
   const tope = f.liga ? filas.length : 30;
   const wrap = el('div', 'tablewrap');
@@ -186,7 +191,7 @@ function pintarTabla() {
     tb.append(r);
   }
   tab.append(th, tb); wrap.append(tab);
-  const nota = el('p', 'nota', f.liga ? `${filas.length} equipos con ${5} o más partidos esta temporada.` : `Los 30 primeros de todas las ligas. Elige una liga para verla completa.`);
+  const nota = el('p', 'nota', f.liga ? `${filas.length} equipos con ${5} o más partidos esta temporada.` : `Los 30 primeros de ${f.tipo ? todasTxt(f.tipo).toLowerCase() : 'todas las ligas y copas'}. Elige una liga o copa para verla completa.`);
   caja.replaceChildren(wrap, nota);
 }
 
@@ -199,5 +204,6 @@ export async function vistaTendencias() {
     try { t = await ctx.datos('tendencias'); } catch (e) { pendiente(caja, e, vistaTendencias, 'Las tendencias aparecen con la próxima actualización de datos del sitio. Vuelve a intentarlo en un rato.'); return; }
   }
   if (f.liga && !t.ligas.includes(f.liga)) f.liga = '';
+  if (f.tipo && !t.ligas.some((l) => enTipo(f.tipo, l))) { f.tipo = ''; f.liga = ''; }
   pintarTendencias();
 }

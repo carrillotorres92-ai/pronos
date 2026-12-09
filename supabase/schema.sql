@@ -127,12 +127,21 @@ drop policy if exists "suscriptores leen datos" on storage.objects;
 create policy "suscriptores leen datos" on storage.objects
   for select to authenticated
   using (bucket_id = 'datos' and (storage.foldername(name))[1] = 'web' and public.tiene_acceso()
-         and name not in ('web/posiciones.json', 'web/tendencias.json'));
+         and name not in ('web/posiciones.json', 'web/tendencias.json', 'web/parlays_pro.json', 'web/parlays_copas.json',
+                          'web/parlays_inferiores.json'));
 
+-- 4b3. Parlays por categoría (desde el 9-dic-2026), además del parlay del día que ven todos los planes:
+--      ligas profesionales y copas para Avanzada y VIP; divisiones inferiores solo para VIP.
 drop policy if exists "avanzada leen posiciones y tendencias" on storage.objects;
 create policy "avanzada leen posiciones y tendencias" on storage.objects
   for select to authenticated
-  using (bucket_id = 'datos' and name in ('web/posiciones.json', 'web/tendencias.json') and public.tiene_avanzada());
+  using (bucket_id = 'datos' and name in ('web/posiciones.json', 'web/tendencias.json', 'web/parlays_pro.json',
+                                          'web/parlays_copas.json') and public.tiene_avanzada());
+
+drop policy if exists "vip leen parlays de divisiones inferiores" on storage.objects;
+create policy "vip leen parlays de divisiones inferiores" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'datos' and name = 'web/parlays_inferiores.json' and public.tiene_vip());
 
 -- 4c. Parlays guardados por cada usuario (desde el 22-nov-2026). Cada quien ve, guarda y borra solo los suyos;
 --     el estado de cada selección (acierto, fallo, anulada) lo escribe el servidor al revisar los resultados.

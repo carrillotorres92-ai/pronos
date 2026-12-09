@@ -32,6 +32,24 @@ CAMPOS_PARTIDO = ["id", "liga", "jornada", "fecha", "hora", "local", "visitante"
                   "alta_confianza", "p_alta_confianza", "perfil_texto"]
 CASAS = ("caliente", "playdoit")  # 27-nov-2026: momios de referencia (casas.py los guarda en casas_cache.json)
 LIGAS_PRINCIPALES = {"Liga MX", "LaLiga", "Premier League", "Serie A", "Bundesliga", "Ligue 1", "Champions League"}
+# 9-dic-2026 (pedido del usuario): categorías de competiciones, las mismas del menú del sitio (public/js/categorias.js).
+COPAS_WEB = {"Champions League", "Europa League", "Conference League", "Copa del Rey", "Carabao Cup", "Copa Italia",
+             "FA Cup", "Copa de Escocia", "Liga de Naciones UEFA", "Liga de Naciones Concacaf", "Copa Intercontinental",
+             "Mundial de Clubes"}
+INFERIORES_WEB = {"2. Bundesliga", "Championship", "League One", "League Two", "Segunda División", "Serie B", "Ligue 2"}
+
+
+def categoria(liga):
+    return "copas" if liga in COPAS_WEB else "inferiores" if liga in INFERIORES_WEB else "pro"
+
+
+# Parlays por categoría (además del parlay del día), cada uno con riesgo bajo, medio y alto:
+#   Avanzada: ligas profesionales y copas. VIP: además divisiones inferiores. Básica: solo el parlay del día.
+# El parlay del día (todos los planes) se arma solo con ligas profesionales y la Champions League.
+# Cada archivo tiene su regla de acceso por plan en supabase/schema.sql (4b3).
+PARLAYS_CATEGORIA = {"pro": "web/parlays_pro.json", "copas": "web/parlays_copas.json",
+                     "inferiores": "web/parlays_inferiores.json"}
+del_dia_ok = lambda liga: categoria(liga) == "pro" or liga == "Champions League"
 
 
 def leer(nombre):
@@ -627,8 +645,13 @@ def construir():
     # picks de jugador en los parlays: solo con titularidad probable de 80% o más (como el «Mejor pronóstico»)
     _tit = {str(j.get("jid")): (j.get("p_titular") or 0) for j in leer("jugadores.json")}
     _ok = lambda m: m["grupo"] != "Jugadores" or _tit.get(m["id"] + "|" + m["sel"].split("|j:")[1].split(":")[0], 0) >= TITULAR_MIN
-    pls = parlays_del_dia("futbol", t, lambda: parlays([m for m in mercados_todos if _ok(m)], ids, t,
-                                                        detalle=hacer_detalle(mercados_todos, CAJAS_FUTBOL, _lectura)))
+    _liga = {p["id"]: p.get("liga") for p in leer("partidos.json")}
+    _det = hacer_detalle(mercados_todos, CAJAS_FUTBOL, _lectura)
+    _cand = lambda f: [m for m in mercados_todos if _ok(m) and f(_liga.get(m["id"]) or m.get("liga") or "")]
+    pls = parlays_del_dia("futbol", t, lambda: parlays(_cand(del_dia_ok), ids, t, detalle=_det))
+    # parlays por categoría: también se congelan con la primera corrida que logra armarlos
+    por_cat = {c: parlays_del_dia(f"futbol_{c}", t, lambda c=c: parlays(_cand(lambda l: categoria(l) == c), ids, t, detalle=_det))
+               for c in PARLAYS_CATEGORIA}
     hoy = t.date().isoformat()
     meta = {"actualizado": t.isoformat(timespec="minutes"), "partidos": len(partidos), "desde": hoy}
     archivos = {
@@ -641,6 +664,7 @@ def construir():
         "web/jugadores.json": jugadores,
         "web/posiciones.json": [{k: v for k, v in r.items() if k != "clave"} for r in leer("posiciones.json")] if (DASH / "posiciones.json").exists() else [],
         "privado/parlays.json": {"fecha": hoy, "parlays": pls},
+        **{ruta: {"fecha": hoy, "parlays": por_cat[c]} for c, ruta in PARLAYS_CATEGORIA.items()},
     }
     # 6-dic-2026: forma de cada equipo (últimos 5 y temporada actual contra la anterior) y apartado de tendencias
     try:

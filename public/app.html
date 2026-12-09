@@ -54,7 +54,8 @@
   <section data-panel="partidos" aria-labelledby="h-partidos">
     <h1 class="titulo" id="h-partidos">Partidos</h1>
     <div class="controles">
-      <div class="campo"><label for="f-liga">Liga</label><select id="f-liga" class="selector"><option value="">Todas las ligas</option></select></div>
+      <div class="campo" data-solo-futbol><label for="f-tipo">Tipo de competencia</label><select id="f-tipo" class="selector"></select></div>
+      <div class="campo"><label for="f-liga">Liga o copa</label><select id="f-liga" class="selector"><option value="">Todas las ligas</option></select></div>
       <div class="campo"><label for="f-dia">Día</label><select id="f-dia" class="selector"><option value="">Próximos 7 días</option></select></div>
       <p class="meta" data-conteo aria-live="polite"></p>
     </div>
@@ -74,7 +75,8 @@
     <div class="analisis-grid">
       <div class="analisis-lado">
         <div class="controles controles--lado">
-          <div class="campo"><label for="a-liga">Liga</label><select id="a-liga" class="selector"></select></div>
+          <div class="campo" data-solo-futbol><label for="a-tipo">Tipo de competencia</label><select id="a-tipo" class="selector"></select></div>
+          <div class="campo"><label for="a-liga">Liga o copa</label><select id="a-liga" class="selector"></select></div>
           <div class="campo"><label for="a-fecha">Fecha</label><select id="a-fecha" class="selector"></select></div>
           <div class="campo"><label for="a-enc">Encuentro</label><select id="a-enc" class="selector"></select></div>
         </div>
@@ -86,9 +88,12 @@
 
   <section data-panel="parlays" aria-labelledby="h-parlays" hidden>
     <div class="con-pixi"><img class="pixi" src="media/pixi-pick-del-dia.png" width="224" height="272" alt="" aria-hidden="true"><h1 class="titulo" id="h-parlays">Recomendaciones de la casa</h1></div>
-    <p class="nota franja">Cinco selecciones por combinación, una por partido, de lo que empieza en las próximas 36 horas.</p>
+    <p class="nota franja">Cinco selecciones por combinación, una por partido, de los partidos de hoy. Se arman con la primera actualización del día y no cambian.</p>
     <p class="nota franja">¿Prefieres elegir tus ligas? Genera tus propios parlays en el apartado <a href="?vista=mis" data-ir-generador>Generador</a>.</p>
+    <h2 class="dia"><span>Parlay del día</span><small>Ligas profesionales y Champions League</small></h2>
     <div class="parlays" data-parlays><div class="esqueleto"><span></span><span></span><span></span></div></div>
+    <!-- 9-dic-2026: parlays por categoría; ligas profesionales y copas desde Avanzada, divisiones inferiores solo VIP -->
+    <div data-parlays-cat></div>
   </section>
 
   <section data-panel="mis" aria-labelledby="h-mis" hidden>
@@ -154,7 +159,8 @@
   <section data-panel="posiciones" aria-labelledby="h-posiciones" hidden>
     <h1 class="titulo" id="h-posiciones">Posiciones</h1>
     <div class="controles">
-      <div class="campo"><label for="p-liga">Liga</label><select id="p-liga" class="selector"></select></div>
+      <div class="campo" data-solo-futbol><label for="p-tipo">Tipo de competencia</label><select id="p-tipo" class="selector"></select></div>
+      <div class="campo"><label for="p-liga">Liga o copa</label><select id="p-liga" class="selector"></select></div>
       <p class="meta" data-p-meta aria-live="polite"></p>
     </div>
     <div data-posiciones><div class="esqueleto"><span></span><span></span><span></span></div></div>
@@ -163,7 +169,8 @@
   <section data-panel="resultados" aria-labelledby="h-resultados" hidden>
     <h1 class="titulo" id="h-resultados">Resultados</h1>
     <div class="controles">
-      <div class="campo"><label for="r-liga">Liga</label><select id="r-liga" class="selector"><option value="">Todas las ligas</option></select></div>
+      <div class="campo" data-solo-futbol><label for="r-tipo">Tipo de competencia</label><select id="r-tipo" class="selector"></select></div>
+      <div class="campo"><label for="r-liga">Liga o copa</label><select id="r-liga" class="selector"><option value="">Todas las ligas</option></select></div>
       <div class="campo"><label for="r-dia">Fecha</label><select id="r-dia" class="selector"><option value="">Últimos 7 días</option></select></div>
       <p class="meta" data-r-conteo aria-live="polite"></p>
     </div>

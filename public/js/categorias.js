@@ -41,3 +41,18 @@ export function opcionesPorCategoria(sl, ligas, { cuenta, nombre = (l) => l, con
     sl.append(og);
   }
 }
+
+// 9-dic-2026 (pedido del usuario): menús separados. Primero «Tipo de competencia», luego la liga o copa de ese
+// tipo y después la fecha. El tipo vacío ('') es «Todas las competencias».
+/** Llena el selector de tipo con las categorías que tienen ligas; conTodas añade «Todas las competencias». */
+export function opcionesTipo(st, ligas, conTodas = true) {
+  st.replaceChildren(...(conTodas ? [new Option('Todas las competencias', '')] : []),
+    ...CATEGORIAS.filter(([k]) => ligas.some((l) => categoria(l) === k)).map(([k, t]) => new Option(t, k)));
+}
+export const ligasDeTipo = (ligas, tipo) => (tipo ? ligas.filter((l) => categoria(l) === tipo) : ligas)
+  .slice().sort((a, b) => a.localeCompare(b, 'es'));
+export const enTipo = (tipo, liga) => !tipo || categoria(liga) === tipo;
+export const todasTxt = (tipo) => ({ pro: 'Todas las ligas profesionales', copas: 'Todas las copas',
+  inferiores: 'Todas las divisiones inferiores' })[tipo] ?? 'Todas las ligas y copas';
+/** Enlaces viejos con «@copas» en la liga: pasan a tipo = copas y liga vacía. */
+export const deEnlaceViejo = (tipo, liga) => (liga?.startsWith('@') ? [liga.slice(1), ''] : [tipo, liga]);

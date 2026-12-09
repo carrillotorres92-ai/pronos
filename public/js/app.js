@@ -1,7 +1,7 @@
 import { DEMO, usuario, suscripcion, cargar, salir, el, pct, fechaCorta, americano, justo, lineaMomios } from './supa.js';
 import { dibujarParlaysImagen } from './parlays_img.js';
 import { proteger } from './proteger.js';
-import { opcionesPorCategoria, enFiltro, esFiltroValido } from './categorias.js';
+import { categoria, opcionesTipo, ligasDeTipo, enTipo, todasTxt, deEnlaceViejo } from './categorias.js';
 import { iniciarMis, vistaMis } from './misparlays.js';
 import { iniciarArmador, vistaArmar } from './armador.js';
 import { iniciarTendUsa, vistaTendUsa } from './tendencias_usa.js';
@@ -33,14 +33,17 @@ const PRECIO_PLAN = { avanzada: '$149 MXN por 30 días', vip: '$250 MXN por 30 d
 const QUE_ES = { posiciones: 'Las tablas de posiciones', tendencias: 'Las tendencias y rachas', armar: '«Mi parlay», para armar tu boleto a mano con la información del modelo,' };
 const permitida = (v) => !PLAN_MIN[v] || (NIVEL[PLAN] ?? 1) >= NIVEL[PLAN_MIN[v]];
 document.querySelectorAll('[data-plan-min]').forEach((s) => { s.hidden = (NIVEL[PLAN] ?? 1) >= NIVEL[s.dataset.planMin]; });
-// rellena un par de selectores de filtro cuando cambia el deporte (no a cada repintado)
-function filtros(sl, sd, ligas, fechas, fmt, alCambiar) {
-  if (sl.dataset.dep !== deporte()) {
-    sl.dataset.dep = deporte();
-    sl.replaceChildren(sl.options[0]); sd.length = 1;
-    // fútbol: ligas profesionales, copas y divisiones inferiores en grupos (9-dic-2026)
-    if (deporte() === 'futbol') opcionesPorCategoria(sl, ligas);
-    else ligas.forEach((l) => sl.append(new Option(l, l)));
+// selectores de filtro: tipo de competencia (solo fútbol, 9-dic-2026), liga o copa de ese tipo, y fecha.
+// Las fechas se rellenan cuando cambia el deporte; tipo y liga a cada repintado (la liga depende del tipo).
+function filtros(st, sl, sd, ligas, fechas, fmt, alCambiar, tipo = '') {
+  const fut = deporte() === 'futbol';
+  st.closest('.campo').hidden = !fut;
+  if (fut) { opcionesTipo(st, ligas); st.value = tipo; st.onchange = () => alCambiar({ tipo: st.value, liga: '' }); }
+  sl.replaceChildren(new Option(fut ? todasTxt(tipo) : 'Todas las ligas', ''),
+    ...(fut ? ligasDeTipo(ligas, tipo) : ligas).map((l) => new Option(l, l)));
+  if (sd.dataset.dep !== deporte()) {
+    sd.dataset.dep = deporte();
+    sd.length = 1;
     fechas.forEach((d) => sd.append(new Option(fmt(d), d)));
   }
   sl.onchange = () => alCambiar({ liga: sl.value });
@@ -106,20 +109,21 @@ async function vistaPartidos() {
   const caja = $('[data-lista]');
   let ps;
   try { ps = await datos('partidos'); } catch (e) { errorEn(caja, e, vistaPartidos); return; }
-  const { liga = '', dia = '', p = '' } = estado();
+  const { dia = '', p = '' } = estado();
+  const [tipo, liga] = deEnlaceViejo(estado().tipo ?? '', estado().liga ?? '');
 
-  const sl = $('#f-liga'), sd = $('#f-dia');
-  filtros(sl, sd, [...new Set(ps.map((x) => x.liga))].sort(), [...new Set(ps.map((x) => x.fecha))].sort(), fechaCorta,
-    (c) => navegar({ ...c, p: '' }));
+  const st = $('#f-tipo'), sl = $('#f-liga'), sd = $('#f-dia');
+  filtros(st, sl, sd, [...new Set(ps.map((x) => x.liga))].sort(), [...new Set(ps.map((x) => x.fecha))].sort(), fechaCorta,
+    (c) => navegar({ ...c, p: '' }), tipo);
   sl.value = liga; sd.value = dia;
 
-  const lista = ps.filter((x) => enFiltro(liga, x.liga) && (!dia || x.fecha === dia));
+  const lista = ps.filter((x) => enTipo(tipo, x.liga) && (!liga || x.liga === liga) && (!dia || x.fecha === dia));
   $('[data-conteo]').textContent = `${lista.length} partidos`;
   if (!lista.length) {
     const v = el('div', 'vacio');
     v.append(el('p', null, 'No hay partidos con esos filtros en los próximos 7 días.'));
     const b = el('button', 'btn btn--quiet', 'Quitar filtros'); b.type = 'button';
-    b.addEventListener('click', () => navegar({ liga: '', dia: '' }));
+    b.addEventListener('click', () => navegar({ tipo: '', liga: '', dia: '' }));
     v.append(b); caja.replaceChildren(v); return;
   }
 
@@ -285,10 +289,32 @@ function jugadoresDe(sc, x, js) {
 }
 
 // ---------- parlays ----------
+// 9-dic-2026 (pedido del usuario): además del parlay del día (todos los planes; ligas profesionales y Champions),
+// tres parlays por categoría con riesgo bajo, medio y alto: ligas profesionales y copas desde Avanzada,
+// divisiones inferiores solo VIP. El bucket aplica la misma regla (supabase/schema.sql, 4b3).
+const CAT_PARLAYS = [['pro', 'ligas profesionales', 'avanzada'], ['copas', 'copas', 'avanzada'], ['inferiores', 'divisiones inferiores', 'vip']];
 async function vistaParlays() {
   const caja = $('[data-parlays]');
   try { const d = await datos('parlays'); await dibujarParlaysImagen(caja, d.parlays); }
   catch (e) { errorEn(caja, e, vistaParlays); }
+  const cat = $('[data-parlays-cat]');
+  cat.replaceChildren();
+  for (const [k, titulo, min] of CAT_PARLAYS) {
+    const abre = (NIVEL[PLAN] ?? 1) >= NIVEL[min];
+    const h = el('h2', 'dia');
+    h.append(el('span', null, `Parlays de ${titulo}`), el('small', null, min === 'vip' ? 'Plan VIP' : 'Planes Avanzada y VIP'));
+    const div = el('div', 'parlays');
+    cat.append(h, div);
+    if (!abre) {
+      const p = el('p', 'nota');
+      p.append(document.createTextNode(`Con el plan ${NOMBRE_PLAN[min]} recibes tres parlays más cada día (riesgo bajo, medio y alto) solo con ${titulo}. `));
+      const a = el('a', null, 'Ver planes'); a.href = 'cuenta.html'; p.append(a);
+      p.style.gridColumn = '1 / -1'; div.append(p);
+      continue;
+    }
+    try { const d = await datos(`parlays_${k}`); await dibujarParlaysImagen(div, d.parlays); }
+    catch (e) { errorEn(div, e, vistaParlays); }
+  }
 }
 
 // ---------- resultados ----------
@@ -345,19 +371,20 @@ async function vistaResultados() {
   const ayer = $('[data-ayer]'), rend = $('[data-rendimiento]');
   try {
     const todos = await datos('resultados');
-    const { rliga = '', rdia = '' } = estado();
-    const sl = $('#r-liga'), sd = $('#r-dia');
-    filtros(sl, sd, [...new Set(todos.map((r) => r.liga))].sort(), [...new Set(todos.map((r) => r.fecha))].sort().reverse(), fechaLarga,
-      (c) => navegar({ rliga: c.liga ?? sl.value, rdia: c.dia ?? sd.value }));
+    const { rdia = '' } = estado();
+    const [rtipo, rliga] = deEnlaceViejo(estado().rtipo ?? '', estado().rliga ?? '');
+    const st = $('#r-tipo'), sl = $('#r-liga'), sd = $('#r-dia');
+    filtros(st, sl, sd, [...new Set(todos.map((r) => r.liga))].sort(), [...new Set(todos.map((r) => r.fecha))].sort().reverse(), fechaLarga,
+      (c) => navegar({ rtipo: c.tipo ?? rtipo, rliga: c.liga ?? sl.value, rdia: c.dia ?? sd.value }), rtipo);
     sl.value = rliga; sd.value = rdia;
-    const rs = todos.filter((r) => enFiltro(rliga, r.liga) && (!rdia || r.fecha === rdia));
+    const rs = todos.filter((r) => enTipo(rtipo, r.liga) && (!rliga || r.liga === rliga) && (!rdia || r.fecha === rdia));
     const cuenta = (xs) => { const c = xs.filter((r) => ['acierto', 'fallo'].includes(r.principal?.estado)); return [c.filter((r) => r.principal.estado === 'acierto').length, c.length]; };
     const [okT, nT] = cuenta(rs);
     $('[data-r-conteo]').textContent = rs.length ? `${rs.length} partidos, pronóstico principal cumplido en ${okT} de ${nT}${nT ? ` (${pct(okT / nT)})` : ''}` : '';
     if (!rs.length) {
       const v = el('div', 'vacio');
       v.append(el('p', null, todos.length ? 'No hay partidos con esos filtros.' : 'En los últimos 7 días no hubo partidos evaluados.'));
-      if (todos.length) { const b = el('button', 'btn btn--quiet', 'Quitar filtros'); b.type = 'button'; b.addEventListener('click', () => navegar({ rliga: '', rdia: '' })); v.append(b); }
+      if (todos.length) { const b = el('button', 'btn btn--quiet', 'Quitar filtros'); b.type = 'button'; b.addEventListener('click', () => navegar({ rtipo: '', rliga: '', rdia: '' })); v.append(b); }
       ayer.replaceChildren(v);
     }
     else {
@@ -422,18 +449,29 @@ const TODAS = 'todas';
 function filtrosAnalisis(ms, { nomL = (l) => l, claveDe, textoEnc, grupoEnc, todosTxt, agrupar = false }) {
   const ligas = [...new Set(ms.map((r) => r.liga))];
   const q = estado();
-  let aliga = q.aliga ?? '', enc = q.enc ?? '', afecha = q.afecha;
-  if (aliga !== TODAS && !(agrupar ? esFiltroValido(aliga, ligas) : ligas.includes(aliga))) aliga = ligas[0];
-  const deLiga = ms.filter((r) => enFiltro(aliga, r.liga, TODAS));
-  const varias = aliga === TODAS || aliga.startsWith('@');  // todas o una categoría (copas, inferiores…)
+  let aliga = q.aliga ?? '', enc = q.enc ?? '', afecha = q.afecha, atipo = agrupar ? (q.atipo ?? '') : '';
+  if (aliga.startsWith('@')) { atipo = aliga.slice(1); aliga = TODAS; }  // enlaces viejos con «@copas»
+  // fútbol (9-dic-2026): primero el tipo de competencia; la liga o copa se elige entre las de ese tipo
+  const visibles = agrupar ? ligas.filter((l) => enTipo(atipo, l)) : ligas;
+  if (aliga !== TODAS && !visibles.includes(aliga)) aliga = atipo ? TODAS : visibles[0];
+  const deTipo = ms.filter((r) => enTipo(atipo, r.liga));
+  const deLiga = aliga === TODAS ? deTipo : deTipo.filter((r) => r.liga === aliga);
+  const varias = aliga === TODAS;
   const fechas = [...new Set(deLiga.map((r) => r.fecha))].sort();
   if (afecha === undefined || (afecha !== TODAS && !fechas.includes(afecha))) afecha = varias ? (fechas[0] ?? TODAS) : TODAS;
   const deFecha = afecha === TODAS ? deLiga : deLiga.filter((r) => r.fecha === afecha);
   if (enc && !deFecha.some((r) => claveDe(r) === enc)) enc = '';
   const sl = $('#a-liga'), sf = $('#a-fecha'), se = $('#a-enc');
-  sl.replaceChildren(new Option(`Todas las ligas (${ms.length})`, TODAS));
-  if (agrupar) opcionesPorCategoria(sl, ligas, { cuenta: (ls) => ms.filter((r) => ls.includes(r.liga)).length, nombre: nomL });
-  else sl.append(...ligas.map((l) => new Option(`${nomL(l)} (${ms.filter((r) => r.liga === l).length})`, l)));
+  const st = $('#a-tipo');
+  st.closest('.campo').hidden = !agrupar;
+  if (agrupar) {
+    opcionesTipo(st, ligas);
+    [...st.options].forEach((o) => { o.text += ` (${ms.filter((r) => enTipo(o.value, r.liga)).length})`; });
+    st.value = atipo;
+    st.onchange = () => navegar({ atipo: st.value, aliga: TODAS, afecha: '', enc: '' });
+  }
+  sl.replaceChildren(new Option(`${agrupar ? todasTxt(atipo) : 'Todas las ligas'} (${deTipo.length})`, TODAS),
+    ...visibles.map((l) => new Option(`${nomL(l)} (${ms.filter((r) => r.liga === l).length})`, l)));
   sl.value = aliga;
   sf.replaceChildren(new Option(`Todas las fechas (${deLiga.length})`, TODAS),
     ...fechas.map((d) => new Option(`${fechaLarga(d)} (${deLiga.filter((r) => r.fecha === d).length})`, d)));
@@ -564,7 +602,7 @@ async function partidosUsa() {
   try { js = await datos('usa/juegos'); } catch (e) { errorEn(caja, e, partidosUsa); return; }
   const { liga = '', dia = '', p = '' } = estado();
   const sl = $('#f-liga'), sd = $('#f-dia');
-  filtros(sl, sd, [...new Set(js.map((x) => x.liga))].sort(), [...new Set(js.map((x) => x.fecha))].sort(), fechaCorta,
+  filtros($('#f-tipo'), sl, sd, [...new Set(js.map((x) => x.liga))].sort(), [...new Set(js.map((x) => x.fecha))].sort(), fechaCorta,
     (c) => navegar({ ...c, p: '' }));
   [...sl.options].forEach((o) => { if (o.value) o.text = nomLiga(o.value); });
   sl.value = liga; sd.value = dia;
@@ -660,7 +698,7 @@ async function resultadosUsa() {
     const todos = await datos('usa/resultados');
     const { rliga = '', rdia = '' } = estado();
     const sl = $('#r-liga'), sd = $('#r-dia');
-    filtros(sl, sd, [...new Set(todos.map((r) => r.liga))].sort(), [...new Set(todos.map((r) => r.fecha))].sort().reverse(), fechaLarga,
+    filtros($('#r-tipo'), sl, sd, [...new Set(todos.map((r) => r.liga))].sort(), [...new Set(todos.map((r) => r.fecha))].sort().reverse(), fechaLarga,
       (c) => navegar({ rliga: c.liga ?? sl.value, rdia: c.dia ?? sd.value }));
     [...sl.options].forEach((o) => { if (o.value) o.text = nomLiga(o.value); });
     sl.value = rliga; sd.value = rdia;
@@ -712,11 +750,20 @@ async function vistaPosiciones() {
   try { rows = await datos(usa ? 'usa/posiciones' : 'posiciones'); } catch (e) { errorEn(caja, e, vistaPosiciones); return; }
   const ligas = [...new Set(rows.map((r) => r.liga))].sort((a, b) => (usa ? (nomLiga(a)).localeCompare(nomLiga(b)) : a.localeCompare(b)));
   if (!ligas.length) { caja.replaceChildren(el('div', 'vacio', 'Todavía no hay tablas de posiciones.')); return; }
-  let { pliga = '' } = estado();
-  if (!ligas.includes(pliga)) pliga = usa ? (ligas.includes('NBA') ? 'NBA' : ligas[0]) : (ligas.includes('Liga MX') ? 'Liga MX' : ligas[0]);
+  let { pliga = '', ptipo = '' } = estado();
+  // fútbol (9-dic-2026): tipo de competencia y luego la liga o copa de ese tipo (una tabla a la vez, sin «Todas»)
+  const st = $('#p-tipo');
+  st.closest('.campo').hidden = usa;
+  if (!usa && ptipo && !ligas.some((l) => categoria(l) === ptipo)) ptipo = '';
+  const visibles = usa || !ptipo ? ligas : ligasDeTipo(ligas, ptipo);
+  if (!visibles.includes(pliga)) pliga = usa ? (ligas.includes('NBA') ? 'NBA' : ligas[0]) : (visibles.includes('Liga MX') ? 'Liga MX' : visibles[0]);
+  if (!usa) {
+    ptipo = categoria(pliga);
+    opcionesTipo(st, ligas, false); st.value = ptipo;
+    st.onchange = () => navegar({ ptipo: st.value, pliga: '' });
+  }
   const sl = $('#p-liga');
-  if (usa) sl.replaceChildren(...ligas.map((l) => { const o = new Option(nomLiga(l), l); o.selected = l === pliga; return o; }));
-  else { sl.replaceChildren(); opcionesPorCategoria(sl, ligas, { conTodas: false }); sl.value = pliga; }
+  sl.replaceChildren(...(usa ? ligas : ligasDeTipo(ligas, ptipo)).map((l) => { const o = new Option(usa ? nomLiga(l) : l, l); o.selected = l === pliga; return o; }));
   sl.onchange = () => navegar({ pliga: sl.value });
   const de = rows.filter((r) => r.liga === pliga);
   const out = [];
@@ -790,6 +837,6 @@ function pintar() {
 }
 document.querySelectorAll('[data-dep]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
-  navegar({ dep: a.dataset.dep === 'usa' ? 'usa' : '', liga: '', dia: '', p: '', aliga: '', afecha: '', enc: '', rliga: '', rdia: '', pliga: '' });
+  navegar({ dep: a.dataset.dep === 'usa' ? 'usa' : '', liga: '', dia: '', p: '', aliga: '', afecha: '', enc: '', rliga: '', rdia: '', pliga: '', tipo: '', rtipo: '', atipo: '', ptipo: '' });
 }));
 pintar();
