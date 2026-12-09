@@ -70,7 +70,25 @@ function errorEn(caja, e, reintentar) {
 }
 
 const cache = {};
-const datos = (n) => (cache[n] ??= cargar(n).catch((e) => { delete cache[n]; throw e; }));
+// 9-dic-2026: las divisiones inferiores van aparte (datos/inferiores/, solo Avanzada y VIP). Para esos planes se
+// unen a los archivos de fútbol; si aún no existen, la vista sigue con lo demás.
+const CON_INFERIORES = new Set(['partidos', 'mercados', 'analisis', 'resultados', 'posiciones', 'jugadores', 'rendimiento', 'equipos']);
+const VE_INFERIORES = (NIVEL[PLAN] ?? 1) >= NIVEL.avanzada;
+async function cargarConInferiores(n) {
+  const base = await cargar(n);
+  if (!VE_INFERIORES || !CON_INFERIORES.has(n)) return base;
+  const inf = await cargar(`inferiores/${n}`).catch(() => null);
+  if (!inf) return base;
+  if (!Array.isArray(base)) return { ...base, ...inf };
+  const todo = base.concat(inf);
+  if (n === 'partidos' || n === 'resultados') {  // mismo orden por fecha y hora (partidos ascendente, resultados descendente)
+    const fh = (r) => `${r.fecha ?? ''}${r.hora ?? ''}`;
+    const desc = n === 'resultados';
+    todo.sort((a, b) => (desc ? fh(b).localeCompare(fh(a)) : fh(a).localeCompare(fh(b))));
+  }
+  return todo;
+}
+const datos = (n) => (cache[n] ??= cargarConInferiores(n).catch((e) => { delete cache[n]; throw e; }));
 iniciarMis({ datos, plan: sub?.demo ? 'vip' : sub?.plan, admin: (u?.email ?? '').toLowerCase() === 'admin@admin.com' });
 iniciarArmador({ datos, plan: sub?.demo ? 'vip' : sub?.plan, email: u?.email });
 iniciarTendUsa({ datos, errorEn: (...a) => errorEn(...a) });

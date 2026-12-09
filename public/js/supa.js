@@ -72,7 +72,8 @@ export async function cargar(nombre) {
     return r.json();
   }
   // fútbol en datos/web/ (todos los planes); NBA, NFL, NHL, MLB y NCAA en datos/usa/ (solo VIP)
-  const ruta = nombre.startsWith('usa/') ? `${nombre}.json` : `web/${nombre}.json`;
+  // divisiones inferiores en datos/inferiores/ (Avanzada y VIP, desde el 9-dic-2026)
+  const ruta = nombre.startsWith('usa/') || nombre.startsWith('inferiores/') ? `${nombre}.json` : `web/${nombre}.json`;
   const { data, error } = await (await cliente()).storage.from('datos').download(ruta);
   if (error) {
     const e = new Error('Sin acceso a los datos. Revisa que tu plan esté activo.');

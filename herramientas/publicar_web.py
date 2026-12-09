@@ -687,11 +687,41 @@ def construir():
     return archivos
 
 
+# 9-dic-2026 (pedido del usuario): partidos, análisis, resultados y posiciones de divisiones inferiores no son para el
+# plan Básica. Esas filas salen de web/<archivo>.json y van a inferiores/<archivo>.json, que el bucket solo deja leer
+# a Avanzada y VIP (supabase/schema.sql, 4b4); la app une los dos archivos para esos planes (js/app.js, datos()).
+SEPARAR_INFERIORES = ("partidos", "mercados", "analisis", "resultados", "posiciones", "jugadores", "rendimiento", "equipos")
+
+
+def separar_inferiores(arch):
+    if "web/partidos.json" not in arch:
+        return
+    liga_id = {p["id"]: p.get("liga") for p in arch["web/partidos.json"]}
+    def liga(r):
+        return r.get("liga") or liga_id.get(r.get("id")) or ""
+    n = 0
+    for nombre in SEPARAR_INFERIORES:
+        ruta = f"web/{nombre}.json"
+        if ruta not in arch:
+            continue
+        d = arch[ruta]
+        if isinstance(d, dict):  # equipos: {equipo: {"liga": ...}}
+            inf = {k: v for k, v in d.items() if categoria((v or {}).get("liga") or "") == "inferiores"}
+            arch[ruta] = {k: v for k, v in d.items() if k not in inf}
+        else:
+            inf = [r for r in d if categoria(liga(r)) == "inferiores"]
+            arch[ruta] = [r for r in d if categoria(liga(r)) != "inferiores"]
+        arch[f"inferiores/{nombre}.json"] = inf  # siempre, aunque vaya vacío, para no dejar datos viejos
+        n += len(inf)
+    print(f"divisiones inferiores aparte (Avanzada y VIP): {n} filas")
+
+
 def escribir_demo(archivos):
     for ruta, datos in archivos.items():
         if ruta.startswith("privado/"):
             ruta = "web/prueba-parlays.json"  # en local la prueba lee esta copia
-        destino = (DEMO / "usa" if ruta.startswith("usa/") else DEMO) / Path(ruta).name
+        carpeta = ruta.split("/")[0]
+        destino = (DEMO / carpeta if carpeta in ("usa", "inferiores") else DEMO) / Path(ruta).name
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"  {destino.name:24} {destino.stat().st_size:>9,} bytes")
@@ -771,6 +801,7 @@ if __name__ == "__main__":
         if v:
             arch["publico/portada.json"]["video"] = v
     etiquetar_handicaps(arch)
+    separar_inferiores(arch)
     if a.demo:
         escribir_demo(arch)
     if a.subir:

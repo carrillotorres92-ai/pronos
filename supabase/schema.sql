@@ -138,6 +138,14 @@ create policy "avanzada leen posiciones y tendencias" on storage.objects
   using (bucket_id = 'datos' and name in ('web/posiciones.json', 'web/tendencias.json', 'web/parlays_pro.json',
                                           'web/parlays_copas.json') and public.tiene_avanzada());
 
+-- 4b4. Divisiones inferiores (Championship, League One, League Two, 2. Bundesliga…; desde el 9-dic-2026): sus
+--      partidos, mercados, análisis, resultados, posiciones, jugadores y forma van en datos/inferiores/,
+--      solo para Avanzada y VIP. La Básica no los ve.
+drop policy if exists "avanzada leen divisiones inferiores" on storage.objects;
+create policy "avanzada leen divisiones inferiores" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'datos' and (storage.foldername(name))[1] = 'inferiores' and public.tiene_avanzada());
+
 drop policy if exists "vip leen parlays de divisiones inferiores" on storage.objects;
 create policy "vip leen parlays de divisiones inferiores" on storage.objects
   for select to authenticated
