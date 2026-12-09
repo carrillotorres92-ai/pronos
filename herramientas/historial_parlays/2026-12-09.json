@@ -1,0 +1,340 @@
+{
+ "fecha": "2026-12-09",
+ "futbol": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Slovan Bratislava – Shakhtar Donetsk",
+    "liga": "Champions League",
+    "fecha": "2026-12-09",
+    "hora": "11:45",
+    "seleccion": "Shakhtar Donetsk o empate",
+    "prob": 0.822,
+    "momio_justo": 1.22,
+    "cuota": null,
+    "grupo": "Doble oportunidad",
+    "cajas": [
+     [
+      "Resultado",
+      "Gana Shakhtar Donetsk",
+      0.5911
+     ],
+     [
+      "Goles",
+      "Slovan Bratislava: menos de 1.5 goles",
+      0.7695
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6423
+     ],
+     [
+      "Tarjetas",
+      "Menos de 4.5 amarillas",
+      0.6552
+     ]
+    ],
+    "nota": "Shakhtar Donetsk llega con ventaja en el modelo",
+    "dep": "futbol",
+    "mercado": "Shakhtar Donetsk o empate",
+    "partido_id": "UCL|Slovan Bratislava|Shakhtar Donetsk|2026-12-09",
+    "local": "Slovan Bratislava",
+    "visitante": "Shakhtar Donetsk"
+   },
+   {
+    "partido": "PSV – Atlético de Madrid",
+    "liga": "Champions League",
+    "fecha": "2026-12-09",
+    "hora": "14:00",
+    "seleccion": "Atlético de Madrid +1.5 (hándicap asiático)",
+    "prob": 0.8708,
+    "momio_justo": 1.15,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Resultado",
+      "Atlético de Madrid o empate",
+      0.75
+     ],
+     [
+      "Goles",
+      "Atlético de Madrid: más de 0.5 goles",
+      0.8685
+     ],
+     [
+      "Córners",
+      "Más de 8.5 córners",
+      0.6032
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8264
+     ]
+    ],
+    "nota": "Atlético de Madrid llega con ventaja en el modelo",
+    "dep": "futbol",
+    "mercado": "Atlético de Madrid +1.5 (hándicap asiático)",
+    "partido_id": "UCL|PSV Eindhoven|Ath Madrid|2026-12-09",
+    "local": "PSV",
+    "visitante": "Atlético de Madrid"
+   },
+   {
+    "partido": "Betis – Como",
+    "liga": "Champions League",
+    "fecha": "2026-12-09",
+    "hora": "11:45",
+    "seleccion": "Como +2.5 (hándicap asiático)",
+    "prob": 0.9295,
+    "momio_justo": 1.08,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Resultado",
+      "Como o empate",
+      0.6376
+     ],
+     [
+      "Goles",
+      "Como: más de 0.5 goles",
+      0.8168
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6449
+     ],
+     [
+      "Tarjetas",
+      "Menos de 4.5 amarillas",
+      0.649
+     ]
+    ],
+    "nota": "Partido parejo entre Betis y Como",
+    "dep": "futbol",
+    "mercado": "Como +2.5 (hándicap asiático)",
+    "partido_id": "UCL|Betis|Como|2026-12-09",
+    "local": "Betis",
+    "visitante": "Como"
+   },
+   {
+    "partido": "Borussia Dortmund – Inter de Milán",
+    "liga": "Champions League",
+    "fecha": "2026-12-09",
+    "hora": "14:00",
+    "seleccion": "Inter de Milán: más de 0.5 goles",
+    "prob": 0.8214,
+    "momio_justo": 1.22,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "cajas": [
+     [
+      "Resultado",
+      "Inter de Milán o empate",
+      0.6534
+     ],
+     [
+      "Goles",
+      "Más de 1.5 goles",
+      0.8484
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6267
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8368
+     ]
+    ],
+    "nota": "Partido parejo entre Borussia Dortmund y Inter de Milán",
+    "dep": "futbol",
+    "mercado": "Inter de Milán: más de 0.5 goles",
+    "partido_id": "UCL|Dortmund|Inter|2026-12-09",
+    "local": "Borussia Dortmund",
+    "visitante": "Inter de Milán"
+   },
+   {
+    "partido": "Liverpool – Porto",
+    "liga": "Champions League",
+    "fecha": "2026-12-09",
+    "hora": "14:00",
+    "seleccion": "Porto: menos de 2.5 goles",
+    "prob": 0.9,
+    "momio_justo": 1.11,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "cajas": [
+     [
+      "Resultado",
+      "Liverpool o empate",
+      0.8392
+     ],
+     [
+      "Goles",
+      "Liverpool: más de 0.5 goles",
+      0.8977
+     ],
+     [
+      "Córners",
+      "Más de 8.5 córners",
+      0.6165
+     ],
+     [
+      "Tarjetas",
+      "Menos de 4.5 amarillas",
+      0.6575
+     ]
+    ],
+    "nota": "Liverpool parte como claro favorito",
+    "dep": "futbol",
+    "mercado": "Porto: menos de 2.5 goles",
+    "partido_id": "UCL|Liverpool|Porto|2026-12-09",
+    "local": "Liverpool",
+    "visitante": "Porto"
+   }
+  ],
+  "prob": 0.4919,
+  "momio_justo": 2.03
+ },
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Idaho @ Long Beach State",
+    "liga": "NCAAW",
+    "fecha": "2026-12-09",
+    "hora": "20:00",
+    "seleccion": "Gana Idaho",
+    "prob": 0.9211,
+    "momio_justo": 1.09,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Idaho -15.5 (hándicap)",
+      0.6156
+     ],
+     [
+      "Total",
+      "Más de 131.5",
+      0.6252
+     ],
+     [
+      "Por equipo",
+      "Idaho: más de 74.5",
+      0.6333
+     ]
+    ],
+    "nota": "Idaho va por su 6.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "Gana Idaho",
+    "partido_id": "ncaaw-20261209-idho-lbsu",
+    "local": "Long Beach State",
+    "visitante": "Idaho"
+   },
+   {
+    "partido": "Austin Peay @ Bellarmine",
+    "liga": "NCAAW",
+    "fecha": "2026-12-09",
+    "hora": "17:30",
+    "seleccion": "Gana Austin Peay",
+    "prob": 0.9082,
+    "momio_justo": 1.1,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Austin Peay -14.5 (hándicap)",
+      0.6115
+     ],
+     [
+      "Total",
+      "Menos de 127.5",
+      0.6078
+     ],
+     [
+      "Por equipo",
+      "Bellarmine: menos de 56.5",
+      0.6523
+     ]
+    ],
+    "nota": "Bellarmine busca cortar 7 derrotas seguidas",
+    "dep": "usa",
+    "mercado": "Gana Austin Peay",
+    "partido_id": "ncaaw-20261209-apsu-bell",
+    "local": "Bellarmine",
+    "visitante": "Austin Peay"
+   },
+   {
+    "partido": "San Jose Sharks @ Los Angeles Kings",
+    "liga": "NHL",
+    "fecha": "2026-12-09",
+    "hora": "20:30",
+    "seleccion": "Los Angeles Kings +1.5 (hándicap)",
+    "prob": 0.8339,
+    "momio_justo": 1.2,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Los Angeles Kings",
+      0.6531
+     ],
+     [
+      "Hándicap",
+      "San Jose Sharks +1.5 (hándicap)",
+      0.6017
+     ],
+     [
+      "Total",
+      "Menos de 6.5",
+      0.5632
+     ]
+    ],
+    "nota": "San Jose Sharks llega con poco descanso",
+    "dep": "usa",
+    "mercado": "Los Angeles Kings +1.5 (hándicap)",
+    "partido_id": "nhl-20261209-sjs-lak",
+    "local": "Los Angeles Kings",
+    "visitante": "San Jose Sharks"
+   },
+   {
+    "partido": "Águilas de Mexicali @ Venados de Mazatlán",
+    "liga": "LMP",
+    "fecha": "2026-12-09",
+    "hora": "20:30",
+    "seleccion": "Águilas de Mexicali +1.5 (hándicap)",
+    "prob": 0.7875,
+    "momio_justo": 1.27,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Águilas de Mexicali",
+      0.6241
+     ]
+    ],
+    "nota": "Águilas de Mexicali parte con ventaja (62%)",
+    "dep": "usa",
+    "mercado": "Águilas de Mexicali +1.5 (hándicap)",
+    "partido_id": "lmp-20261209-mxc-maz",
+    "local": "Venados de Mazatlán",
+    "visitante": "Águilas de Mexicali"
+   }
+  ],
+  "prob": 0.5494,
+  "momio_justo": 1.82
+ }
+}

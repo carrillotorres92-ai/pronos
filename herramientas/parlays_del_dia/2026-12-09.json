@@ -1,0 +1,1947 @@
+{
+ "fecha": "2026-12-09",
+ "futbol": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Slovan Bratislava – Shakhtar Donetsk",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "11:45",
+     "seleccion": "Shakhtar Donetsk o empate",
+     "prob": 0.822,
+     "momio_justo": 1.22,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Shakhtar Donetsk",
+       0.5911
+      ],
+      [
+       "Goles",
+       "Slovan Bratislava: menos de 1.5 goles",
+       0.7695
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6423
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.6552
+      ]
+     ],
+     "nota": "Shakhtar Donetsk llega con ventaja en el modelo"
+    },
+    {
+     "partido": "PSV – Atlético de Madrid",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Atlético de Madrid +1.5",
+     "prob": 0.8708,
+     "momio_justo": 1.15,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "Atlético de Madrid o empate",
+       0.75
+      ],
+      [
+       "Goles",
+       "Atlético de Madrid: más de 0.5 goles",
+       0.8685
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6032
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8264
+      ]
+     ],
+     "nota": "Atlético de Madrid llega con ventaja en el modelo"
+    },
+    {
+     "partido": "Betis – Como",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "11:45",
+     "seleccion": "Como +2.5",
+     "prob": 0.9295,
+     "momio_justo": 1.08,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "Como o empate",
+       0.6376
+      ],
+      [
+       "Goles",
+       "Como: más de 0.5 goles",
+       0.8168
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6449
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.649
+      ]
+     ],
+     "nota": "Partido parejo entre Betis y Como"
+    },
+    {
+     "partido": "Borussia Dortmund – Inter de Milán",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Inter de Milán: más de 0.5 goles",
+     "prob": 0.8214,
+     "momio_justo": 1.22,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Inter de Milán o empate",
+       0.6534
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.8484
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6267
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8368
+      ]
+     ],
+     "nota": "Partido parejo entre Borussia Dortmund y Inter de Milán"
+    },
+    {
+     "partido": "Liverpool – Porto",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Porto: menos de 2.5 goles",
+     "prob": 0.9,
+     "momio_justo": 1.11,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Liverpool o empate",
+       0.8392
+      ],
+      [
+       "Goles",
+       "Liverpool: más de 0.5 goles",
+       0.8977
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6165
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.6575
+      ]
+     ],
+     "nota": "Liverpool parte como claro favorito"
+    }
+   ],
+   "prob": 0.4919,
+   "momio_justo": 2.03
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "Slovan Bratislava – Shakhtar Donetsk",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "11:45",
+     "seleccion": "Slovan Bratislava: menos de 1.5 goles",
+     "prob": 0.7695,
+     "momio_justo": 1.3,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Shakhtar Donetsk o empate",
+       0.822
+      ],
+      [
+       "Goles",
+       "Shakhtar Donetsk: más de 0.5 goles",
+       0.843
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6423
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.6552
+      ]
+     ],
+     "nota": "Shakhtar Donetsk llega con ventaja en el modelo"
+    },
+    {
+     "partido": "PSV – Atlético de Madrid",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Atlético de Madrid o empate",
+     "prob": 0.75,
+     "momio_justo": 1.33,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "PSV o Atlético de Madrid",
+       0.769
+      ],
+      [
+       "Goles",
+       "Atlético de Madrid: más de 0.5 goles",
+       0.8685
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6032
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8264
+      ]
+     ],
+     "nota": "Atlético de Madrid llega con ventaja en el modelo"
+    },
+    {
+     "partido": "Betis – Como",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "11:45",
+     "seleccion": "Betis: menos de 2.5 goles",
+     "prob": 0.7798,
+     "momio_justo": 1.28,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Como o empate",
+       0.6376
+      ],
+      [
+       "Goles",
+       "Como: más de 0.5 goles",
+       0.8168
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6449
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.649
+      ]
+     ],
+     "nota": "Partido parejo entre Betis y Como"
+    },
+    {
+     "partido": "Lens – Bodo/Glimt",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Bodo/Glimt +1.5",
+     "prob": 0.7775,
+     "momio_justo": 1.29,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "Bodo/Glimt o empate",
+       0.6088
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.8583
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6061
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8461
+      ]
+     ],
+     "nota": "Partido parejo entre Lens y Bodo/Glimt"
+    },
+    {
+     "partido": "LASK – Fenerbahce",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Fenerbahce o empate",
+     "prob": 0.6694,
+     "momio_justo": 1.49,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "LASK o Fenerbahce",
+       0.7502
+      ],
+      [
+       "Goles",
+       "Fenerbahce: más de 0.5 goles",
+       0.8386
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.613
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8011
+      ]
+     ],
+     "nota": "Partido parejo entre LASK y Fenerbahce"
+    }
+   ],
+   "prob": 0.2342,
+   "momio_justo": 4.27
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Slovan Bratislava – Shakhtar Donetsk",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "11:45",
+     "seleccion": "Gana Shakhtar Donetsk",
+     "prob": 0.5911,
+     "momio_justo": 1.69,
+     "cuota": 1.6451612903225803,
+     "grupo": "Resultado",
+     "cajas": [
+      [
+       "Resultado",
+       "Shakhtar Donetsk o empate",
+       0.822
+      ],
+      [
+       "Goles",
+       "Slovan Bratislava: menos de 1.5 goles",
+       0.7695
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6423
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.6552
+      ]
+     ],
+     "nota": "Shakhtar Donetsk llega con ventaja en el modelo"
+    },
+    {
+     "partido": "PSV – Atlético de Madrid",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Atlético de Madrid: más de 1.5 goles",
+     "prob": 0.5949,
+     "momio_justo": 1.68,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Atlético de Madrid o empate",
+       0.75
+      ],
+      [
+       "Goles",
+       "Atlético de Madrid: más de 0.5 goles",
+       0.8685
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6032
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8264
+      ]
+     ],
+     "nota": "Atlético de Madrid llega con ventaja en el modelo"
+    },
+    {
+     "partido": "Lens – Bodo/Glimt",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Bodo/Glimt o empate",
+     "prob": 0.6088,
+     "momio_justo": 1.64,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "Lens o Bodo/Glimt",
+       0.752
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.8583
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6061
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8461
+      ]
+     ],
+     "nota": "Partido parejo entre Lens y Bodo/Glimt"
+    },
+    {
+     "partido": "LASK – Fenerbahce",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Fenerbahce: más de 1.5 goles",
+     "prob": 0.5413,
+     "momio_justo": 1.85,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Fenerbahce o empate",
+       0.6694
+      ],
+      [
+       "Goles",
+       "Fenerbahce: más de 0.5 goles",
+       0.8386
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.613
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8011
+      ]
+     ],
+     "nota": "Partido parejo entre LASK y Fenerbahce"
+    },
+    {
+     "partido": "Liverpool – Porto",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Ambos marcan: sí",
+     "prob": 0.6106,
+     "momio_justo": 1.64,
+     "cuota": null,
+     "grupo": "Ambos marcan",
+     "cajas": [
+      [
+       "Resultado",
+       "Liverpool o empate",
+       0.8392
+      ],
+      [
+       "Goles",
+       "Porto: menos de 2.5 goles",
+       0.9
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6165
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.6575
+      ]
+     ],
+     "nota": "Liverpool parte como claro favorito"
+    }
+   ],
+   "prob": 0.0708,
+   "momio_justo": 14.13
+  }
+ ],
+ "creado": {
+  "futbol": "2026-12-09T08:33-06:00",
+  "futbol_copas": "2026-12-09T08:33-06:00",
+  "futbol_inferiores": "2026-12-09T08:33-06:00",
+  "usa": "2026-12-09T08:35-06:00"
+ },
+ "futbol_copas": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Slovan Bratislava – Shakhtar Donetsk",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "11:45",
+     "seleccion": "Shakhtar Donetsk o empate",
+     "prob": 0.822,
+     "momio_justo": 1.22,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Shakhtar Donetsk",
+       0.5911
+      ],
+      [
+       "Goles",
+       "Slovan Bratislava: menos de 1.5 goles",
+       0.7695
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6423
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.6552
+      ]
+     ],
+     "nota": "Shakhtar Donetsk llega con ventaja en el modelo"
+    },
+    {
+     "partido": "PSV – Atlético de Madrid",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Atlético de Madrid +1.5",
+     "prob": 0.8708,
+     "momio_justo": 1.15,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "Atlético de Madrid o empate",
+       0.75
+      ],
+      [
+       "Goles",
+       "Atlético de Madrid: más de 0.5 goles",
+       0.8685
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6032
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8264
+      ]
+     ],
+     "nota": "Atlético de Madrid llega con ventaja en el modelo"
+    },
+    {
+     "partido": "Betis – Como",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "11:45",
+     "seleccion": "Como +2.5",
+     "prob": 0.9295,
+     "momio_justo": 1.08,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "Como o empate",
+       0.6376
+      ],
+      [
+       "Goles",
+       "Como: más de 0.5 goles",
+       0.8168
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6449
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.649
+      ]
+     ],
+     "nota": "Partido parejo entre Betis y Como"
+    },
+    {
+     "partido": "Borussia Dortmund – Inter de Milán",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Inter de Milán: más de 0.5 goles",
+     "prob": 0.8214,
+     "momio_justo": 1.22,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Inter de Milán o empate",
+       0.6534
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.8484
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6267
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8368
+      ]
+     ],
+     "nota": "Partido parejo entre Borussia Dortmund y Inter de Milán"
+    },
+    {
+     "partido": "Liverpool – Porto",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Porto: menos de 2.5 goles",
+     "prob": 0.9,
+     "momio_justo": 1.11,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Liverpool o empate",
+       0.8392
+      ],
+      [
+       "Goles",
+       "Liverpool: más de 0.5 goles",
+       0.8977
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6165
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.6575
+      ]
+     ],
+     "nota": "Liverpool parte como claro favorito"
+    }
+   ],
+   "prob": 0.4919,
+   "momio_justo": 2.03
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "Slovan Bratislava – Shakhtar Donetsk",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "11:45",
+     "seleccion": "Slovan Bratislava: menos de 1.5 goles",
+     "prob": 0.7695,
+     "momio_justo": 1.3,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Shakhtar Donetsk o empate",
+       0.822
+      ],
+      [
+       "Goles",
+       "Shakhtar Donetsk: más de 0.5 goles",
+       0.843
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6423
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.6552
+      ]
+     ],
+     "nota": "Shakhtar Donetsk llega con ventaja en el modelo"
+    },
+    {
+     "partido": "PSV – Atlético de Madrid",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Atlético de Madrid o empate",
+     "prob": 0.75,
+     "momio_justo": 1.33,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "PSV o Atlético de Madrid",
+       0.769
+      ],
+      [
+       "Goles",
+       "Atlético de Madrid: más de 0.5 goles",
+       0.8685
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6032
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8264
+      ]
+     ],
+     "nota": "Atlético de Madrid llega con ventaja en el modelo"
+    },
+    {
+     "partido": "Betis – Como",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "11:45",
+     "seleccion": "Betis: menos de 2.5 goles",
+     "prob": 0.7798,
+     "momio_justo": 1.28,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Como o empate",
+       0.6376
+      ],
+      [
+       "Goles",
+       "Como: más de 0.5 goles",
+       0.8168
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6449
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.649
+      ]
+     ],
+     "nota": "Partido parejo entre Betis y Como"
+    },
+    {
+     "partido": "Lens – Bodo/Glimt",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Bodo/Glimt +1.5",
+     "prob": 0.7775,
+     "momio_justo": 1.29,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "Bodo/Glimt o empate",
+       0.6088
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.8583
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6061
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8461
+      ]
+     ],
+     "nota": "Partido parejo entre Lens y Bodo/Glimt"
+    },
+    {
+     "partido": "LASK – Fenerbahce",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Fenerbahce o empate",
+     "prob": 0.6694,
+     "momio_justo": 1.49,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "LASK o Fenerbahce",
+       0.7502
+      ],
+      [
+       "Goles",
+       "Fenerbahce: más de 0.5 goles",
+       0.8386
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.613
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8011
+      ]
+     ],
+     "nota": "Partido parejo entre LASK y Fenerbahce"
+    }
+   ],
+   "prob": 0.2342,
+   "momio_justo": 4.27
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Slovan Bratislava – Shakhtar Donetsk",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "11:45",
+     "seleccion": "Gana Shakhtar Donetsk",
+     "prob": 0.5911,
+     "momio_justo": 1.69,
+     "cuota": 1.6451612903225803,
+     "grupo": "Resultado",
+     "cajas": [
+      [
+       "Resultado",
+       "Shakhtar Donetsk o empate",
+       0.822
+      ],
+      [
+       "Goles",
+       "Slovan Bratislava: menos de 1.5 goles",
+       0.7695
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6423
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.6552
+      ]
+     ],
+     "nota": "Shakhtar Donetsk llega con ventaja en el modelo"
+    },
+    {
+     "partido": "PSV – Atlético de Madrid",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Atlético de Madrid: más de 1.5 goles",
+     "prob": 0.5949,
+     "momio_justo": 1.68,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Atlético de Madrid o empate",
+       0.75
+      ],
+      [
+       "Goles",
+       "Atlético de Madrid: más de 0.5 goles",
+       0.8685
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6032
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8264
+      ]
+     ],
+     "nota": "Atlético de Madrid llega con ventaja en el modelo"
+    },
+    {
+     "partido": "Lens – Bodo/Glimt",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Bodo/Glimt o empate",
+     "prob": 0.6088,
+     "momio_justo": 1.64,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "Lens o Bodo/Glimt",
+       0.752
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.8583
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6061
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8461
+      ]
+     ],
+     "nota": "Partido parejo entre Lens y Bodo/Glimt"
+    },
+    {
+     "partido": "LASK – Fenerbahce",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Fenerbahce: más de 1.5 goles",
+     "prob": 0.5413,
+     "momio_justo": 1.85,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Fenerbahce o empate",
+       0.6694
+      ],
+      [
+       "Goles",
+       "Fenerbahce: más de 0.5 goles",
+       0.8386
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.613
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8011
+      ]
+     ],
+     "nota": "Partido parejo entre LASK y Fenerbahce"
+    },
+    {
+     "partido": "Liverpool – Porto",
+     "liga": "Champions League",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Ambos marcan: sí",
+     "prob": 0.6106,
+     "momio_justo": 1.64,
+     "cuota": null,
+     "grupo": "Ambos marcan",
+     "cajas": [
+      [
+       "Resultado",
+       "Liverpool o empate",
+       0.8392
+      ],
+      [
+       "Goles",
+       "Porto: menos de 2.5 goles",
+       0.9
+      ],
+      [
+       "Córners",
+       "Más de 8.5 córners",
+       0.6165
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.6575
+      ]
+     ],
+     "nota": "Liverpool parte como claro favorito"
+    }
+   ],
+   "prob": 0.0708,
+   "momio_justo": 14.13
+  }
+ ],
+ "futbol_inferiores": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Southampton – Burnley",
+     "liga": "Championship",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Finn Azaz: 2 o más tiros (si es titular)",
+     "prob": 0.7868,
+     "momio_justo": 1.27,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Southampton o empate",
+       0.7989
+      ],
+      [
+       "Goles",
+       "Southampton: más de 0.5 goles",
+       0.8746
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6491
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8157
+      ]
+     ],
+     "nota": "Ventaja para Southampton (58%), sin margen amplio."
+    },
+    {
+     "partido": "Lincoln – Stoke",
+     "liga": "Championship",
+     "fecha": "2026-12-09",
+     "hora": "13:45",
+     "seleccion": "Lincoln: menos de 2.5 goles",
+     "prob": 0.8964,
+     "momio_justo": 1.12,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Stoke o empate",
+       0.6975
+      ],
+      [
+       "Goles",
+       "Lincoln: menos de 1.5 goles",
+       0.6898
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6333
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8154
+      ]
+     ],
+     "nota": "Partido parejo: nadie pasa de 45% (Lincoln 30%, Stoke 41%)."
+    },
+    {
+     "partido": "Preston – Portsmouth",
+     "liga": "Championship",
+     "fecha": "2026-12-09",
+     "hora": "13:45",
+     "seleccion": "Preston: menos de 2.5 goles",
+     "prob": 0.8814,
+     "momio_justo": 1.13,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "cajas": [
+      [
+       "Resultado",
+       "Portsmouth o empate",
+       0.6814
+      ],
+      [
+       "Goles",
+       "Preston: menos de 1.5 goles",
+       0.6719
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6365
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.705
+      ]
+     ],
+     "nota": "Partido parejo: nadie pasa de 45% (Preston 32%, Portsmouth 39%)."
+    },
+    {
+     "partido": "Derby – Bristol City",
+     "liga": "Championship",
+     "fecha": "2026-12-09",
+     "hora": "13:45",
+     "seleccion": "Bristol City +1.5",
+     "prob": 0.8279,
+     "momio_justo": 1.21,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Resultado",
+       "Bristol City o empate",
+       0.6222
+      ],
+      [
+       "Goles",
+       "Derby: menos de 1.5 goles",
+       0.613
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6487
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.7049
+      ]
+     ],
+     "nota": "Partido parejo: nadie pasa de 45% (Derby 38%, Bristol City 34%)."
+    }
+   ],
+   "prob": 0.5147,
+   "momio_justo": 1.94
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "Southampton – Burnley",
+     "liga": "Championship",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Largie Ramazani: 2 o más tiros (si es titular)",
+     "prob": 0.7714,
+     "momio_justo": 1.3,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Southampton o empate",
+       0.7989
+      ],
+      [
+       "Goles",
+       "Southampton: más de 0.5 goles",
+       0.8746
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6491
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8157
+      ]
+     ],
+     "nota": "Ventaja para Southampton (58%), sin margen amplio."
+    },
+    {
+     "partido": "Lincoln – Stoke",
+     "liga": "Championship",
+     "fecha": "2026-12-09",
+     "hora": "13:45",
+     "seleccion": "Stoke o empate",
+     "prob": 0.6975,
+     "momio_justo": 1.43,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "Lincoln o Stoke",
+       0.7133
+      ],
+      [
+       "Goles",
+       "Lincoln: menos de 2.5 goles",
+       0.8964
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6333
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8154
+      ]
+     ],
+     "nota": "Partido parejo: nadie pasa de 45% (Lincoln 30%, Stoke 41%)."
+    },
+    {
+     "partido": "Derby – Bristol City",
+     "liga": "Championship",
+     "fecha": "2026-12-09",
+     "hora": "13:45",
+     "seleccion": "Carlton Morris: 2 o más tiros (si es titular)",
+     "prob": 0.6709,
+     "momio_justo": 1.49,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Bristol City o empate",
+       0.6222
+      ],
+      [
+       "Goles",
+       "Derby: menos de 1.5 goles",
+       0.613
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6487
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.7049
+      ]
+     ],
+     "nota": "Partido parejo: nadie pasa de 45% (Derby 38%, Bristol City 34%)."
+    },
+    {
+     "partido": "Preston – Portsmouth",
+     "liga": "Championship",
+     "fecha": "2026-12-09",
+     "hora": "13:45",
+     "seleccion": "Portsmouth o empate",
+     "prob": 0.6814,
+     "momio_justo": 1.47,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "cajas": [
+      [
+       "Resultado",
+       "Preston o Portsmouth",
+       0.7097
+      ],
+      [
+       "Goles",
+       "Preston: menos de 2.5 goles",
+       0.8814
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6365
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.705
+      ]
+     ],
+     "nota": "Partido parejo: nadie pasa de 45% (Preston 32%, Portsmouth 39%)."
+    }
+   ],
+   "prob": 0.246,
+   "momio_justo": 4.07
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Southampton – Burnley",
+     "liga": "Championship",
+     "fecha": "2026-12-09",
+     "hora": "14:00",
+     "seleccion": "Finn Azaz: 3 o más tiros (si es titular)",
+     "prob": 0.5794,
+     "momio_justo": 1.73,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Southampton o empate",
+       0.7989
+      ],
+      [
+       "Goles",
+       "Southampton: más de 0.5 goles",
+       0.8746
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6491
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8157
+      ]
+     ],
+     "nota": "Ventaja para Southampton (58%), sin margen amplio."
+    },
+    {
+     "partido": "Derby – Bristol City",
+     "liga": "Championship",
+     "fecha": "2026-12-09",
+     "hora": "13:45",
+     "seleccion": "Carlton Morris: 1 o más tiros a puerta (si es titular)",
+     "prob": 0.5977,
+     "momio_justo": 1.67,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Bristol City o empate",
+       0.6222
+      ],
+      [
+       "Goles",
+       "Derby: menos de 1.5 goles",
+       0.613
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6487
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.7049
+      ]
+     ],
+     "nota": "Partido parejo: nadie pasa de 45% (Derby 38%, Bristol City 34%)."
+    },
+    {
+     "partido": "Lincoln – Stoke",
+     "liga": "Championship",
+     "fecha": "2026-12-09",
+     "hora": "13:45",
+     "seleccion": "Más de 7.5 tiros a puerta",
+     "prob": 0.6168,
+     "momio_justo": 1.62,
+     "cuota": null,
+     "grupo": "Tiros a puerta",
+     "cajas": [
+      [
+       "Resultado",
+       "Stoke o empate",
+       0.6975
+      ],
+      [
+       "Goles",
+       "Lincoln: menos de 2.5 goles",
+       0.8964
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6333
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8154
+      ]
+     ],
+     "nota": "Partido parejo: nadie pasa de 45% (Lincoln 30%, Stoke 41%)."
+    },
+    {
+     "partido": "Preston – Portsmouth",
+     "liga": "Championship",
+     "fecha": "2026-12-09",
+     "hora": "13:45",
+     "seleccion": "Más de 7.5 tiros a puerta",
+     "prob": 0.6024,
+     "momio_justo": 1.66,
+     "cuota": null,
+     "grupo": "Tiros a puerta",
+     "cajas": [
+      [
+       "Resultado",
+       "Portsmouth o empate",
+       0.6814
+      ],
+      [
+       "Goles",
+       "Preston: menos de 2.5 goles",
+       0.8814
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6365
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.705
+      ]
+     ],
+     "nota": "Partido parejo: nadie pasa de 45% (Preston 32%, Portsmouth 39%)."
+    }
+   ],
+   "prob": 0.1287,
+   "momio_justo": 7.77
+  }
+ ],
+ "usa": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Idaho @ Long Beach State",
+     "liga": "NCAAW",
+     "fecha": "2026-12-09",
+     "hora": "20:00",
+     "seleccion": "Gana Idaho",
+     "prob": 0.9211,
+     "momio_justo": 1.09,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Idaho -15.5",
+       0.6156
+      ],
+      [
+       "Total",
+       "Más de 131.5",
+       0.6252
+      ],
+      [
+       "Por equipo",
+       "Idaho: más de 74.5",
+       0.6333
+      ]
+     ],
+     "nota": "Idaho va por su 6.ª victoria seguida"
+    },
+    {
+     "partido": "Austin Peay @ Bellarmine",
+     "liga": "NCAAW",
+     "fecha": "2026-12-09",
+     "hora": "17:30",
+     "seleccion": "Gana Austin Peay",
+     "prob": 0.9082,
+     "momio_justo": 1.1,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Austin Peay -14.5",
+       0.6115
+      ],
+      [
+       "Total",
+       "Menos de 127.5",
+       0.6078
+      ],
+      [
+       "Por equipo",
+       "Bellarmine: menos de 56.5",
+       0.6523
+      ]
+     ],
+     "nota": "Bellarmine busca cortar 7 derrotas seguidas"
+    },
+    {
+     "partido": "San Jose Sharks @ Los Angeles Kings",
+     "liga": "NHL",
+     "fecha": "2026-12-09",
+     "hora": "20:30",
+     "seleccion": "Los Angeles Kings +1.5",
+     "prob": 0.8339,
+     "momio_justo": 1.2,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Los Angeles Kings",
+       0.6531
+      ],
+      [
+       "Hándicap",
+       "San Jose Sharks +1.5",
+       0.6017
+      ],
+      [
+       "Total",
+       "Menos de 6.5",
+       0.5632
+      ]
+     ],
+     "nota": "San Jose Sharks llega con poco descanso"
+    },
+    {
+     "partido": "Águilas de Mexicali @ Venados de Mazatlán",
+     "liga": "LMP",
+     "fecha": "2026-12-09",
+     "hora": "20:30",
+     "seleccion": "Águilas de Mexicali +1.5",
+     "prob": 0.7875,
+     "momio_justo": 1.27,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Águilas de Mexicali",
+       0.6241
+      ]
+     ],
+     "nota": "Águilas de Mexicali parte con ventaja (62%)"
+    }
+   ],
+   "prob": 0.5494,
+   "momio_justo": 1.82
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "Texas Southern @ Baylor",
+     "liga": "NCAAW",
+     "fecha": "2026-12-09",
+     "hora": "11:00",
+     "seleccion": "Baylor: más de 84.5",
+     "prob": 0.6363,
+     "momio_justo": 1.57,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Hándicap",
+       "Baylor -33.5",
+       0.6014
+      ],
+      [
+       "Total",
+       "Más de 134.5",
+       0.618
+      ],
+      [
+       "Por equipo",
+       "Texas Southern: menos de 55.5",
+       0.6549
+      ]
+     ],
+     "nota": "Baylor va por su 6.ª victoria seguida"
+    },
+    {
+     "partido": "SIU Edwardsville @ Oklahoma",
+     "liga": "NCAAW",
+     "fecha": "2026-12-09",
+     "hora": "18:00",
+     "seleccion": "Oklahoma: más de 84.5",
+     "prob": 0.6321,
+     "momio_justo": 1.58,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Hándicap",
+       "Oklahoma -26.5",
+       0.6206
+      ],
+      [
+       "Total",
+       "Más de 140.5",
+       0.6195
+      ],
+      [
+       "Por equipo",
+       "SIU Edwardsville: menos de 61.5",
+       0.6485
+      ]
+     ],
+     "nota": "Oklahoma, amplio favorito en casa"
+    },
+    {
+     "partido": "Arkansas-Pine Bluff @ Murray State",
+     "liga": "NCAAM",
+     "fecha": "2026-12-09",
+     "hora": "19:00",
+     "seleccion": "Arkansas-Pine Bluff +29.5",
+     "prob": 0.6377,
+     "momio_justo": 1.57,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Murray State -21.5",
+       0.615
+      ],
+      [
+       "Total",
+       "Más de 155.5",
+       0.6171
+      ],
+      [
+       "Por equipo",
+       "Murray State: más de 88.5",
+       0.6598
+      ]
+     ],
+     "nota": "Murray State va por su 5.ª victoria seguida"
+    },
+    {
+     "partido": "South Carolina State @ Colorado State",
+     "liga": "NCAAW",
+     "fecha": "2026-12-09",
+     "hora": "19:30",
+     "seleccion": "Menos de 126.5",
+     "prob": 0.6288,
+     "momio_justo": 1.59,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Colorado State -26.5",
+       0.6024
+      ],
+      [
+       "Total",
+       "Más de 116.5",
+       0.6087
+      ],
+      [
+       "Por equipo",
+       "South Carolina State: menos de 49.5",
+       0.6452
+      ]
+     ],
+     "nota": "Colorado State va por su 5.ª victoria seguida"
+    },
+    {
+     "partido": "Michigan @ Rutgers",
+     "liga": "NCAAM",
+     "fecha": "2026-12-09",
+     "hora": "17:30",
+     "seleccion": "Gana Michigan",
+     "prob": 0.7352,
+     "momio_justo": 1.36,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Michigan -3.5",
+       0.6364
+      ],
+      [
+       "Total",
+       "Más de 154.5",
+       0.6214
+      ],
+      [
+       "Por equipo",
+       "Michigan: más de 79.5",
+       0.6581
+      ]
+     ],
+     "nota": "Michigan parte con ventaja (74%)"
+    }
+   ],
+   "prob": 0.1186,
+   "momio_justo": 8.43
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Idaho @ Long Beach State",
+     "liga": "NCAAW",
+     "fecha": "2026-12-09",
+     "hora": "20:00",
+     "seleccion": "Idaho -15.5",
+     "prob": 0.6156,
+     "momio_justo": 1.62,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Idaho",
+       0.9211
+      ],
+      [
+       "Hándicap",
+       "Long Beach State +23.5",
+       0.612
+      ],
+      [
+       "Total",
+       "Más de 131.5",
+       0.6252
+      ],
+      [
+       "Por equipo",
+       "Idaho: más de 74.5",
+       0.6333
+      ]
+     ],
+     "nota": "Idaho va por su 6.ª victoria seguida"
+    },
+    {
+     "partido": "Texas Southern @ Baylor",
+     "liga": "NCAAW",
+     "fecha": "2026-12-09",
+     "hora": "11:00",
+     "seleccion": "Baylor -33.5",
+     "prob": 0.6014,
+     "momio_justo": 1.66,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Texas Southern +41.5",
+       0.6261
+      ],
+      [
+       "Total",
+       "Más de 134.5",
+       0.618
+      ],
+      [
+       "Por equipo",
+       "Baylor: más de 84.5",
+       0.6363
+      ]
+     ],
+     "nota": "Baylor va por su 6.ª victoria seguida"
+    },
+    {
+     "partido": "Austin Peay @ Bellarmine",
+     "liga": "NCAAW",
+     "fecha": "2026-12-09",
+     "hora": "17:30",
+     "seleccion": "Menos de 127.5",
+     "prob": 0.6078,
+     "momio_justo": 1.65,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Austin Peay",
+       0.9082
+      ],
+      [
+       "Hándicap",
+       "Austin Peay -14.5",
+       0.6115
+      ],
+      [
+       "Total",
+       "Más de 117.5",
+       0.6297
+      ],
+      [
+       "Por equipo",
+       "Bellarmine: menos de 56.5",
+       0.6523
+      ]
+     ],
+     "nota": "Bellarmine busca cortar 7 derrotas seguidas"
+    },
+    {
+     "partido": "Milwaukee @ Michigan State",
+     "liga": "NCAAW",
+     "fecha": "2026-12-09",
+     "hora": "17:30",
+     "seleccion": "Más de 133.5",
+     "prob": 0.6127,
+     "momio_justo": 1.63,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Michigan State -26.5",
+       0.6193
+      ],
+      [
+       "Total",
+       "Menos de 143.5",
+       0.6249
+      ],
+      [
+       "Por equipo",
+       "Michigan State: más de 80.5",
+       0.6436
+      ]
+     ],
+     "nota": "Milwaukee busca cortar 4 derrotas seguidas"
+    },
+    {
+     "partido": "West Virginia @ Pittsburgh",
+     "liga": "NCAAM",
+     "fecha": "2026-12-09",
+     "hora": "17:00",
+     "seleccion": "Gana West Virginia",
+     "prob": 0.5428,
+     "momio_justo": 1.84,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "West Virginia +2.5",
+       0.622
+      ],
+      [
+       "Total",
+       "Menos de 137.5",
+       0.6188
+      ],
+      [
+       "Por equipo",
+       "Pittsburgh: menos de 69.5",
+       0.6479
+      ]
+     ],
+     "nota": "Duelo parejo: ninguno pasa de 54%"
+    }
+   ],
+   "prob": 0.0748,
+   "momio_justo": 13.36
+  }
+ ]
+}
