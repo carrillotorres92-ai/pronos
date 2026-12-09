@@ -17,6 +17,8 @@ import argparse, json, os, re, sys
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+import fragilidad as FR
+from fragilidad import FRAGIL
 
 DASH = Path(os.environ.get("FUTBOL_DATA_DIR", r"C:\Users\cesar\.claude\skills\futbol-predictor\datos")) / "dashboard"
 WEB = Path(__file__).resolve().parents[1]
@@ -81,6 +83,8 @@ def armar_parlay(nombre, riesgo, candidatas, n=5, detalle=None):
         leg = {"partido": s["partido"], "liga": s["liga"], "fecha": s["fecha"], "hora": s["hora"],
                "seleccion": s["mercado"], "prob": round(s["prob"], 4), "momio_justo": round(1 / s["prob"], 2),
                "cuota": s.get("cuota"), "grupo": s.get("grupo")}
+        if s.get("aguante") is not None:
+            leg["aguante"] = round(s["aguante"], 4)
         leg.update({k: s[k] for k in CASAS if s.get(k)})  # momios de referencia de Caliente y Playdoit
         if detalle:  # 26-nov-2026: cajas por encuentro (resultado, goles, córners, tarjetas…) y una línea de lectura
             leg.update(detalle(s))
@@ -92,7 +96,10 @@ def armar_parlay(nombre, riesgo, candidatas, n=5, detalle=None):
     p = 1.0
     for l in legs:
         p *= l["prob"]
-    return {"nombre": nombre, "riesgo": riesgo, "selecciones": legs, "prob": round(p, 4), "momio_justo": round(1 / p, 2)}
+    out = {"nombre": nombre, "riesgo": riesgo, "selecciones": legs, "prob": round(p, 4), "momio_justo": round(1 / p, 2)}
+    if any("aguante" in l for l in legs):
+        out["fragiles"] = sum(1 for l in legs if l.get("aguante") is not None and l["aguante"] < FRAGIL)
+    return out
 
 
 # Mercados que entran a los parlays: todos los que se pueden apostar suelto y tienen lectura clara.
@@ -101,6 +108,11 @@ GRUPOS_PARLAY = {"Resultado", "Doble oportunidad", "Goles", "Ambos marcan", "Gol
                  "Córners", "Córners por equipo", "Tiros a puerta", "Amarillas", "1er tiempo", "2º tiempo", "Jugadores"}
 BANDAS = {"bajo": (0.78, 0.93), "medio": (0.62, 0.78), "alto": (0.48, 0.62)}
 MAX_POR_GRUPO = 2  # para que cada combinación mezcle tipos de mercado
+# 9-dic-2026 (a pedido del usuario): índice de fragilidad (fragilidad.py). «Aguante» = probabilidad de que la
+# selección se cumpla si el débil anota primero, que es como empiezan la mitad de las sorpresas. Una selección es
+# frágil con aguante < 40% (p. ej. «gana el favorito»). Límite de frágiles por parlay para no depender de que el
+# débil no anote primero en varios partidos a la vez. No sube la probabilidad: la publicada ya incluye ese escenario.
+MAX_FRAGILES = {"bajo": 1, "medio": 2, "alto": 2}
 
 
 def tipo_jugador(mercado):
@@ -181,12 +193,16 @@ def parlays(mercados, ids_validos, t, grupos=GRUPOS_PARLAY, principales=LIGAS_PR
             v.sort(key=lambda m: puntaje(m, base_jugador), reverse=True)
         partidos = sorted(mejor.values(), key=lambda v: (puntaje(v[0], base_jugador), v[0]["liga"] in LIGAS_PRINCIPALES_),
                           reverse=True)
-        elegidas, por_grupo = [], {}
+        elegidas, por_grupo, fragiles = [], {}, 0
         for v in partidos:
-            for m in v:  # la mejor de ese partido cuyo tipo aún no se repite demasiado
+            for m in v:  # la mejor de ese partido cuyo tipo aún no se repite demasiado (ni sobra en frágiles)
+                fragil = m.get("aguante") is not None and m["aguante"] < FRAGIL
+                if fragil and fragiles >= MAX_FRAGILES.get(riesgo, 2):
+                    continue
                 if por_grupo.get(m["grupo"], 0) < MAX_POR_GRUPO:
                     elegidas.append(m)
                     por_grupo[m["grupo"]] = por_grupo.get(m["grupo"], 0) + 1
+                    fragiles += fragil
                     break
             if len(elegidas) == 5:
                 break
@@ -647,6 +663,13 @@ def construir():
     _ok = lambda m: m["grupo"] != "Jugadores" or _tit.get(m["id"] + "|" + m["sel"].split("|j:")[1].split(":")[0], 0) >= TITULAR_MIN
     _liga = {p["id"]: p.get("liga") for p in leer("partidos.json")}
     _det = hacer_detalle(mercados_todos, CAJAS_FUTBOL, _lectura)
+    for m in mercados_todos:   # índice de fragilidad (aguante si el débil anota primero)
+        q = _par.get(m["id"], {})
+        try:
+            m["aguante"] = FR.aguante(m["sel"].split("|", 1)[1], m["prob"], q.get("goles_local"), q.get("goles_visita"),
+                                      q.get("p_local_aj"), q.get("p_visita_aj"))
+        except Exception:
+            m["aguante"] = None
     _cand = lambda f: [m for m in mercados_todos if _ok(m) and f(_liga.get(m["id"]) or m.get("liga") or "")]
     pls = parlays_del_dia("futbol", t, lambda: parlays(_cand(del_dia_ok), ids, t, detalle=_det))
     # parlays por categoría: también se congelan con la primera corrida que logra armarlos
