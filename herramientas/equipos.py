@@ -18,7 +18,7 @@ LABEL = {"MEX": "Liga MX", "SP1": "LaLiga", "E0": "Premier League", "I1": "Serie
          "F1": "Ligue 1", "N1": "Eredivisie", "P1": "Primeira Liga", "UCL": "Champions League", "UEL": "Europa League",
          "UECL": "Conference League", "USA": "MLS", "SAU": "Saudi Pro League", "BRA": "Brasileirão",
          "ARG": "Liga Profesional Argentina", "CDR": "Copa del Rey", "CRB": "Carabao Cup", "UNL": "Liga de Naciones UEFA",
-         "CNL": "Liga de Naciones Concacaf", "T1": "Superliga de Turquía", "AUT": "Bundesliga de Austria",
+         "CNL": "Liga de Naciones Concacaf", "T1": "Superliga de Turquía", "AUT": "Bundesliga de Austria", "G1": "Superliga de Grecia", "DNK": "Superliga de Dinamarca",
          "B1": "Primera División de Bélgica", "D2": "2. Bundesliga", "NOR": "Eliteserien"}
 COPAS = {"UCL", "UEL", "UECL", "CDR", "CRB", "UNL", "CNL"}
 LIGAS = [k for k in LABEL if k not in COPAS]          # ligas con tabla: temporada y tendencias
