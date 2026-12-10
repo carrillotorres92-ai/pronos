@@ -1,0 +1,137 @@
+{
+ "fecha": "2026-12-10",
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Wisconsin @ Valparaiso",
+    "liga": "NCAAW",
+    "fecha": "2026-12-10",
+    "hora": "18:00",
+    "seleccion": "Gana Wisconsin",
+    "prob": 0.9251,
+    "momio_justo": 1.08,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Wisconsin -15.5 (hándicap)",
+      0.707
+     ],
+     [
+      "Total",
+      "Más de 134.5",
+      0.6108
+     ],
+     [
+      "Por equipo",
+      "Wisconsin: más de 75.5",
+      0.6462
+     ]
+    ],
+    "nota": "Wisconsin, amplio favorito como visitante",
+    "dep": "usa",
+    "mercado": "Gana Wisconsin",
+    "partido_id": "ncaaw-20261210-wis-val",
+    "local": "Valparaiso",
+    "visitante": "Wisconsin"
+   },
+   {
+    "partido": "Wagner @ Siena",
+    "liga": "NCAAW",
+    "fecha": "2026-12-10",
+    "hora": "17:00",
+    "seleccion": "Gana Siena",
+    "prob": 0.9166,
+    "momio_justo": 1.09,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Siena -15.5 (hándicap)",
+      0.6827
+     ],
+     [
+      "Total",
+      "Menos de 133.5",
+      0.6224
+     ],
+     [
+      "Por equipo",
+      "Wagner: menos de 58.5",
+      0.6403
+     ]
+    ],
+    "nota": "Wagner busca cortar 7 derrotas seguidas",
+    "dep": "usa",
+    "mercado": "Gana Siena",
+    "partido_id": "ncaaw-20261210-wag-sie",
+    "local": "Siena",
+    "visitante": "Wagner"
+   },
+   {
+    "partido": "Nashville Predators @ Vancouver Canucks",
+    "liga": "NHL",
+    "fecha": "2026-12-10",
+    "hora": "20:00",
+    "seleccion": "Nashville Predators +1.5 (hándicap)",
+    "prob": 0.8176,
+    "momio_justo": 1.22,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Nashville Predators",
+      0.6973
+     ],
+     [
+      "Hándicap",
+      "Vancouver Canucks +1.5 (hándicap)",
+      0.6138
+     ],
+     [
+      "Total",
+      "Más de 5.5",
+      0.662
+     ]
+    ],
+    "nota": "Vancouver Canucks busca cortar 8 derrotas seguidas",
+    "dep": "usa",
+    "mercado": "Nashville Predators +1.5 (hándicap)",
+    "partido_id": "nhl-20261210-nsh-van",
+    "local": "Vancouver Canucks",
+    "visitante": "Nashville Predators"
+   },
+   {
+    "partido": "Águilas de Mexicali @ Venados de Mazatlán",
+    "liga": "LMP",
+    "fecha": "2026-12-10",
+    "hora": "20:30",
+    "seleccion": "Águilas de Mexicali +1.5 (hándicap)",
+    "prob": 0.7895,
+    "momio_justo": 1.27,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Águilas de Mexicali",
+      0.6277
+     ]
+    ],
+    "nota": "Águilas de Mexicali parte con ventaja (63%)",
+    "dep": "usa",
+    "mercado": "Águilas de Mexicali +1.5 (hándicap)",
+    "partido_id": "lmp-20261210-mxc-maz",
+    "local": "Venados de Mazatlán",
+    "visitante": "Águilas de Mexicali"
+   }
+  ],
+  "prob": 0.5473,
+  "momio_justo": 1.83
+ }
+}
