@@ -1,0 +1,89 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Jersey+15&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.waf{display:grid;grid-template-columns:repeat(10,62px);gap:10px;justify-content:center;margin:30px 0}
+.waf i{width:62px;height:62px;background:var(--bg3);display:block}
+.ley{display:flex;flex-direction:column;gap:12px;font-size:40px;font-weight:700;text-align:left;width:100%;padding-left:60px}
+.ley span{display:inline-block;width:34px;height:34px;margin-right:18px;vertical-align:-4px}
+.marcador{font-family:'Jersey 15';font-size:200px;line-height:1;background:var(--bg2);border:5px solid var(--px);padding:10px 50px;box-shadow:10px 10px 0 oklch(10% 0.04 282)}
+.ligas .barra{grid-template-columns:300px 1fr 170px;margin:12px 0}
+.ligas .barra .n{font-size:34px}.ligas .barra .v{font-size:62px}.ligas .barra .tr{height:44px}
+</style></head>
+<body data-total="32">
+<div class="prog"><i></i></div>
+<div class="cab"><div class="marca">PIXELPICKS<b>MX</b></div><div class="serie">DATO CURIOSO</div></div>
+
+<!-- 1. Gancho 0-3.5 -->
+<section class="sc" data-s="0" data-dur="3.5">
+  <div class="marcador an pop sacude" data-d="0">0-1</div>
+  <div class="t3 an sube" data-d="0.25" style="margin-top:16px">MEDIO TIEMPO</div>
+  <div class="t1 an sube" data-d="0.5" style="margin-top:40px">¿Tu equipo va perdiendo al descanso?</div>
+  <div class="t2 px an sube" data-d="1.1" style="margin-top:30px">Esto dicen los números</div>
+</section>
+
+<!-- 2. La muestra 3.5-7.5 -->
+<section class="sc" data-s="3.5" data-dur="4">
+  <div class="t3 an sube" data-d="0">Revisamos</div>
+  <div class="big an pop" data-d="0.1" style="font-size:230px"><span data-count="7086" data-miles="1" data-d="0.1" data-durc="1.5">0</span></div>
+  <div class="t1 an sube" data-d="0.4">partidos</div>
+  <div class="t3 an sube" data-d="0.9" style="margin-top:30px">Liga MX · Premier · LaLiga<br>Serie A · Bundesliga · Ligue 1<br><span class="mut">2023 a 2026</span></div>
+</section>
+
+<!-- 3. Waffle 7.5-15 -->
+<section class="sc" data-s="7.5" data-dur="7.5">
+  <div class="t2 an sube" data-d="0">De cada 100 equipos que pierden <span class="px">por un gol</span> al descanso...</div>
+  <div class="waf" id="waf"></div>
+  <div class="ley">
+    <div class="an izq" data-d="1.2"><span style="background:var(--p1)"></span><b class="verde">12</b> remontan y ganan</div>
+    <div class="an izq" data-d="2.6"><span style="background:var(--amar)"></span><b class="amar">22</b> rescatan el empate</div>
+    <div class="an izq" data-d="4.0"><span style="background:var(--rojo)"></span><b class="rojo">66</b> terminan perdiendo</div>
+  </div>
+</section>
+
+<!-- 4. Por dos goles 15-19.5 -->
+<section class="sc" data-s="15" data-dur="4.5">
+  <div class="t1 an sube" data-d="0">¿Y si pierde por dos?</div>
+  <div class="marcador an pop" data-d="0.4" style="margin:40px 0;font-size:170px">0-2</div>
+  <div class="big an pop sacude" data-d="1.0" style="font-size:190px;color:var(--rojo);text-shadow:8px 8px 0 oklch(30% 0.1 25)">2 de 100</div>
+  <div class="t3 an sube" data-d="1.5" style="margin-top:20px">remontan: solo 21 de 959 partidos</div>
+</section>
+
+<!-- 5. Por liga 19.5-26 -->
+<section class="sc ligas" data-s="19.5" data-dur="6.5">
+  <div class="t1 an sube" data-d="0" style="margin-bottom:30px">¿Dónde se remonta más?</div>
+  <div class="caja an sube" data-d="0.15">
+    <div class="t3" style="text-align:left;margin-bottom:6px">Remontadas perdiendo por 1 al descanso</div>
+    <div class="barra"><div class="n">Bundesliga</div><div class="tr"><i class="an" data-d="0.4" style="width:100%;background:var(--p1)"></i></div><div class="v verde">13.8%</div></div>
+    <div class="barra"><div class="n">Premier</div><div class="tr"><i class="an" data-d="0.7" style="width:97%"></i></div><div class="v px">13.4%</div></div>
+    <div class="barra"><div class="n">LaLiga</div><div class="tr"><i class="an" data-d="1.0" style="width:91%"></i></div><div class="v px">12.5%</div></div>
+    <div class="barra"><div class="n">Liga MX</div><div class="tr"><i class="an" data-d="1.3" style="width:83%"></i></div><div class="v px">11.5%</div></div>
+    <div class="barra"><div class="n">Serie A</div><div class="tr"><i class="an" data-d="1.6" style="width:79%"></i></div><div class="v px">10.9%</div></div>
+    <div class="barra"><div class="n">Ligue 1</div><div class="tr"><i class="an" data-d="1.9" style="width:67%;background:var(--rojo)"></i></div><div class="v rojo">9.2%</div></div>
+  </div>
+</section>
+
+<!-- 6. Giro 26-29 -->
+<section class="sc" data-s="26" data-dur="3">
+  <div class="t2 an sube" data-d="0">Pero ojo: el segundo tiempo trae más goles</div>
+  <div class="t1 an pop" data-d="0.4" style="margin:36px 0"><span class="px">1.59</span> <span class="mut" style="font-size:70px">vs</span> 1.26</div>
+  <div class="t3 an sube" data-d="0.8">goles por partido, segundo contra primer tiempo</div>
+</section>
+
+<!-- 7. CTA + loop 29-32 -->
+<section class="sc" data-s="29" data-dur="3">
+  <img class="pixi an pop" data-d="0" src="../../../public/media/pixi-analizando.png" width="200" alt="">
+  <div class="t1 an sube" data-d="0.2" style="margin-top:20px">¿Cuál es la mejor remontada que has visto?</div>
+  <div class="t2 px an sube" data-d="0.6" style="margin-top:26px">Te leo en comentarios 👇</div>
+</section>
+
+<div class="pie">Datos: 7,086 partidos de liga 2023 a 2026 · PixelPicksMX</div>
+<script src="../motor.js"></script>
+<script>
+const W=document.getElementById('waf'), C=[];
+for(let i=0;i<100;i++){const e=document.createElement('i');W.appendChild(e);C.push(e);}
+const COL=i=>i<12?'var(--p1)':i<34?'var(--amar)':'var(--rojo)';
+const T0=i=>7.5+ (i<12?1.0+i*0.06 : i<34?2.4+(i-12)*0.05 : 3.8+(i-34)*0.02);
+window.extra=t=>{C.forEach((e,i)=>{e.style.background = t>=T0(i)?COL(i):'var(--bg3)';});};
+</script>
+</body></html>

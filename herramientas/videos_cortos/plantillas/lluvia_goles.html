@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Jersey+15&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{BASE}}/base.css">
+<style>
+.bola{position:absolute;width:34px;height:34px;background:#fff;box-shadow:inset -8px -8px 0 #cfd3dc, 0 0 0 4px #111;image-rendering:pixelated;z-index:1}
+.bola:after{content:"";position:absolute;left:11px;top:11px;width:12px;height:12px;background:#111}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;width:100%}
+.eq{font-family:'Jersey 15';font-size:92px;line-height:.9;overflow-wrap:anywhere}
+.esc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;width:100%}
+.esc div{background:var(--bg2);border:3px solid var(--bg3);padding:30px 10px}
+.esc b{display:block;font-family:'Jersey 15';font-weight:400;font-size:110px;line-height:1}
+.esc em{display:block;font-style:normal;font-size:32px;font-weight:600;color:var(--ink2)}
+</style></head>
+<body data-total="{{TOTAL}}">
+<div class="prog"><i></i></div>
+<div class="cab"><div class="marca">PIXELPICKS<b>MX</b></div><div class="serie">LLUVIA DE GOLES</div></div>
+<div id="lluvia"></div>
+{{ESCENAS}}
+<div class="pie">Probabilidades del modelo PixelPicksMX · no son garantías · +18</div>
+<script src="{{BASE}}/motor.js"></script>
+<script>
+const L=document.getElementById('lluvia'), B=[];
+for(let i=0;i<26;i++){const e=document.createElement('div');e.className='bola';L.appendChild(e);
+  B.push({e,x:40+((i*397)%1000),v:900+((i*131)%700),d:(i*0.11)%1.6,s:0.6+((i*7)%5)/10});}
+const WIN=[[0,3.5],{{LLUVIA2}}];
+window.extra=t=>{
+  B.forEach(b=>{let shown=false;
+    for(const [a,z] of WIN){ if(t>=a&&t<z){const tt=t-a-b.d; if(tt>=0){const y=-80+tt*b.v; b.e.style.transform=`translate(${b.x}px,${y}px) scale(${b.s}) rotate(${tt*200}deg)`; b.e.style.opacity=y<1950?.55:0; shown=true;}}}
+    if(!shown) b.e.style.opacity=0;});
+};
+</script>
+</body></html>
