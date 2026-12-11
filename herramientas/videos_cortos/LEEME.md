@@ -24,3 +24,14 @@ Videos verticales de 1080×1920 a 30 fps, animados con datos del modelo y con la
 - El audio en tendencia se agrega al subir, dentro de la app.
 
 `salida/` no se sube al repositorio (videos pesados).
+
+## Voz
+
+`lluvia_goles.py` narra cada escena con voz sintética (Piper, funciona sin conexión) y alarga la escena si
+la frase no cabe. Deja `lluvia_goles.wav` junto al HTML y `render.sh` lo agrega al MP4.
+
+- Instalar una vez: `pip install piper-tts`. La voz se descarga sola a `~/.cache/pixel_voz` (no va al repo).
+- Sin voz: `python3 herramientas/videos_cortos/lluvia_goles.py --sin-voz`.
+- Otra voz o ritmo: `PIXEL_VOZ=es-mls_9972-low PIXEL_VOZ_RITMO=0.9 python3 ...` (ver `voz.py`).
+  La de omisión, `es-carlfm-x-low`, es de dominio público; las `es-mls_*` piden atribución CC BY 4.0.
+- Si el audio de tendencia se pone en la app, baja ese audio a ~20% para que se entienda la voz.

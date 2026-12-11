@@ -22,7 +22,7 @@
 const L=document.getElementById('lluvia'), B=[];
 for(let i=0;i<26;i++){const e=document.createElement('div');e.className='bola';L.appendChild(e);
   B.push({e,x:40+((i*397)%1000),v:900+((i*131)%700),d:(i*0.11)%1.6,s:0.6+((i*7)%5)/10});}
-const WIN=[[0,3.5],{{LLUVIA2}}];
+const WIN=[{{LLUVIA1}},{{LLUVIA2}}];
 window.extra=t=>{
   B.forEach(b=>{let shown=false;
     for(const [a,z] of WIN){ if(t>=a&&t<z){const tt=t-a-b.d; if(tt>=0){const y=-80+tt*b.v; b.e.style.transform=`translate(${b.x}px,${y}px) scale(${b.s}) rotate(${tt*200}deg)`; b.e.style.opacity=y<1950?.55:0; shown=true;}}}
