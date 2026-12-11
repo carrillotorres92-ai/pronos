@@ -9,3 +9,6 @@ supabase/.branches/
 dist/
 __pycache__/
 *.pyc
+
+# videos de prueba (MP4 grandes, se regeneran con videos_cortos)
+herramientas/videos_prueba/

@@ -1,0 +1,42 @@
+[
+ {
+  "juego": "nhl-20261210-chi-wpg",
+  "sel": "nhl-20261210-chi-wpg|hc:L:1.5",
+  "mercado": "Winnipeg Jets +1.5",
+  "prob": 0.8137,
+  "base": 0.7246,
+  "tipo": "alta confianza"
+ },
+ {
+  "juego": "nhl-20261210-cgy-nyi",
+  "sel": "nhl-20261210-cgy-nyi|hc:L:1.5",
+  "mercado": "New York Islanders +1.5",
+  "prob": 0.8081,
+  "base": 0.7246,
+  "tipo": "alta confianza"
+ },
+ {
+  "juego": "nhl-20261210-min-cbj",
+  "sel": "nhl-20261210-min-cbj|hc:V:-1.5",
+  "mercado": "Minnesota Wild +1.5",
+  "prob": 0.7836,
+  "base": 0.7035,
+  "tipo": "mejor opción"
+ },
+ {
+  "juego": "nhl-20261210-nsh-van",
+  "sel": "nhl-20261210-nsh-van|hc:V:-1.5",
+  "mercado": "Nashville Predators +1.5",
+  "prob": 0.8176,
+  "base": 0.7035,
+  "tipo": "alta confianza"
+ },
+ {
+  "juego": "nhl-20261210-wsh-sea",
+  "sel": "nhl-20261210-wsh-sea|hc:V:-1.5",
+  "mercado": "Washington Capitals +1.5",
+  "prob": 0.7639,
+  "base": 0.7035,
+  "tipo": "mejor opción"
+ }
+]
