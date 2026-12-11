@@ -1,0 +1,26 @@
+[
+ {
+  "juego": "nhl-20261211-nyi-car",
+  "sel": "nhl-20261211-nyi-car|hc:L:1.5",
+  "mercado": "Carolina Hurricanes +1.5",
+  "prob": 0.8854,
+  "base": 0.7241,
+  "tipo": "alta confianza"
+ },
+ {
+  "juego": "nhl-20261211-cgy-phi",
+  "sel": "nhl-20261211-cgy-phi|hc:L:1.5",
+  "mercado": "Philadelphia Flyers +1.5",
+  "prob": 0.827,
+  "base": 0.7241,
+  "tipo": "alta confianza"
+ },
+ {
+  "juego": "nhl-20261211-lak-sjs",
+  "sel": "nhl-20261211-lak-sjs|hc:V:-1.5",
+  "mercado": "Los Angeles Kings +1.5",
+  "prob": 0.7796,
+  "base": 0.7026,
+  "tipo": "mejor opción"
+ }
+]
