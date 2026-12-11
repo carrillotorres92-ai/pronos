@@ -1,0 +1,349 @@
+{
+ "fecha": "2026-12-11",
+ "futbol": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Corum – Amedspor",
+    "liga": "Superliga de Turquía",
+    "fecha": "2026-12-11",
+    "hora": "11:00",
+    "seleccion": "Jesús Ramírez: 2 o más tiros (si es titular)",
+    "prob": 0.8787,
+    "momio_justo": 1.14,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Amedspor o empate",
+      0.6128
+     ],
+     [
+      "Goles",
+      "Corum: menos de 2.5 goles",
+      0.8232
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6516
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7259
+     ]
+    ],
+    "nota": "Partido parejo entre Corum y Amedspor",
+    "dep": "futbol",
+    "mercado": "Jesús Ramírez: 2 o más tiros (si es titular)",
+    "partido_id": "T1|Corum|Amedspor|2026-12-11",
+    "local": "Corum",
+    "visitante": "Amedspor"
+   },
+   {
+    "partido": "Auxerre – Toulouse",
+    "liga": "Ligue 1",
+    "fecha": "2026-12-11",
+    "hora": "13:45",
+    "seleccion": "Casper Tengstedt: 2 o más tiros (si es titular)",
+    "prob": 0.7929,
+    "momio_justo": 1.26,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Toulouse o empate",
+      0.7659
+     ],
+     [
+      "Goles",
+      "Auxerre: menos de 2.5 goles",
+      0.8853
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6457
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8317
+     ]
+    ],
+    "nota": "Toulouse llega con ventaja en el modelo",
+    "dep": "futbol",
+    "mercado": "Casper Tengstedt: 2 o más tiros (si es titular)",
+    "partido_id": "F1|Auxerre|Toulouse|2026-12-11",
+    "local": "Auxerre",
+    "visitante": "Toulouse"
+   },
+   {
+    "partido": "Académico de Viseu – Arouca",
+    "liga": "Primeira Liga",
+    "fecha": "2026-12-11",
+    "hora": "14:15",
+    "seleccion": "Académico de Viseu: menos de 2.5 goles",
+    "prob": 0.8588,
+    "momio_justo": 1.16,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "aguante": 0.808,
+    "cajas": [
+     [
+      "Resultado",
+      "Arouca o empate",
+      0.6596
+     ],
+     [
+      "Goles",
+      "Arouca: más de 0.5 goles",
+      0.7431
+     ],
+     [
+      "Córners",
+      "Menos de 9.5 córners",
+      0.5528
+     ],
+     [
+      "Tarjetas",
+      "Menos de 6.5 amarillas",
+      0.7798
+     ]
+    ],
+    "nota": "Partido parejo entre Académico de Viseu y Arouca",
+    "dep": "futbol",
+    "mercado": "Académico de Viseu: menos de 2.5 goles",
+    "partido_id": "P1|Academico Viseu|Arouca|2026-12-11",
+    "local": "Académico de Viseu",
+    "visitante": "Arouca"
+   },
+   {
+    "partido": "Elche – Sevilla",
+    "liga": "LaLiga",
+    "fecha": "2026-12-11",
+    "hora": "14:00",
+    "seleccion": "Elche: menos de 2.5 goles",
+    "prob": 0.8895,
+    "momio_justo": 1.12,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "aguante": 0.8369,
+    "cajas": [
+     [
+      "Resultado",
+      "Sevilla o empate",
+      0.7606
+     ],
+     [
+      "Goles",
+      "Sevilla: más de 0.5 goles",
+      0.8027
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.669
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.6853
+     ]
+    ],
+    "nota": "Sevilla llega con ventaja en el modelo",
+    "dep": "futbol",
+    "mercado": "Elche: menos de 2.5 goles",
+    "partido_id": "SP1|Elche|Sevilla|2026-12-11",
+    "local": "Elche",
+    "visitante": "Sevilla"
+   },
+   {
+    "partido": "Genk – Oud-Heverlee Leuven",
+    "liga": "Primera División de Bélgica",
+    "fecha": "2026-12-11",
+    "hora": "13:45",
+    "seleccion": "Genk o empate",
+    "prob": 0.8219,
+    "momio_justo": 1.22,
+    "cuota": null,
+    "grupo": "Doble oportunidad",
+    "aguante": 0.6109,
+    "cajas": [
+     [
+      "Resultado",
+      "Genk o Oud-Heverlee Leuven",
+      0.7827
+     ],
+     [
+      "Goles",
+      "Oud-Heverlee Leuven: menos de 2.5 goles",
+      0.9215
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.6632
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8119
+     ]
+    ],
+    "nota": "Genk parte como claro favorito",
+    "dep": "futbol",
+    "mercado": "Genk o empate",
+    "partido_id": "B1|Genk|Oud-Heverlee Leuven|2026-12-11",
+    "local": "Genk",
+    "visitante": "Oud-Heverlee Leuven"
+   }
+  ],
+  "prob": 0.4374,
+  "momio_justo": 2.29,
+  "fragiles": 0
+ },
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Monmouth @ Coppin State",
+    "liga": "NCAAW",
+    "fecha": "2026-12-11",
+    "hora": "17:00",
+    "seleccion": "Gana Monmouth",
+    "prob": 0.8026,
+    "momio_justo": 1.25,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Monmouth -7.5 (hándicap)",
+      0.7027
+     ],
+     [
+      "Total",
+      "Menos de 131.5",
+      0.6093
+     ],
+     [
+      "Por equipo",
+      "Coppin State: menos de 61.5",
+      0.6424
+     ]
+    ],
+    "nota": "Monmouth, amplio favorito como visitante",
+    "dep": "usa",
+    "mercado": "Gana Monmouth",
+    "partido_id": "ncaaw-20261211-monm-copp",
+    "local": "Coppin State",
+    "visitante": "Monmouth"
+   },
+   {
+    "partido": "UNC Greensboro @ NC State",
+    "liga": "NCAAM",
+    "fecha": "2026-12-11",
+    "hora": "18:00",
+    "seleccion": "Gana NC State",
+    "prob": 0.9198,
+    "momio_justo": 1.09,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "NC State -13.5 (hándicap)",
+      0.6608
+     ],
+     [
+      "Total",
+      "Más de 151.5",
+      0.6193
+     ],
+     [
+      "Por equipo",
+      "NC State: más de 83.5",
+      0.6318
+     ]
+    ],
+    "nota": "UNC Greensboro busca cortar 4 derrotas seguidas",
+    "dep": "usa",
+    "mercado": "Gana NC State",
+    "partido_id": "ncaam-20261211-uncg-ncsu",
+    "local": "NC State",
+    "visitante": "UNC Greensboro"
+   },
+   {
+    "partido": "New York Islanders @ Carolina Hurricanes",
+    "liga": "NHL",
+    "fecha": "2026-12-11",
+    "hora": "18:00",
+    "seleccion": "Carolina Hurricanes +1.5 (hándicap)",
+    "prob": 0.8854,
+    "momio_justo": 1.13,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Carolina Hurricanes",
+      0.7586
+     ],
+     [
+      "Total",
+      "Menos de 6.5",
+      0.5918
+     ]
+    ],
+    "nota": "New York Islanders llega con poco descanso",
+    "dep": "usa",
+    "mercado": "Carolina Hurricanes +1.5 (hándicap)",
+    "partido_id": "nhl-20261211-nyi-car",
+    "local": "Carolina Hurricanes",
+    "visitante": "New York Islanders"
+   },
+   {
+    "partido": "Calgary Flames @ Philadelphia Flyers",
+    "liga": "NHL",
+    "fecha": "2026-12-11",
+    "hora": "18:00",
+    "seleccion": "Philadelphia Flyers +1.5 (hándicap)",
+    "prob": 0.827,
+    "momio_justo": 1.21,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Philadelphia Flyers",
+      0.6266
+     ],
+     [
+      "Hándicap",
+      "Calgary Flames +1.5 (hándicap)",
+      0.6405
+     ],
+     [
+      "Total",
+      "Menos de 6.5",
+      0.6733
+     ]
+    ],
+    "nota": "Calgary Flames llega con poco descanso",
+    "dep": "usa",
+    "mercado": "Philadelphia Flyers +1.5 (hándicap)",
+    "partido_id": "nhl-20261211-cgy-phi",
+    "local": "Philadelphia Flyers",
+    "visitante": "Calgary Flames"
+   }
+  ],
+  "prob": 0.5406,
+  "momio_justo": 1.85
+ }
+}
