@@ -3,6 +3,8 @@
 Para cada equipo con juego por jugar: sus últimos 10 juegos (rival, local o visita, marcador, la línea de hándicap y
 el total del juego desde su lado). La página saca de ahí récord, puntos, hándicap cubierto, más/menos del total y
 rachas en los últimos 5 o 10. Las tendencias por jugador salen de usa/props.json (bitácora de 10 juegos + línea).
+NHL (11-dic-2026): "porteros" con quién fue titular en los últimos 10 juegos de cada equipo y la bitácora de cada
+portero (tiros, atajadas, goles en contra, decisión), de POR_NHL.csv.
 Lee los CSV históricos de pronos-deportes/_datos; no baja nada.
 """
 import csv
@@ -77,7 +79,49 @@ def construir(juegos_dash, ids, datos: Path):
         for abr, ps in logs.items():
             ps.sort(key=lambda x: x["fecha"])
             equipos[f"{lg}|{nom.get(abr, abr)}"] = ps[-N:][::-1]
-    return {"equipos": equipos}
+    porteros = _porteros(quienes.get("NHL", set()), nombres.get("NHL", {}), datos)
+    return {"equipos": equipos, "porteros": porteros["equipos"], "sv_liga": porteros["sv_liga"]}
+
+
+def _porteros(abrs, nom, datos: Path):
+    """Por equipo de la NHL con juego por jugar: titulares de sus últimos 10 juegos (del más reciente al más viejo)
+    y la bitácora de cada portero que usó esta temporada (últimos 10 juegos suyos, del más viejo al más reciente)."""
+    p = datos / "POR_NHL.csv"
+    if not abrs or not p.exists():
+        return {"equipos": {}, "sv_liga": None}
+    with p.open(encoding="utf-8") as fh:
+        filas = [r for r in csv.DictReader(fh) if r.get("stype") == "reg"]
+    if not filas:
+        return {"equipos": {}, "sv_liga": None}
+    temp = max(r["season"] for r in filas)
+    filas = [r for r in filas if r["season"] == temp]
+    sa_l = sum(_f(r["sa"]) or 0 for r in filas); sv_l = sum(_f(r["sv"]) or 0 for r in filas)
+    out = {}
+    for abr in abrs:
+        mias = sorted((r for r in filas if r["team"] == abr), key=lambda r: (r["date"], r["gid"]))
+        if not mias:
+            continue
+        juegos = {}
+        for r in mias:
+            juegos.setdefault(r["gid"], {"fecha": r["date"], "tit": None})
+            if r["gs"] == "1":
+                juegos[r["gid"]]["tit"] = r["pid"]
+        ult = sorted(juegos.values(), key=lambda j: j["fecha"])[-N:][::-1]
+        lista = []
+        for pid in {r["pid"] for r in mias}:
+            rs = [r for r in mias if r["pid"] == pid]
+            log = rs[-N:]
+            lista.append({"pid": pid, "nombre": rs[-1]["name"],
+                          "temp": {"jj": len(rs), "tit": sum(r["gs"] == "1" for r in rs), "sa": sum(int(_f(r["sa"]) or 0) for r in rs),
+                                   "sv": sum(int(_f(r["sv"]) or 0) for r in rs), "ga": sum(int(_f(r["ga"]) or 0) for r in rs),
+                                   "g": sum(r["dec"] == "G" for r in rs), "p": sum(r["dec"] == "P" for r in rs), "ot": sum(r["dec"] == "OT" for r in rs)},
+                          "log": {"f": [r["date"] for r in log], "rival": [nom.get(r["opp"], r["opp"]) for r in log],
+                                  "tit": [r["gs"] == "1" for r in log], "sa": [int(_f(r["sa"]) or 0) for r in log],
+                                  "sv": [int(_f(r["sv"]) or 0) for r in log], "ga": [int(_f(r["ga"]) or 0) for r in log],
+                                  "dec": [r["dec"] for r in log]}})
+        lista.sort(key=lambda x: (-sum(j["tit"] == x["pid"] for j in ult), -x["temp"]["tit"]))
+        out[f"NHL|{nom.get(abr, abr)}"] = {"ult": [{"fecha": j["fecha"], "tit": j["tit"]} for j in ult], "lista": lista}
+    return {"equipos": out, "sv_liga": round(sv_l / sa_l, 4) if sa_l else None}
 
 
 if __name__ == "__main__":

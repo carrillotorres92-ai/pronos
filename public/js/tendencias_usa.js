@@ -1,6 +1,7 @@
 // Tendencias de NBA, NFL, NHL, MLB, LMP, LMB y NCAA (6-dic-2026, plan VIP; reemplaza a la pestaña Props).
 // Equipos (usa/tendencias.json): récord, puntos, hándicap cubierto y más/menos del total en los últimos 5 o 10,
 // rachas vigentes y la línea de hoy. Jugadores (usa/props.json): promedio y veces que superó la línea de hoy.
+// NHL (11-dic-2026): porteros de cada equipo (titular probable, back-to-back, % de atajadas y atajadas recientes).
 import { el, pct, fechaCorta } from './supa.js';
 import { alternarSeleccion, enMiParlay } from './armador.js';
 
@@ -38,7 +39,7 @@ async function cargarTodo() {
     const k = `${m.id}|${m.grupo}|${m.mercado.split(' (')[0]}`;
     textos.set(k, [...(textos.get(k) ?? []), m]);
   }
-  base = { eq: tend.equipos || {}, stats: props.stats || {}, jugadores: (props.jugadores || []).filter((j) => porId.has(j.id)), porId, textos };
+  base = { eq: tend.equipos || {}, por: tend.porteros || {}, svLiga: tend.sv_liga ?? null, stats: props.stats || {}, jugadores: (props.jugadores || []).filter((j) => porId.has(j.id)), porId, textos };
   return base;
 }
 
@@ -162,6 +163,7 @@ function tarjetaJuego(g) {
   tb.append(filaEquipo(g.visitante, g.liga, 'visita'), filaEquipo(g.local, g.liga, 'local'));
   t.append(th, tb); wrap.append(t);
   art.append(cab, wrap);
+  if (g.liga === 'NHL') { const p = bloquePorteros(g); if (p) art.append(p); }
   // total de hoy contra lo que han sumado los dos equipos
   const pv = (base.eq[`${g.liga}|${g.visitante}`] || []).slice(0, n), pl = (base.eq[`${g.liga}|${g.local}`] || []).slice(0, n);
   if (g.total_mercado != null && pv.length && pl.length) {
@@ -170,6 +172,90 @@ function tarjetaJuego(g) {
     art.append(el('p', 'nota', `Sus últimos ${n} juegos promediaron ${r1(tot(pv))} y ${r1(tot(pl))} puntos totales; ${sobre} de ${pv.length + pl.length} pasaron de ${g.total_mercado}, el total de hoy.`));
   }
   return art;
+}
+
+// ---------- porteros (NHL) ----------
+const LINEA_ATAJ = 24.5;  // línea de referencia de atajadas (la más común en las casas)
+const svp = (sv, sa) => (sa ? sv / sa : null);
+const f3 = (x) => (x == null ? '—' : x.toFixed(3).replace(/^0/, ''));
+const ayer = (fecha) => { const d = new Date(`${fecha}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
+
+function barrasAtaj(log, k) {
+  const vs = log.sv.slice(-k), fs = log.f.slice(-k), rv = log.rival.slice(-k), ti = log.tit.slice(-k);
+  const caja = el('div', 'racha racha--mini');
+  const max = Math.max(LINEA_ATAJ * 1.6, ...vs, 1);
+  const bs = el('div', 'racha__barras');
+  bs.style.setProperty('--linea', `${(LINEA_ATAJ / max) * 100}%`);
+  vs.forEach((v, i) => {
+    const b = el('span', v > LINEA_ATAJ ? 'racha__si' : 'racha__no');
+    b.style.height = `${Math.max(6, (v / max) * 100)}%`;
+    if (!ti[i]) b.style.opacity = '.45';
+    b.title = `${fs[i]} vs ${rv[i]}: ${v} atajadas${ti[i] ? '' : ' (entró de relevo)'}`;
+    bs.append(b);
+  });
+  caja.append(bs);
+  caja.setAttribute('role', 'img');
+  caja.setAttribute('aria-label', `Atajadas en sus últimos ${vs.length} juegos: ${vs.join(', ')}; línea de referencia ${LINEA_ATAJ}.`);
+  return caja;
+}
+
+function filaPortero(x, ult, rol) {
+  const tr = el('tr');
+  const th = el('th', 'eq'); th.scope = 'row';
+  const inicios = ult.filter((j) => j.tit === x.pid).length;
+  th.append(el('span', null, x.nombre), el('small', null, `${rol} · inició ${inicios} de los últimos ${ult.length}`));
+  const t = x.temp, l = x.log, k = Math.min(5, l.f.length);
+  const sv5 = svp(l.sv.slice(-k).reduce((a, v) => a + v, 0), l.sa.slice(-k).reduce((a, v) => a + v, 0));
+  const svT = svp(t.sv, t.sa);
+  const tdT = el('td', 'num', f3(svT));
+  if (svT != null && base.svLiga) tdT.classList.add(svT >= base.svLiga ? 'tu-arriba' : 'tu-abajo');
+  const td5 = el('td', 'num', f3(sv5));
+  if (sv5 != null && base.svLiga) td5.classList.add(sv5 >= base.svLiga ? 'tu-arriba' : 'tu-abajo');
+  const nA = Math.min(n, l.sv.length);
+  const sobre = l.sv.slice(-nA).filter((v) => v > LINEA_ATAJ).length;
+  const prom = l.sv.slice(-nA).reduce((a, v) => a + v, 0) / (nA || 1);
+  const tdB = el('td'); tdB.append(barrasAtaj(l, nA));
+  tr.append(th, el('td', 'num', `${t.g}-${t.p}-${t.ot}`), tdT, td5,
+    el('td', 'num', r1(l.ga.slice(-k).reduce((a, v) => a + v, 0) / (k || 1))), tdB,
+    el('td', 'num', nA ? `${r1(prom)} · ${sobre}/${nA}` : '—'));
+  return tr;
+}
+
+function bloquePorteros(g) {
+  const lados = [[g.visitante, 'visita'], [g.local, 'local']].map(([e, r]) => [e, r, base.por[`NHL|${e}`]]).filter((x) => x[2]?.lista?.length);
+  if (!lados.length) return null;
+  const sec = el('div', 'tu-porteros');
+  sec.append(el('h4', null, 'Porteros'));
+  const avisos = [];
+  const wrap = el('div', 'tablewrap');
+  const t = el('table', 'tabla-pos tu-tabla');
+  const th = el('thead'); const hr = el('tr');
+  [['Portero', 'eq'], ['G-P-OT', 'num'], ['% atajadas temporada', 'num'], ['% atajadas últ. 5', 'num'], ['Goles en contra últ. 5', 'num'], [`Atajadas últ. ${n}`, null], [`Prom. · más de ${LINEA_ATAJ}`, 'num']]
+    .forEach(([x, c]) => { const h = el('th', c, x); h.scope = 'col'; hr.append(h); });
+  th.append(hr);
+  const tb = el('tbody');
+  for (const [e, rol, d] of lados) {
+    const [tit, sup] = d.lista;
+    const sep = el('tr', 'tu-porteros__eq'); const c = el('th', null, `${e} (${rol})`); c.colSpan = 7; c.scope = 'colgroup'; sep.append(c); tb.append(sep);
+    tb.append(filaPortero(tit, d.ult, 'Titular probable'));
+    if (sup) tb.append(filaPortero(sup, d.ult, 'Suplente'));
+    const u = d.ult[0];
+    if (u && u.fecha === ayer(g.fecha)) {
+      const quien = d.lista.find((x) => x.pid === u.tit);
+      avisos.push(u.tit === tit.pid && sup
+        ? `${e} jugó ayer con ${tit.nombre}: en back-to-back es común que inicie ${sup.nombre}.`
+        : `${e} jugó ayer${quien ? ` con ${quien.nombre}` : ''}: viene de back-to-back.`);
+    }
+    if (u && tit && u.tit && u.tit !== tit.pid && !(u.fecha === ayer(g.fecha))) {
+      const q = d.lista.find((x) => x.pid === u.tit);
+      if (q) avisos.push(`${e}: su último juego lo inició ${q.nombre}, no ${tit.nombre}.`);
+    }
+  }
+  t.append(th, tb); wrap.append(t);
+  sec.append(wrap);
+  for (const a of avisos) sec.append(el('p', 'tu-aviso', a));
+  sec.append(el('p', 'nota', `Titular probable = quien más inició en los últimos 10 juegos del equipo; confírmalo el día del juego. Verde: arriba del promedio de la liga (${f3(base.svLiga)}). Barras: atajadas por juego contra la línea de referencia ${LINEA_ATAJ}; las tenues son juegos en que entró de relevo.`));
+  return sec;
 }
 
 function pintarRachas(juegos) {
