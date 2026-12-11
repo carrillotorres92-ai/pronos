@@ -38,7 +38,7 @@ LIGAS_PRINCIPALES = {"Liga MX", "LaLiga", "Premier League", "Serie A", "Bundesli
 COPAS_WEB = {"Champions League", "Europa League", "Conference League", "Copa del Rey", "Carabao Cup", "Copa Italia",
              "FA Cup", "Copa de Escocia", "Liga de Naciones UEFA", "Liga de Naciones Concacaf", "Copa Intercontinental",
              "Mundial de Clubes"}
-INFERIORES_WEB = {"2. Bundesliga", "Championship", "League One", "League Two", "Segunda División", "Serie B", "Ligue 2"}
+INFERIORES_WEB = {"2. Bundesliga", "Championship", "League One", "League Two", "Segunda División", "Serie B", "Ligue 2", "Eerste Divisie"}
 
 
 def categoria(liga):
