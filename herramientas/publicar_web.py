@@ -820,6 +820,11 @@ if __name__ == "__main__":
             arch.update(evaluacion_nhl.construir())
         except Exception as ex:
             print(f"(evaluación NHL omitida: {ex})")
+        try:  # hoja Datos del libro evaluador_nhl.xlsx (evaluador_nhl.py)
+            import evaluador_nhl
+            arch.update(evaluador_nhl.construir())
+        except Exception as ex:
+            print(f"(datos del evaluador NHL omitidos: {ex})")
     if "publico/portada.json" in arch:  # 8-dic-2026: video de la portada, uno por semana (ver video_semana.py)
         try:
             import video_semana
