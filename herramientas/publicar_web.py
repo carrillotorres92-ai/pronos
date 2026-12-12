@@ -814,6 +814,12 @@ if __name__ == "__main__":
         if u:
             print(f"NBA/NFL/NHL/MLB/NCAA: {len(u['usa/juegos.json'])} juegos, {len(u['usa/parlays.json']['parlays'])} parlays, "
                   f"{len(u['usa/resultados.json'])} resultados")
+    if a.solo != "futbol":  # 12-dic-2026 (pedido del usuario): evaluación de la NHL para un Excel vinculado (evaluacion_nhl.py)
+        try:
+            import evaluacion_nhl
+            arch.update(evaluacion_nhl.construir())
+        except Exception as ex:
+            print(f"(evaluación NHL omitida: {ex})")
     if "publico/portada.json" in arch:  # 8-dic-2026: video de la portada, uno por semana (ver video_semana.py)
         try:
             import video_semana
