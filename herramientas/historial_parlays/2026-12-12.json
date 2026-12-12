@@ -1,0 +1,354 @@
+{
+ "fecha": "2026-12-12",
+ "futbol": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Málaga – Barcelona",
+    "liga": "LaLiga",
+    "fecha": "2026-12-12",
+    "hora": "11:30",
+    "seleccion": "Gana Barcelona",
+    "prob": 0.8736,
+    "momio_justo": 1.14,
+    "cuota": 1.11,
+    "grupo": "Resultado",
+    "aguante": 0.6024,
+    "cajas": [
+     [
+      "Resultado",
+      "Málaga o Barcelona",
+      0.9176
+     ],
+     [
+      "Goles",
+      "Barcelona: más de 1.5 goles",
+      0.8575
+     ],
+     [
+      "Córners",
+      "Más de 8.5 córners",
+      0.6169
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7249
+     ]
+    ],
+    "nota": "Barcelona visita La Rosaleda sin Pedri, Lamine ni De Jong",
+    "dep": "futbol",
+    "mercado": "Gana Barcelona",
+    "partido_id": "SP1|Malaga|Barcelona|2026-12-12",
+    "local": "Málaga",
+    "visitante": "Barcelona"
+   },
+   {
+    "partido": "Eyupspor – Galatasaray",
+    "liga": "Superliga de Turquía",
+    "fecha": "2026-12-12",
+    "hora": "10:00",
+    "seleccion": "Gana Galatasaray",
+    "prob": 0.848,
+    "momio_justo": 1.18,
+    "cuota": 1.13,
+    "grupo": "Resultado",
+    "aguante": 0.5129,
+    "cajas": [
+     [
+      "Resultado",
+      "Eyupspor o Galatasaray",
+      0.8978
+     ],
+     [
+      "Goles",
+      "Galatasaray: más de 1.5 goles",
+      0.8147
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6234
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7486
+     ]
+    ],
+    "nota": "Galatasaray parte como favorito claro (85%).",
+    "dep": "futbol",
+    "mercado": "Gana Galatasaray",
+    "partido_id": "T1|Eyupspor|Galatasaray|2026-12-12",
+    "local": "Eyupspor",
+    "visitante": "Galatasaray"
+   },
+   {
+    "partido": "Al Nassr – Al Shabab",
+    "liga": "Saudi Pro League",
+    "fecha": "2026-12-12",
+    "hora": "10:00",
+    "seleccion": "Cristiano Ronaldo: 2 o más tiros (si es titular)",
+    "prob": 0.92,
+    "momio_justo": 1.09,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Al Nassr o empate",
+      0.8254
+     ],
+     [
+      "Goles",
+      "Al Nassr: más de 0.5 goles",
+      0.9045
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.6758
+     ],
+     [
+      "Tarjetas",
+      "Más de 3.5 amarillas",
+      0.6279
+     ]
+    ],
+    "nota": "Derbi de Riad con Al Nassr sin Coman ni Íñigo Martínez",
+    "dep": "futbol",
+    "mercado": "Cristiano Ronaldo: 2 o más tiros (si es titular)",
+    "partido_id": "SAU|Al Nassr|Al Shabab|2026-12-12",
+    "local": "Al Nassr",
+    "visitante": "Al Shabab"
+   },
+   {
+    "partido": "Manchester City – Chelsea",
+    "liga": "Premier League",
+    "fecha": "2026-12-12",
+    "hora": "11:30",
+    "seleccion": "Erling Haaland: 2 o más tiros (si es titular)",
+    "prob": 0.8737,
+    "momio_justo": 1.14,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Manchester City o empate",
+      0.8095
+     ],
+     [
+      "Goles",
+      "Manchester City: más de 0.5 goles",
+      0.8906
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.6669
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7631
+     ]
+    ],
+    "nota": "City recibe a Chelsea; Kovacic y João Pedro, fuera",
+    "dep": "futbol",
+    "mercado": "Erling Haaland: 2 o más tiros (si es titular)",
+    "partido_id": "E0|Man City|Chelsea|2026-12-12",
+    "local": "Manchester City",
+    "visitante": "Chelsea"
+   },
+   {
+    "partido": "Betis – Racing de Santander",
+    "liga": "LaLiga",
+    "fecha": "2026-12-12",
+    "hora": "14:00",
+    "seleccion": "Betis: más de 0.5 goles",
+    "prob": 0.9298,
+    "momio_justo": 1.08,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "aguante": 0.8657,
+    "cajas": [
+     [
+      "Resultado",
+      "Betis o empate",
+      0.8508
+     ],
+     [
+      "Goles",
+      "Betis: más de 1.5 goles",
+      0.739
+     ],
+     [
+      "Córners",
+      "Más de 8.5 córners",
+      0.6837
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.6982
+     ]
+    ],
+    "nota": "Betis recibe al Racing con cinco bajas",
+    "dep": "futbol",
+    "mercado": "Betis: más de 0.5 goles",
+    "partido_id": "SP1|Betis|Santander|2026-12-12",
+    "local": "Betis",
+    "visitante": "Racing de Santander"
+   }
+  ],
+  "prob": 0.5537,
+  "momio_justo": 1.81,
+  "fragiles": 0
+ },
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Arizona State @ Washington State",
+    "liga": "NCAAW",
+    "fecha": "2026-12-12",
+    "hora": "17:30",
+    "seleccion": "Gana Arizona State",
+    "prob": 0.8684,
+    "momio_justo": 1.15,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Arizona State -11.5 (hándicap)",
+      0.6945
+     ],
+     [
+      "Total",
+      "Menos de 129.5",
+      0.6118
+     ],
+     [
+      "Por equipo",
+      "Washington State: menos de 58.5",
+      0.6393
+     ]
+    ],
+    "nota": "Arizona State va por su 12.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "Gana Arizona State",
+    "partido_id": "ncaaw-20261212-asu-wsu",
+    "local": "Washington State",
+    "visitante": "Arizona State"
+   },
+   {
+    "partido": "Idaho @ Wyoming",
+    "liga": "NCAAW",
+    "fecha": "2026-12-12",
+    "hora": "14:00",
+    "seleccion": "Gana Idaho",
+    "prob": 0.8219,
+    "momio_justo": 1.22,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Idaho -8.5 (hándicap)",
+      0.7027
+     ],
+     [
+      "Total",
+      "Menos de 130.5",
+      0.613
+     ],
+     [
+      "Por equipo",
+      "Wyoming: menos de 60.5",
+      0.6451
+     ]
+    ],
+    "nota": "Idaho va por su 7.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "Gana Idaho",
+    "partido_id": "ncaaw-20261212-idho-wyo",
+    "local": "Wyoming",
+    "visitante": "Idaho"
+   },
+   {
+    "partido": "Florida Panthers @ Detroit Red Wings",
+    "liga": "NHL",
+    "fecha": "2026-12-12",
+    "hora": "18:00",
+    "seleccion": "Florida Panthers +1.5 (hándicap)",
+    "prob": 0.8214,
+    "momio_justo": 1.22,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Florida Panthers",
+      0.638
+     ],
+     [
+      "Hándicap",
+      "Detroit Red Wings +1.5 (hándicap)",
+      0.6419
+     ],
+     [
+      "Total",
+      "Menos de 6.5",
+      0.6488
+     ]
+    ],
+    "nota": "Detroit Red Wings llega con poco descanso",
+    "dep": "usa",
+    "mercado": "Florida Panthers +1.5 (hándicap)",
+    "partido_id": "nhl-20261212-fla-det",
+    "local": "Detroit Red Wings",
+    "visitante": "Florida Panthers"
+   },
+   {
+    "partido": "Vancouver Canucks @ Los Angeles Kings",
+    "liga": "NHL",
+    "fecha": "2026-12-12",
+    "hora": "21:00",
+    "seleccion": "Los Angeles Kings +1.5 (hándicap)",
+    "prob": 0.8052,
+    "momio_justo": 1.24,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Los Angeles Kings",
+      0.6847
+     ],
+     [
+      "Hándicap",
+      "Vancouver Canucks +1.5 (hándicap)",
+      0.6397
+     ],
+     [
+      "Total",
+      "Más de 5.5",
+      0.6258
+     ]
+    ],
+    "nota": "Los Angeles Kings llega con poco descanso",
+    "dep": "usa",
+    "mercado": "Los Angeles Kings +1.5 (hándicap)",
+    "partido_id": "nhl-20261212-van-lak",
+    "local": "Los Angeles Kings",
+    "visitante": "Vancouver Canucks"
+   }
+  ],
+  "prob": 0.4721,
+  "momio_justo": 2.12
+ }
+}
