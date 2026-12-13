@@ -825,6 +825,11 @@ if __name__ == "__main__":
             arch.update(evaluador_nhl.construir())
         except Exception as ex:
             print(f"(datos del evaluador NHL omitidos: {ex})")
+    try:  # 13-dic-2026 (pedido del usuario): tabla del libro mejores_pronosticos.xlsx, vinculado con Power Query (mejores_excel.py)
+        import mejores_excel
+        arch.update(mejores_excel.construir())
+    except Exception as ex:
+        print(f"(mejores pronósticos para Excel omitidos: {ex})")
     if "publico/portada.json" in arch:  # 8-dic-2026: video de la portada, uno por semana (ver video_semana.py)
         try:
             import video_semana
