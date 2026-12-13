@@ -45,9 +45,8 @@ def recorta(cab, lineas, pie, maximo=270):
         lineas.pop()
 
 
-def americano(p):
-    d = 1 / p
-    return f"+{round((d - 1) * 100)}" if d >= 2 else f"{round(-100 / (d - 1))}"
+def americano(p):  # 13-dic-2026 (pedido del usuario): momio justo en decimal; conserva el nombre
+    return f"{1 / p:.2f}"
 
 
 def fecha_larga(d):

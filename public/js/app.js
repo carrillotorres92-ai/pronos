@@ -1,4 +1,4 @@
-import { DEMO, usuario, suscripcion, cargar, salir, el, pct, fechaCorta, americano, justo, lineaMomios } from './supa.js';
+import { DEMO, usuario, suscripcion, cargar, salir, el, pct, fechaCorta, momio, justo, lineaMomios } from './supa.js';
 import { dibujarParlaysImagen } from './parlays_img.js';
 import { proteger } from './proteger.js';
 import { categoria, opcionesTipo, ligasDeTipo, enTipo, todasTxt, deEnlaceViejo } from './categorias.js';
@@ -193,7 +193,7 @@ async function ficha(x) {
 }
 
 /** Mercados de un partido, agrupados. Los usan la ficha de Partidos y Análisis.
- * 27-nov-2026 (a pedido del usuario): además de la probabilidad, el momio justo (americano) y, en fútbol, los momios
+ * 27-nov-2026 (a pedido del usuario): además de la probabilidad, el momio justo (decimal desde el 13-dic-2026) y, en fútbol, los momios
  * de Caliente y Playdoit como referencia, cuando la casa ofrece ese mercado. */
 async function mercadosEn(sc, id, fuente) {
   const ms = (await datos(fuente)).filter((m) => m.id === id);
@@ -212,15 +212,15 @@ async function mercadosEn(sc, id, fuente) {
     for (const m of filas) {
       const tr = el('tr'); const th = el('th', null, m.mercado); th.scope = 'row';
       tr.append(th, el('td', 'num', pct(m.prob)), el('td', 'num momio', justo(m.prob)));
-      if (casas) tr.append(el('td', 'num momio', m.caliente ? americano(m.caliente) : '—'), el('td', 'num momio', m.playdoit ? americano(m.playdoit) : '—'));
+      if (casas) tr.append(el('td', 'num momio', m.caliente ? momio(m.caliente) : '—'), el('td', 'num momio', m.playdoit ? momio(m.playdoit) : '—'));
       tb.append(tr);
     }
     t.append(tb); box.append(t); sc.append(box);
   }
   if (ms.length) {
     sc.append(el('p', 'nota momios__nota', casas
-      ? 'Momios americanos. «Justo» es el que corresponde a la probabilidad; Caliente y Playdoit son de referencia, tomados en la última actualización, y pueden haber cambiado. «—»: la casa no lo ofrece. Son probabilidades, no consejo de apuesta.'
-      : 'Momios americanos. «Justo» es el que corresponde a la probabilidad. Son probabilidades, no consejo de apuesta.'));
+      ? 'Momios decimales. «Justo» es el que corresponde a la probabilidad; Caliente y Playdoit son de referencia, tomados en la última actualización, y pueden haber cambiado. «—»: la casa no lo ofrece. Son probabilidades, no consejo de apuesta.'
+      : 'Momios decimales. «Justo» es el que corresponde a la probabilidad. Son probabilidades, no consejo de apuesta.'));
   }
   return ms.length;
 }

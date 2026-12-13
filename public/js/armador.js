@@ -2,7 +2,7 @@
 // Elige partido y mercado, ve la probabilidad, el momio justo y el de las casas (si lo hay), escribe cuánto quiere
 // apostar y ve el pago y la ganancia posibles. El boleto se guarda en este navegador (por cuenta) y se descarga
 // como imagen con el mismo diseño que los parlays del día.
-import { el, pct, fechaCorta, americano } from './supa.js';
+import { el, pct, fechaCorta, momio } from './supa.js';
 import { descargarParlayImagen } from './parlays_img.js';
 import { CATEGORIAS, categoria } from './categorias.js';
 
@@ -16,7 +16,6 @@ const DIAS = 7;
 const RIESGOS = [[0.40, 'bajo', 'Riesgo bajo'], [0.15, 'medio', 'Riesgo medio'], [0, 'alto', 'Riesgo alto']];
 const riesgoDe = (p) => RIESGOS.find(([lo]) => p >= lo);
 const dinero = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 2 });
-const decimal = (d) => (d ? d.toFixed(2) : '—');
 const inicio = (fecha, hora) => new Date(`${fecha}T${hora || '23:59'}:00-06:00`).getTime();
 
 let ctx = null; // { datos, plan, email }
@@ -158,7 +157,7 @@ function pintarMercados(c, lista) {
       const tr = el('tr');
       const td = el('td', 'rec'); td.append(el('span', null, m.mercado));
       if (m.titular != null) td.append(el('small', null, `Titular ${pct(m.titular)}`));
-      tr.append(td, el('td', 'num fuerte', pct(m.prob)), el('td', 'num momio', americano(1 / m.prob)));
+      tr.append(td, el('td', 'num fuerte', pct(m.prob)), el('td', 'num momio', momio(1 / m.prob)));
       if (casas) tr.append(el('td', 'num momio', casaTexto(m)));
       const sel = { dep: x.dep, partido_id: x.id, liga: x.liga, fecha: x.fecha, hora: x.hora, partido: x.nombre, ...m };
       const dentro = enBoleto.has(claveSel(sel));
@@ -174,11 +173,11 @@ function pintarMercados(c, lista) {
   lista.replaceChildren(...out);
 }
 
-/** Momio de las casas en americano: Caliente o Playdoit si están; si no, el de mercado. */
+/** Momio de las casas (decimal): Caliente o Playdoit si están; si no, el de mercado. */
 function casaTexto(m) {
-  const v = [m.caliente && `Caliente ${americano(m.caliente)}`, m.playdoit && `Playdoit ${americano(m.playdoit)}`].filter(Boolean);
+  const v = [m.caliente && `Caliente ${momio(m.caliente)}`, m.playdoit && `Playdoit ${momio(m.playdoit)}`].filter(Boolean);
   if (v.length) return v.join(' · ');
-  return m.cuota ? americano(m.cuota) : '—';
+  return m.cuota ? momio(m.cuota) : '—';
 }
 
 function agregar(s) {
@@ -225,7 +224,7 @@ function pintarBoleto() {
     const li = el('li');
     const txt = el('div');
     txt.append(el('b', null, s.mercado), el('small', null, `${s.partido} · ${nombreLiga(s.liga)} · ${fechaCorta(s.fecha)}${s.hora ? ` ${s.hora}` : ''}`),
-      el('small', 'armar__momios', [`Modelo ${pct(s.prob)}`, `Justo ${americano(1 / s.prob)}`, (s.cuota || s.caliente || s.playdoit) && `Casas ${casaTexto(s)}`].filter(Boolean).join(' · ')));
+      el('small', 'armar__momios', [`Modelo ${pct(s.prob)}`, `Justo ${momio(1 / s.prob)}`, (s.cuota || s.caliente || s.playdoit) && `Casas ${casaTexto(s)}`].filter(Boolean).join(' · ')));
     if (inicio(s.fecha, s.hora) <= ahora) txt.append(el('small', 'armar__aviso', 'Este partido ya empezó: quítalo para calcular bien.'));
     const b = el('button', 'armar__quitar', '×'); b.type = 'button'; b.setAttribute('aria-label', `Quitar ${s.mercado}`);
     b.addEventListener('click', () => quitar(claveSel(s)));
@@ -237,7 +236,7 @@ function pintarBoleto() {
   const dl = el('dl', 'armar__totales');
   const par = (dt, dd, cls) => { const d = el('div'); d.append(el('dt', null, dt), el('dd', cls, dd)); dl.append(d); };
   par(`Probabilidad de acertar las ${r.sels.length}`, pct(r.prob));
-  par('Momio justo del parlay', `${americano(1 / r.prob)} (${decimal(1 / r.prob)})`);
+  par('Momio justo del parlay', momio(1 / r.prob));
   par('Nivel de riesgo', nombre, `armar__riesgo armar__riesgo--${nivel}`);
   out.push(dl);
 
@@ -274,7 +273,7 @@ function pintarGanancias(caja) {
   const tb = el('tbody');
   for (const [n, d] of r.filas) {
     const tr = el('tr'); const h = el('th', null, n); h.scope = 'row';
-    tr.append(h, el('td', 'num momio', `${americano(d)} (${decimal(d)})`), el('td', 'num', dinero.format(r.apuesta * d)), el('td', 'num fuerte', dinero.format(r.apuesta * (d - 1))));
+    tr.append(h, el('td', 'num momio', momio(d)), el('td', 'num', dinero.format(r.apuesta * d)), el('td', 'num fuerte', dinero.format(r.apuesta * (d - 1))));
     tb.append(tr);
   }
   t.append(th, tb);
@@ -290,12 +289,12 @@ async function descargar(boton) {
     archivo: `pixelpicks-mi-parlay-${new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '')}.png`,
     selecciones: r.sels.map((s) => ({
       partido: s.partido, liga: s.liga, fecha: s.fecha, hora: `${fechaCorta(s.fecha)}${s.hora ? ` ${s.hora}` : ''}`, seleccion: s.mercado, prob: s.prob, cajas: [],
-      momios: [`Justo ${americano(1 / s.prob)}`, (s.cuota || s.caliente || s.playdoit) && `Casas ${casaTexto(s)}`].filter(Boolean).join(' · '),
+      momios: [`Justo ${momio(1 / s.prob)}`, (s.cuota || s.caliente || s.playdoit) && `Casas ${casaTexto(s)}`].filter(Boolean).join(' · '),
     })),
     calculo: {
-      justo: `${americano(1 / r.prob)} (${decimal(1 / r.prob)})`,
+      justo: momio(1 / r.prob),
       apuesta: dinero.format(r.apuesta),
-      filas: r.filas.map(([n, d]) => [n, `${americano(d)} · paga ${dinero.format(r.apuesta * d)}`, dinero.format(r.apuesta * (d - 1))]),
+      filas: r.filas.map(([n, d]) => [n, `${momio(d)} · paga ${dinero.format(r.apuesta * d)}`, dinero.format(r.apuesta * (d - 1))]),
     },
   }, nombreLiga, boton);
 }

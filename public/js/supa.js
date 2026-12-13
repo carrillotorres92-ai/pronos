@@ -111,12 +111,12 @@ export async function pruebaDemo() {
 }
 
 export const pct = (p) => `${Math.round(p * 100)}%`;
-/** 27-nov-2026: momio americano a partir del decimal; el «justo» sale de la probabilidad (1 / p). */
-export const americano = (d) => (!d || d <= 1) ? '—' : d >= 2 ? `+${Math.round((d - 1) * 100)}` : `${Math.round(-100 / (d - 1))}`;
-export const justo = (p) => (p > 0 && p < 1 ? americano(1 / p) : '—');
-/** «Justo −233 · Caliente −210 · Playdoit −200», solo con las casas que lo ofrecen. */
+/** 13-dic-2026 (pedido del usuario): momio decimal (antes americano); el «justo» sale de la probabilidad (1 / p). */
+export const momio = (d) => (!d || d <= 1) ? '—' : d.toFixed(2);
+export const justo = (p) => (p > 0 && p < 1 ? momio(1 / p) : '—');
+/** «Justo 1.43 · Caliente 1.48 · Playdoit 1.50», solo con las casas que lo ofrecen. */
 export function lineaMomios(prob, caliente, playdoit) {
-  return [`Justo ${justo(prob)}`, caliente && `Caliente ${americano(caliente)}`, playdoit && `Playdoit ${americano(playdoit)}`].filter(Boolean).join(' · ');
+  return [`Justo ${justo(prob)}`, caliente && `Caliente ${momio(caliente)}`, playdoit && `Playdoit ${momio(playdoit)}`].filter(Boolean).join(' · ');
 }
 export const fechaCorta = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' });
 export function el(tag, cls, texto) { const e = document.createElement(tag); if (cls) e.className = cls; if (texto != null) e.textContent = texto; return e; }

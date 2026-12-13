@@ -26,7 +26,7 @@ export function dibujarParlays(caja, parlays, nombreLiga = (l) => l) {
     c.append(s, el('p', 'cart__plate', p.nombre), ol);
     caja.append(c);
   }
-  const n = el('p', 'nota', 'Momios americanos. El momio justo es lo mínimo que debería pagar la casa para que la apuesta valga lo que arriesga; los de Caliente y Playdoit son de referencia y pueden haber cambiado. Son probabilidades, no consejo de apuesta.');
+  const n = el('p', 'nota', 'Momios decimales. El momio justo es lo mínimo que debería pagar la casa para que la apuesta valga lo que arriesga; los de Caliente y Playdoit son de referencia y pueden haber cambiado. Son probabilidades, no consejo de apuesta.');
   n.style.gridColumn = '1 / -1';
   caja.append(n);
 }
