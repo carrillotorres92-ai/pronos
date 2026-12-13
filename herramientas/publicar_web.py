@@ -744,7 +744,11 @@ def escribir_demo(archivos):
         if ruta.startswith("privado/"):
             ruta = "web/prueba-parlays.json"  # en local la prueba lee esta copia
         carpeta = ruta.split("/")[0]
-        destino = (DEMO / carpeta if carpeta in ("usa", "inferiores") else DEMO) / Path(ruta).name
+        partes = ruta.split("/")
+        if partes[0] == "publico" and len(partes) > 2:  # 13-dic-2026: publico/<sub>/x.json conserva su carpeta
+            destino = DEMO.joinpath(*partes[1:])       # (antes pisaba datos-demo/parlays.json con la evaluación NHL)
+        else:
+            destino = (DEMO / carpeta if carpeta in ("usa", "inferiores") else DEMO) / Path(ruta).name
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"  {destino.name:24} {destino.stat().st_size:>9,} bytes")

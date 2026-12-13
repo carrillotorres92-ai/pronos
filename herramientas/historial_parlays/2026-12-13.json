@@ -1,0 +1,354 @@
+{
+ "fecha": "2026-12-13",
+ "futbol": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Real Madrid – Osasuna",
+    "liga": "LaLiga",
+    "fecha": "2026-12-13",
+    "hora": "14:00",
+    "seleccion": "Kylian Mbappé: 3 o más tiros (si es titular)",
+    "prob": 0.8851,
+    "momio_justo": 1.13,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Gana Real Madrid",
+      0.8625
+     ],
+     [
+      "Goles",
+      "Real Madrid: más de 1.5 goles",
+      0.8322
+     ],
+     [
+      "Córners",
+      "Más de 8.5 córners",
+      0.6138
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7048
+     ]
+    ],
+    "nota": "Real Madrid recibe a Osasuna sin Tchouaméni",
+    "dep": "futbol",
+    "mercado": "Kylian Mbappé: 3 o más tiros (si es titular)",
+    "partido_id": "SP1|Real Madrid|Osasuna|2026-12-13",
+    "local": "Real Madrid",
+    "visitante": "Osasuna"
+   },
+   {
+    "partido": "Fenerbahce – Trabzonspor",
+    "liga": "Superliga de Turquía",
+    "fecha": "2026-12-13",
+    "hora": "10:00",
+    "seleccion": "Mason Greenwood: 3 o más tiros (si es titular)",
+    "prob": 0.825,
+    "momio_justo": 1.21,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Fenerbahce o empate",
+      0.763
+     ],
+     [
+      "Goles",
+      "Fenerbahce: más de 0.5 goles",
+      0.8705
+     ],
+     [
+      "Córners",
+      "Más de 8.5 córners",
+      0.6204
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7206
+     ]
+    ],
+    "nota": "Fenerbahçe recibe a Trabzonspor sin Lukaku ni Asensio",
+    "dep": "futbol",
+    "mercado": "Mason Greenwood: 3 o más tiros (si es titular)",
+    "partido_id": "T1|Fenerbahce|Trabzonspor|2026-12-13",
+    "local": "Fenerbahce",
+    "visitante": "Trabzonspor"
+   },
+   {
+    "partido": "Bodo/Glimt – Sarpsborg 08",
+    "liga": "Eliteserien",
+    "fecha": "2026-12-13",
+    "hora": "10:00",
+    "seleccion": "Gana Bodo/Glimt",
+    "prob": 0.8831,
+    "momio_justo": 1.13,
+    "cuota": 1.08,
+    "grupo": "Resultado",
+    "aguante": 0.6235,
+    "cajas": [
+     [
+      "Resultado",
+      "Bodo/Glimt o Sarpsborg 08",
+      0.9262
+     ],
+     [
+      "Goles",
+      "Bodo/Glimt: más de 1.5 goles",
+      0.8832
+     ],
+     [
+      "Córners",
+      "Más de 9.5 córners",
+      0.6093
+     ],
+     [
+      "Tarjetas",
+      "Menos de 4.5 amarillas",
+      0.8126
+     ]
+    ],
+    "nota": "Bodo/Glimt parte como favorito claro (88%).",
+    "dep": "futbol",
+    "mercado": "Gana Bodo/Glimt",
+    "partido_id": "NOR|Bodo/Glimt|Sarpsborg 08|2026-12-13",
+    "local": "Bodo/Glimt",
+    "visitante": "Sarpsborg 08"
+   },
+   {
+    "partido": "AEK – Volos NFC",
+    "liga": "Superliga de Grecia",
+    "fecha": "2026-12-13",
+    "hora": "11:00",
+    "seleccion": "Gana AEK",
+    "prob": 0.8593,
+    "momio_justo": 1.16,
+    "cuota": 1.11,
+    "grupo": "Resultado",
+    "aguante": 0.5592,
+    "cajas": [
+     [
+      "Resultado",
+      "AEK o Volos NFC",
+      0.9011
+     ],
+     [
+      "Goles",
+      "AEK: más de 1.5 goles",
+      0.8031
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6982
+     ],
+     [
+      "Tarjetas",
+      "Menos de 6.5 amarillas",
+      0.7119
+     ]
+    ],
+    "nota": "AEK parte como favorito claro (86%).",
+    "dep": "futbol",
+    "mercado": "Gana AEK",
+    "partido_id": "G1|AEK|Volos NFC|2026-12-13",
+    "local": "AEK",
+    "visitante": "Volos NFC"
+   },
+   {
+    "partido": "Porto – Estrela",
+    "liga": "Primeira Liga",
+    "fecha": "2026-12-13",
+    "hora": "14:30",
+    "seleccion": "Estrela: menos de 1.5 goles",
+    "prob": 0.8721,
+    "momio_justo": 1.15,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "aguante": 0.6689,
+    "cajas": [
+     [
+      "Resultado",
+      "Gana Porto",
+      0.843
+     ],
+     [
+      "Goles",
+      "Porto: más de 1.5 goles",
+      0.763
+     ],
+     [
+      "Córners",
+      "Más de 8.5 córners",
+      0.6074
+     ],
+     [
+      "Tarjetas",
+      "Menos de 6.5 amarillas",
+      0.7762
+     ]
+    ],
+    "nota": "Porto vuelve a casa tras el empate en Azores",
+    "dep": "futbol",
+    "mercado": "Estrela: menos de 1.5 goles",
+    "partido_id": "P1|Porto|Estrela|2026-12-13",
+    "local": "Porto",
+    "visitante": "Estrela"
+   }
+  ],
+  "prob": 0.4832,
+  "momio_justo": 2.07,
+  "fragiles": 0
+ },
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Loyola Marymount @ Long Beach State",
+    "liga": "NCAAW",
+    "fecha": "2026-12-13",
+    "hora": "16:00",
+    "seleccion": "Gana Loyola Marymount",
+    "prob": 0.8821,
+    "momio_justo": 1.13,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Loyola Marymount -12.5 (hándicap)",
+      0.6927
+     ],
+     [
+      "Total",
+      "Más de 129.5",
+      0.6174
+     ],
+     [
+      "Por equipo",
+      "Loyola Marymount: más de 71.5",
+      0.6425
+     ]
+    ],
+    "nota": "Long Beach State busca cortar 8 derrotas seguidas",
+    "dep": "usa",
+    "mercado": "Gana Loyola Marymount",
+    "partido_id": "ncaaw-20261213-lmu-lbsu",
+    "local": "Long Beach State",
+    "visitante": "Loyola Marymount"
+   },
+   {
+    "partido": "Chicago Bears @ Miami Dolphins",
+    "liga": "NFL",
+    "fecha": "2026-12-13",
+    "hora": "12:00",
+    "seleccion": "Gana Chicago Bears",
+    "prob": 0.9129,
+    "momio_justo": 1.1,
+    "cuota": 1.05,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Chicago Bears -12.5 (hándicap)",
+      0.6187
+     ],
+     [
+      "Total",
+      "Menos de 43.5",
+      0.5971
+     ],
+     [
+      "Por equipo",
+      "Miami Dolphins: menos de 15.5",
+      0.6496
+     ]
+    ],
+    "nota": "Miami Dolphins ya no se juega nada",
+    "dep": "usa",
+    "mercado": "Gana Chicago Bears",
+    "partido_id": "nfl-20261213-chi-mia",
+    "local": "Miami Dolphins",
+    "visitante": "Chicago Bears"
+   },
+   {
+    "partido": "Boston Bruins @ Carolina Hurricanes",
+    "liga": "NHL",
+    "fecha": "2026-12-13",
+    "hora": "12:00",
+    "seleccion": "Carolina Hurricanes +1.5 (hándicap)",
+    "prob": 0.8565,
+    "momio_justo": 1.17,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Carolina Hurricanes",
+      0.7629
+     ],
+     [
+      "Hándicap",
+      "Boston Bruins +1.5 (hándicap)",
+      0.564
+     ],
+     [
+      "Total",
+      "Más de 5.5",
+      0.6227
+     ]
+    ],
+    "nota": "Boston Bruins llega con poco descanso",
+    "dep": "usa",
+    "mercado": "Carolina Hurricanes +1.5 (hándicap)",
+    "partido_id": "nhl-20261213-bos-car",
+    "local": "Carolina Hurricanes",
+    "visitante": "Boston Bruins"
+   },
+   {
+    "partido": "Columbus Blue Jackets @ New York Rangers",
+    "liga": "NHL",
+    "fecha": "2026-12-13",
+    "hora": "17:00",
+    "seleccion": "New York Rangers +1.5 (hándicap)",
+    "prob": 0.7841,
+    "momio_justo": 1.28,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana New York Rangers",
+      0.5616
+     ],
+     [
+      "Hándicap",
+      "Columbus Blue Jackets +1.5 (hándicap)",
+      0.6901
+     ],
+     [
+      "Total",
+      "Menos de 6.5",
+      0.6498
+     ]
+    ],
+    "nota": "Columbus Blue Jackets llega con poco descanso",
+    "dep": "usa",
+    "mercado": "New York Rangers +1.5 (hándicap)",
+    "partido_id": "nhl-20261213-cbj-nyr",
+    "local": "New York Rangers",
+    "visitante": "Columbus Blue Jackets"
+   }
+  ],
+  "prob": 0.5408,
+  "momio_justo": 1.85
+ }
+}

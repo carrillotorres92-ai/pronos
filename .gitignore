@@ -12,3 +12,8 @@ __pycache__/
 
 # videos de prueba (MP4 grandes, se regeneran con videos_cortos)
 herramientas/videos_prueba/
+
+# copias locales de las tablas para Excel (momios de terceros, rutas no anunciadas)
+public/datos-demo/evaluacion_nhl/
+public/datos-demo/evaluador_nhl_*/
+public/datos-demo/mejores_*/
