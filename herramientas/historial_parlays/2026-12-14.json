@@ -1,0 +1,321 @@
+{
+ "fecha": "2026-12-14",
+ "futbol": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Gaziantep – Besiktas",
+    "liga": "Superliga de Turquía",
+    "fecha": "2026-12-14",
+    "hora": "11:00",
+    "seleccion": "Besiktas o empate",
+    "prob": 0.8428,
+    "momio_justo": 1.19,
+    "cuota": null,
+    "grupo": "Doble oportunidad",
+    "aguante": 0.6066,
+    "cajas": [
+     [
+      "Resultado",
+      "Gana Besiktas",
+      0.6445
+     ],
+     [
+      "Goles",
+      "Besiktas: más de 0.5 goles",
+      0.8972
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6281
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7011
+     ]
+    ],
+    "nota": "Beşiktaş visita Gaziantep sin Trossard",
+    "dep": "futbol",
+    "mercado": "Besiktas o empate",
+    "partido_id": "T1|Gaziantep|Besiktas|2026-12-14",
+    "local": "Gaziantep",
+    "visitante": "Besiktas"
+   },
+   {
+    "partido": "Juventus – Monza",
+    "liga": "Serie A",
+    "fecha": "2026-12-14",
+    "hora": "13:45",
+    "seleccion": "Juventus o empate",
+    "prob": 0.8762,
+    "momio_justo": 1.14,
+    "cuota": null,
+    "grupo": "Doble oportunidad",
+    "aguante": 0.6603,
+    "cajas": [
+     [
+      "Resultado",
+      "Gana Juventus",
+      0.6833
+     ],
+     [
+      "Goles",
+      "Juventus: más de 0.5 goles",
+      0.8811
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6434
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.8445
+     ]
+    ],
+    "nota": "Juventus recibe al Monza con cuatro titulares fuera",
+    "dep": "futbol",
+    "mercado": "Juventus o empate",
+    "partido_id": "I1|Juventus|Monza|2026-12-14",
+    "local": "Juventus",
+    "visitante": "Monza"
+   },
+   {
+    "partido": "Hull – Tottenham",
+    "liga": "Premier League",
+    "fecha": "2026-12-14",
+    "hora": "14:00",
+    "seleccion": "Tottenham +1.5 (hándicap asiático)",
+    "prob": 0.9086,
+    "momio_justo": 1.1,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "aguante": 0.7852,
+    "cajas": [
+     [
+      "Resultado",
+      "Tottenham o empate",
+      0.7985
+     ],
+     [
+      "Goles",
+      "Hull: menos de 2.5 goles",
+      0.9068
+     ],
+     [
+      "Córners",
+      "Menos de 11.5 córners",
+      0.6443
+     ],
+     [
+      "Tarjetas",
+      "Menos de 5.5 amarillas",
+      0.7795
+     ]
+    ],
+    "nota": "Tottenham recupera a Tel y Udogie para visitar al Hull",
+    "dep": "futbol",
+    "mercado": "Tottenham +1.5 (hándicap asiático)",
+    "partido_id": "E0|Hull|Tottenham|2026-12-14",
+    "local": "Hull",
+    "visitante": "Tottenham"
+   },
+   {
+    "partido": "Benfica – Sporting de Braga",
+    "liga": "Primeira Liga",
+    "fecha": "2026-12-14",
+    "hora": "14:15",
+    "seleccion": "Benfica: más de 0.5 goles",
+    "prob": 0.8962,
+    "momio_justo": 1.12,
+    "cuota": null,
+    "grupo": "Goles por equipo",
+    "aguante": 0.8159,
+    "cajas": [
+     [
+      "Resultado",
+      "Benfica o empate",
+      0.8606
+     ],
+     [
+      "Goles",
+      "Sporting de Braga: menos de 2.5 goles",
+      0.9241
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.6527
+     ],
+     [
+      "Tarjetas",
+      "Más de 4.5 amarillas",
+      0.5828
+     ]
+    ],
+    "nota": "Benfica recibe al Braga sin Tomás Araújo ni Durán",
+    "dep": "futbol",
+    "mercado": "Benfica: más de 0.5 goles",
+    "partido_id": "P1|Benfica|Sp Braga|2026-12-14",
+    "local": "Benfica",
+    "visitante": "Sporting de Braga"
+   },
+   {
+    "partido": "Kifisia – OFI Crete",
+    "liga": "Superliga de Grecia",
+    "fecha": "2026-12-14",
+    "hora": "11:00",
+    "seleccion": "Jorge Pombo: 2 o más tiros (si es titular)",
+    "prob": 0.7875,
+    "momio_justo": 1.27,
+    "cuota": null,
+    "grupo": "Jugadores",
+    "cajas": [
+     [
+      "Resultado",
+      "Kifisia o empate",
+      0.7018
+     ],
+     [
+      "Goles",
+      "OFI Crete: menos de 2.5 goles",
+      0.9004
+     ],
+     [
+      "Córners",
+      "Menos de 10.5 córners",
+      0.7012
+     ],
+     [
+      "Tarjetas",
+      "Menos de 6.5 amarillas",
+      0.7167
+     ]
+    ],
+    "nota": "Kifisia recibe a un OFI que viene de Europa",
+    "dep": "futbol",
+    "mercado": "Jorge Pombo: 2 o más tiros (si es titular)",
+    "partido_id": "G1|Kifisia|OFI Crete|2026-12-14",
+    "local": "Kifisia",
+    "visitante": "OFI Crete"
+   }
+  ],
+  "prob": 0.4735,
+  "momio_justo": 2.11,
+  "fragiles": 0
+ },
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "North Texas @ Oklahoma State",
+    "liga": "NCAAW",
+    "fecha": "2026-12-14",
+    "hora": "18:30",
+    "seleccion": "Gana Oklahoma State",
+    "prob": 0.8862,
+    "momio_justo": 1.13,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Oklahoma State -12.5 (hándicap)",
+      0.7008
+     ],
+     [
+      "Total",
+      "Más de 139.5",
+      0.611
+     ],
+     [
+      "Por equipo",
+      "Oklahoma State: más de 76.5",
+      0.6418
+     ]
+    ],
+    "nota": "Oklahoma State, amplio favorito en casa",
+    "dep": "usa",
+    "mercado": "Gana Oklahoma State",
+    "partido_id": "ncaaw-20261214-unt-okst",
+    "local": "Oklahoma State",
+    "visitante": "North Texas"
+   },
+   {
+    "partido": "Stetson @ Abilene Christian",
+    "liga": "NCAAW",
+    "fecha": "2026-12-14",
+    "hora": "18:00",
+    "seleccion": "Gana Abilene Christian",
+    "prob": 0.8758,
+    "momio_justo": 1.14,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Abilene Christian -12.5 (hándicap)",
+      0.6796
+     ],
+     [
+      "Total",
+      "Más de 127.5",
+      0.6088
+     ],
+     [
+      "Por equipo",
+      "Abilene Christian: más de 69.5",
+      0.662
+     ]
+    ],
+    "nota": "Abilene Christian va por su 5.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "Gana Abilene Christian",
+    "partido_id": "ncaaw-20261214-stet-acu",
+    "local": "Abilene Christian",
+    "visitante": "Stetson"
+   },
+   {
+    "partido": "Utah Mammoth @ Colorado Avalanche",
+    "liga": "NHL",
+    "fecha": "2026-12-14",
+    "hora": null,
+    "seleccion": "Colorado Avalanche +1.5 (hándicap)",
+    "prob": 0.8129,
+    "momio_justo": 1.23,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Colorado Avalanche",
+      0.5791
+     ],
+     [
+      "Hándicap",
+      "Utah Mammoth +1.5 (hándicap)",
+      0.6221
+     ],
+     [
+      "Total",
+      "Más de 5.5",
+      0.6562
+     ]
+    ],
+    "nota": "Colorado Avalanche parte con ventaja (58%)",
+    "dep": "usa",
+    "mercado": "Colorado Avalanche +1.5 (hándicap)",
+    "partido_id": "nhl-20261214-uta-col",
+    "local": "Colorado Avalanche",
+    "visitante": "Utah Mammoth"
+   }
+  ],
+  "prob": 0.6309,
+  "momio_justo": 1.58
+ }
+}

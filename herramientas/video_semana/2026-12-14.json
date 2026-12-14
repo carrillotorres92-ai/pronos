@@ -1,0 +1,13 @@
+{
+ "creado": "2026-12-14T09:41-06:00",
+ "id": "E0-08",
+ "video": {
+  "src": "https://fpavfoflrogeydjawfeq.supabase.co/storage/v1/object/public/publico/video_semana/2026-12-14.mp4",
+  "poster": "https://fpavfoflrogeydjawfeq.supabase.co/storage/v1/object/public/publico/video_semana/2026-12-14.jpg",
+  "semana": "2026-12-14",
+  "liga": "Premier League",
+  "fecha": "2026-12-20",
+  "partido": "Arsenal vs Manchester United",
+  "descripcion": "Video del partido de la semana: Arsenal contra Manchester United, Premier League, Domingo 20 de diciembre · 10:30 h (CDMX). Probabilidades del modelo: Arsenal 65%, empate 21%, Manchester United 14%."
+ }
+}

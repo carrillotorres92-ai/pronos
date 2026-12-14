@@ -1,0 +1,1855 @@
+{
+ "fecha": "2026-12-14",
+ "futbol": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Gaziantep – Besiktas",
+     "liga": "Superliga de Turquía",
+     "fecha": "2026-12-14",
+     "hora": "11:00",
+     "seleccion": "Besiktas o empate",
+     "prob": 0.8428,
+     "momio_justo": 1.19,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "aguante": 0.6066,
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Besiktas",
+       0.6445
+      ],
+      [
+       "Goles",
+       "Besiktas: más de 0.5 goles",
+       0.8972
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6281
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7011
+      ]
+     ],
+     "nota": "Beşiktaş visita Gaziantep sin Trossard"
+    },
+    {
+     "partido": "Juventus – Monza",
+     "liga": "Serie A",
+     "fecha": "2026-12-14",
+     "hora": "13:45",
+     "seleccion": "Juventus o empate",
+     "prob": 0.8762,
+     "momio_justo": 1.14,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "aguante": 0.6603,
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Juventus",
+       0.6833
+      ],
+      [
+       "Goles",
+       "Juventus: más de 0.5 goles",
+       0.8811
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6434
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8445
+      ]
+     ],
+     "nota": "Juventus recibe al Monza con cuatro titulares fuera"
+    },
+    {
+     "partido": "Hull – Tottenham",
+     "liga": "Premier League",
+     "fecha": "2026-12-14",
+     "hora": "14:00",
+     "seleccion": "Tottenham +1.5",
+     "prob": 0.9086,
+     "momio_justo": 1.1,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "aguante": 0.7852,
+     "cajas": [
+      [
+       "Resultado",
+       "Tottenham o empate",
+       0.7985
+      ],
+      [
+       "Goles",
+       "Hull: menos de 2.5 goles",
+       0.9068
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6443
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7795
+      ]
+     ],
+     "nota": "Tottenham recupera a Tel y Udogie para visitar al Hull"
+    },
+    {
+     "partido": "Benfica – Sporting de Braga",
+     "liga": "Primeira Liga",
+     "fecha": "2026-12-14",
+     "hora": "14:15",
+     "seleccion": "Benfica: más de 0.5 goles",
+     "prob": 0.8962,
+     "momio_justo": 1.12,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "aguante": 0.8159,
+     "cajas": [
+      [
+       "Resultado",
+       "Benfica o empate",
+       0.8606
+      ],
+      [
+       "Goles",
+       "Sporting de Braga: menos de 2.5 goles",
+       0.9241
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6527
+      ],
+      [
+       "Tarjetas",
+       "Más de 4.5 amarillas",
+       0.5828
+      ]
+     ],
+     "nota": "Benfica recibe al Braga sin Tomás Araújo ni Durán"
+    },
+    {
+     "partido": "Kifisia – OFI Crete",
+     "liga": "Superliga de Grecia",
+     "fecha": "2026-12-14",
+     "hora": "11:00",
+     "seleccion": "Jorge Pombo: 2 o más tiros (si es titular)",
+     "prob": 0.7875,
+     "momio_justo": 1.27,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Kifisia o empate",
+       0.7018
+      ],
+      [
+       "Goles",
+       "OFI Crete: menos de 2.5 goles",
+       0.9004
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.7012
+      ],
+      [
+       "Tarjetas",
+       "Menos de 6.5 amarillas",
+       0.7167
+      ]
+     ],
+     "nota": "Kifisia recibe a un OFI que viene de Europa"
+    }
+   ],
+   "prob": 0.4735,
+   "momio_justo": 2.11,
+   "fragiles": 0
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "Gaziantep – Besiktas",
+     "liga": "Superliga de Turquía",
+     "fecha": "2026-12-14",
+     "hora": "11:00",
+     "seleccion": "Gana Besiktas",
+     "prob": 0.6445,
+     "momio_justo": 1.55,
+     "cuota": 1.47,
+     "grupo": "Resultado",
+     "aguante": 0.3393,
+     "cajas": [
+      [
+       "Resultado",
+       "Besiktas o empate",
+       0.8428
+      ],
+      [
+       "Goles",
+       "Besiktas: más de 0.5 goles",
+       0.8972
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6281
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7011
+      ]
+     ],
+     "nota": "Beşiktaş visita Gaziantep sin Trossard"
+    },
+    {
+     "partido": "Kifisia – OFI Crete",
+     "liga": "Superliga de Grecia",
+     "fecha": "2026-12-14",
+     "hora": "11:00",
+     "seleccion": "Jorge Pombo: 1 o más tiros a puerta (si es titular)",
+     "prob": 0.7327,
+     "momio_justo": 1.36,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Kifisia o empate",
+       0.7018
+      ],
+      [
+       "Goles",
+       "OFI Crete: menos de 2.5 goles",
+       0.9004
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.7012
+      ],
+      [
+       "Tarjetas",
+       "Menos de 6.5 amarillas",
+       0.7167
+      ]
+     ],
+     "nota": "Kifisia recibe a un OFI que viene de Europa"
+    },
+    {
+     "partido": "Juventus – Monza",
+     "liga": "Serie A",
+     "fecha": "2026-12-14",
+     "hora": "13:45",
+     "seleccion": "Gana Juventus",
+     "prob": 0.6833,
+     "momio_justo": 1.46,
+     "cuota": 1.41,
+     "grupo": "Resultado",
+     "aguante": 0.3746,
+     "cajas": [
+      [
+       "Resultado",
+       "Juventus o empate",
+       0.8762
+      ],
+      [
+       "Goles",
+       "Juventus: más de 0.5 goles",
+       0.8811
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6434
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8445
+      ]
+     ],
+     "nota": "Juventus recibe al Monza con cuatro titulares fuera"
+    },
+    {
+     "partido": "Hull – Tottenham",
+     "liga": "Premier League",
+     "fecha": "2026-12-14",
+     "hora": "14:00",
+     "seleccion": "Hull: menos de 1.5 goles",
+     "prob": 0.7215,
+     "momio_justo": 1.39,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "aguante": 0.5144,
+     "cajas": [
+      [
+       "Resultado",
+       "Tottenham o empate",
+       0.7985
+      ],
+      [
+       "Goles",
+       "Hull: menos de 2.5 goles",
+       0.9068
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6443
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7795
+      ]
+     ],
+     "nota": "Tottenham recupera a Tel y Udogie para visitar al Hull"
+    },
+    {
+     "partido": "Benfica – Sporting de Braga",
+     "liga": "Primeira Liga",
+     "fecha": "2026-12-14",
+     "hora": "14:15",
+     "seleccion": "Vangelis Pavlidis: 2 o más tiros (si es titular)",
+     "prob": 0.7264,
+     "momio_justo": 1.38,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Benfica o empate",
+       0.8606
+      ],
+      [
+       "Goles",
+       "Benfica: más de 0.5 goles",
+       0.8962
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6527
+      ],
+      [
+       "Tarjetas",
+       "Más de 4.5 amarillas",
+       0.5828
+      ]
+     ],
+     "nota": "Benfica recibe al Braga sin Tomás Araújo ni Durán"
+    }
+   ],
+   "prob": 0.1691,
+   "momio_justo": 5.91,
+   "fragiles": 2
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Kifisia – OFI Crete",
+     "liga": "Superliga de Grecia",
+     "fecha": "2026-12-14",
+     "hora": "11:00",
+     "seleccion": "Jorge Pombo: 3 o más tiros (si es titular)",
+     "prob": 0.5804,
+     "momio_justo": 1.72,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Kifisia o empate",
+       0.7018
+      ],
+      [
+       "Goles",
+       "OFI Crete: menos de 2.5 goles",
+       0.9004
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.7012
+      ],
+      [
+       "Tarjetas",
+       "Menos de 6.5 amarillas",
+       0.7167
+      ]
+     ],
+     "nota": "Kifisia recibe a un OFI que viene de Europa"
+    },
+    {
+     "partido": "Hull – Tottenham",
+     "liga": "Premier League",
+     "fecha": "2026-12-14",
+     "hora": "14:00",
+     "seleccion": "Gana Tottenham",
+     "prob": 0.5486,
+     "momio_justo": 1.82,
+     "cuota": 1.74,
+     "grupo": "Resultado",
+     "aguante": 0.2369,
+     "cajas": [
+      [
+       "Resultado",
+       "Tottenham o empate",
+       0.7985
+      ],
+      [
+       "Goles",
+       "Hull: menos de 2.5 goles",
+       0.9068
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6443
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7795
+      ]
+     ],
+     "nota": "Tottenham recupera a Tel y Udogie para visitar al Hull"
+    },
+    {
+     "partido": "Atalanta – Genoa",
+     "liga": "Serie A",
+     "fecha": "2026-12-14",
+     "hora": "11:30",
+     "seleccion": "Milutin Osmajic: 1 o más tiros a puerta (si es titular)",
+     "prob": 0.6079,
+     "momio_justo": 1.65,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Atalanta o empate",
+       0.7756
+      ],
+      [
+       "Goles",
+       "Atalanta: más de 0.5 goles",
+       0.8374
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6496
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8496
+      ]
+     ],
+     "nota": "Atalanta sin Carnesecchi recibe al Genoa"
+    },
+    {
+     "partido": "Gaziantep – Besiktas",
+     "liga": "Superliga de Turquía",
+     "fecha": "2026-12-14",
+     "hora": "11:00",
+     "seleccion": "Más de 8.5 tiros a puerta",
+     "prob": 0.6116,
+     "momio_justo": 1.64,
+     "cuota": null,
+     "grupo": "Tiros a puerta",
+     "cajas": [
+      [
+       "Resultado",
+       "Besiktas o empate",
+       0.8428
+      ],
+      [
+       "Goles",
+       "Besiktas: más de 0.5 goles",
+       0.8972
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6281
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7011
+      ]
+     ],
+     "nota": "Beşiktaş visita Gaziantep sin Trossard"
+    },
+    {
+     "partido": "Juventus – Monza",
+     "liga": "Serie A",
+     "fecha": "2026-12-14",
+     "hora": "13:45",
+     "seleccion": "Más de 8.5 tiros a puerta",
+     "prob": 0.5752,
+     "momio_justo": 1.74,
+     "cuota": null,
+     "grupo": "Tiros a puerta",
+     "cajas": [
+      [
+       "Resultado",
+       "Juventus o empate",
+       0.8762
+      ],
+      [
+       "Goles",
+       "Juventus: más de 0.5 goles",
+       0.8811
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6434
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8445
+      ]
+     ],
+     "nota": "Juventus recibe al Monza con cuatro titulares fuera"
+    }
+   ],
+   "prob": 0.0681,
+   "momio_justo": 14.69,
+   "fragiles": 1
+  }
+ ],
+ "creado": {
+  "futbol": "2026-12-14T09:32-06:00",
+  "futbol_pro": "2026-12-14T09:32-06:00",
+  "futbol_inferiores": "2026-12-14T09:32-06:00",
+  "usa": "2026-12-14T09:34-06:00"
+ },
+ "futbol_pro": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Gaziantep – Besiktas",
+     "liga": "Superliga de Turquía",
+     "fecha": "2026-12-14",
+     "hora": "11:00",
+     "seleccion": "Besiktas o empate",
+     "prob": 0.8428,
+     "momio_justo": 1.19,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "aguante": 0.6066,
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Besiktas",
+       0.6445
+      ],
+      [
+       "Goles",
+       "Besiktas: más de 0.5 goles",
+       0.8972
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6281
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7011
+      ]
+     ],
+     "nota": "Beşiktaş visita Gaziantep sin Trossard"
+    },
+    {
+     "partido": "Juventus – Monza",
+     "liga": "Serie A",
+     "fecha": "2026-12-14",
+     "hora": "13:45",
+     "seleccion": "Juventus o empate",
+     "prob": 0.8762,
+     "momio_justo": 1.14,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "aguante": 0.6603,
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Juventus",
+       0.6833
+      ],
+      [
+       "Goles",
+       "Juventus: más de 0.5 goles",
+       0.8811
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6434
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8445
+      ]
+     ],
+     "nota": "Juventus recibe al Monza con cuatro titulares fuera"
+    },
+    {
+     "partido": "Hull – Tottenham",
+     "liga": "Premier League",
+     "fecha": "2026-12-14",
+     "hora": "14:00",
+     "seleccion": "Tottenham +1.5",
+     "prob": 0.9086,
+     "momio_justo": 1.1,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "aguante": 0.7852,
+     "cajas": [
+      [
+       "Resultado",
+       "Tottenham o empate",
+       0.7985
+      ],
+      [
+       "Goles",
+       "Hull: menos de 2.5 goles",
+       0.9068
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6443
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7795
+      ]
+     ],
+     "nota": "Tottenham recupera a Tel y Udogie para visitar al Hull"
+    },
+    {
+     "partido": "Benfica – Sporting de Braga",
+     "liga": "Primeira Liga",
+     "fecha": "2026-12-14",
+     "hora": "14:15",
+     "seleccion": "Benfica: más de 0.5 goles",
+     "prob": 0.8962,
+     "momio_justo": 1.12,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "aguante": 0.8159,
+     "cajas": [
+      [
+       "Resultado",
+       "Benfica o empate",
+       0.8606
+      ],
+      [
+       "Goles",
+       "Sporting de Braga: menos de 2.5 goles",
+       0.9241
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6527
+      ],
+      [
+       "Tarjetas",
+       "Más de 4.5 amarillas",
+       0.5828
+      ]
+     ],
+     "nota": "Benfica recibe al Braga sin Tomás Araújo ni Durán"
+    },
+    {
+     "partido": "Kifisia – OFI Crete",
+     "liga": "Superliga de Grecia",
+     "fecha": "2026-12-14",
+     "hora": "11:00",
+     "seleccion": "Jorge Pombo: 2 o más tiros (si es titular)",
+     "prob": 0.7875,
+     "momio_justo": 1.27,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Kifisia o empate",
+       0.7018
+      ],
+      [
+       "Goles",
+       "OFI Crete: menos de 2.5 goles",
+       0.9004
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.7012
+      ],
+      [
+       "Tarjetas",
+       "Menos de 6.5 amarillas",
+       0.7167
+      ]
+     ],
+     "nota": "Kifisia recibe a un OFI que viene de Europa"
+    }
+   ],
+   "prob": 0.4735,
+   "momio_justo": 2.11,
+   "fragiles": 0
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "Gaziantep – Besiktas",
+     "liga": "Superliga de Turquía",
+     "fecha": "2026-12-14",
+     "hora": "11:00",
+     "seleccion": "Gana Besiktas",
+     "prob": 0.6445,
+     "momio_justo": 1.55,
+     "cuota": 1.47,
+     "grupo": "Resultado",
+     "aguante": 0.3393,
+     "cajas": [
+      [
+       "Resultado",
+       "Besiktas o empate",
+       0.8428
+      ],
+      [
+       "Goles",
+       "Besiktas: más de 0.5 goles",
+       0.8972
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6281
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7011
+      ]
+     ],
+     "nota": "Beşiktaş visita Gaziantep sin Trossard"
+    },
+    {
+     "partido": "Kifisia – OFI Crete",
+     "liga": "Superliga de Grecia",
+     "fecha": "2026-12-14",
+     "hora": "11:00",
+     "seleccion": "Jorge Pombo: 1 o más tiros a puerta (si es titular)",
+     "prob": 0.7327,
+     "momio_justo": 1.36,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Kifisia o empate",
+       0.7018
+      ],
+      [
+       "Goles",
+       "OFI Crete: menos de 2.5 goles",
+       0.9004
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.7012
+      ],
+      [
+       "Tarjetas",
+       "Menos de 6.5 amarillas",
+       0.7167
+      ]
+     ],
+     "nota": "Kifisia recibe a un OFI que viene de Europa"
+    },
+    {
+     "partido": "Juventus – Monza",
+     "liga": "Serie A",
+     "fecha": "2026-12-14",
+     "hora": "13:45",
+     "seleccion": "Gana Juventus",
+     "prob": 0.6833,
+     "momio_justo": 1.46,
+     "cuota": 1.41,
+     "grupo": "Resultado",
+     "aguante": 0.3746,
+     "cajas": [
+      [
+       "Resultado",
+       "Juventus o empate",
+       0.8762
+      ],
+      [
+       "Goles",
+       "Juventus: más de 0.5 goles",
+       0.8811
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6434
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8445
+      ]
+     ],
+     "nota": "Juventus recibe al Monza con cuatro titulares fuera"
+    },
+    {
+     "partido": "Hull – Tottenham",
+     "liga": "Premier League",
+     "fecha": "2026-12-14",
+     "hora": "14:00",
+     "seleccion": "Hull: menos de 1.5 goles",
+     "prob": 0.7215,
+     "momio_justo": 1.39,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "aguante": 0.5144,
+     "cajas": [
+      [
+       "Resultado",
+       "Tottenham o empate",
+       0.7985
+      ],
+      [
+       "Goles",
+       "Hull: menos de 2.5 goles",
+       0.9068
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6443
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7795
+      ]
+     ],
+     "nota": "Tottenham recupera a Tel y Udogie para visitar al Hull"
+    },
+    {
+     "partido": "Benfica – Sporting de Braga",
+     "liga": "Primeira Liga",
+     "fecha": "2026-12-14",
+     "hora": "14:15",
+     "seleccion": "Vangelis Pavlidis: 2 o más tiros (si es titular)",
+     "prob": 0.7264,
+     "momio_justo": 1.38,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Benfica o empate",
+       0.8606
+      ],
+      [
+       "Goles",
+       "Benfica: más de 0.5 goles",
+       0.8962
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6527
+      ],
+      [
+       "Tarjetas",
+       "Más de 4.5 amarillas",
+       0.5828
+      ]
+     ],
+     "nota": "Benfica recibe al Braga sin Tomás Araújo ni Durán"
+    }
+   ],
+   "prob": 0.1691,
+   "momio_justo": 5.91,
+   "fragiles": 2
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Kifisia – OFI Crete",
+     "liga": "Superliga de Grecia",
+     "fecha": "2026-12-14",
+     "hora": "11:00",
+     "seleccion": "Jorge Pombo: 3 o más tiros (si es titular)",
+     "prob": 0.5804,
+     "momio_justo": 1.72,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Kifisia o empate",
+       0.7018
+      ],
+      [
+       "Goles",
+       "OFI Crete: menos de 2.5 goles",
+       0.9004
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.7012
+      ],
+      [
+       "Tarjetas",
+       "Menos de 6.5 amarillas",
+       0.7167
+      ]
+     ],
+     "nota": "Kifisia recibe a un OFI que viene de Europa"
+    },
+    {
+     "partido": "Hull – Tottenham",
+     "liga": "Premier League",
+     "fecha": "2026-12-14",
+     "hora": "14:00",
+     "seleccion": "Gana Tottenham",
+     "prob": 0.5486,
+     "momio_justo": 1.82,
+     "cuota": 1.74,
+     "grupo": "Resultado",
+     "aguante": 0.2369,
+     "cajas": [
+      [
+       "Resultado",
+       "Tottenham o empate",
+       0.7985
+      ],
+      [
+       "Goles",
+       "Hull: menos de 2.5 goles",
+       0.9068
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6443
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7795
+      ]
+     ],
+     "nota": "Tottenham recupera a Tel y Udogie para visitar al Hull"
+    },
+    {
+     "partido": "Atalanta – Genoa",
+     "liga": "Serie A",
+     "fecha": "2026-12-14",
+     "hora": "11:30",
+     "seleccion": "Milutin Osmajic: 1 o más tiros a puerta (si es titular)",
+     "prob": 0.6079,
+     "momio_justo": 1.65,
+     "cuota": null,
+     "grupo": "Jugadores",
+     "cajas": [
+      [
+       "Resultado",
+       "Atalanta o empate",
+       0.7756
+      ],
+      [
+       "Goles",
+       "Atalanta: más de 0.5 goles",
+       0.8374
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6496
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8496
+      ]
+     ],
+     "nota": "Atalanta sin Carnesecchi recibe al Genoa"
+    },
+    {
+     "partido": "Gaziantep – Besiktas",
+     "liga": "Superliga de Turquía",
+     "fecha": "2026-12-14",
+     "hora": "11:00",
+     "seleccion": "Más de 8.5 tiros a puerta",
+     "prob": 0.6116,
+     "momio_justo": 1.64,
+     "cuota": null,
+     "grupo": "Tiros a puerta",
+     "cajas": [
+      [
+       "Resultado",
+       "Besiktas o empate",
+       0.8428
+      ],
+      [
+       "Goles",
+       "Besiktas: más de 0.5 goles",
+       0.8972
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6281
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7011
+      ]
+     ],
+     "nota": "Beşiktaş visita Gaziantep sin Trossard"
+    },
+    {
+     "partido": "Juventus – Monza",
+     "liga": "Serie A",
+     "fecha": "2026-12-14",
+     "hora": "13:45",
+     "seleccion": "Más de 8.5 tiros a puerta",
+     "prob": 0.5752,
+     "momio_justo": 1.74,
+     "cuota": null,
+     "grupo": "Tiros a puerta",
+     "cajas": [
+      [
+       "Resultado",
+       "Juventus o empate",
+       0.8762
+      ],
+      [
+       "Goles",
+       "Juventus: más de 0.5 goles",
+       0.8811
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6434
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8445
+      ]
+     ],
+     "nota": "Juventus recibe al Monza con cuatro titulares fuera"
+    }
+   ],
+   "prob": 0.0681,
+   "momio_justo": 14.69,
+   "fragiles": 1
+  }
+ ],
+ "futbol_inferiores": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "FC Volendam – FC Eindhoven",
+     "liga": "Eerste Divisie",
+     "fecha": "2026-12-14",
+     "hora": "13:00",
+     "seleccion": "FC Volendam: más de 0.5 goles",
+     "prob": 0.9051,
+     "momio_justo": 1.1,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "aguante": 0.8388,
+     "cajas": [
+      [
+       "Resultado",
+       "FC Volendam o empate",
+       0.7683
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.8914
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6225
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.7958
+      ]
+     ],
+     "nota": "Volendam parte como favorito ante Eindhoven"
+    },
+    {
+     "partido": "FC Emmen – Helmond Sport",
+     "liga": "Eerste Divisie",
+     "fecha": "2026-12-14",
+     "hora": "13:00",
+     "seleccion": "FC Emmen +1.5",
+     "prob": 0.8884,
+     "momio_justo": 1.13,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "aguante": 0.7939,
+     "cajas": [
+      [
+       "Resultado",
+       "FC Emmen o empate",
+       0.7441
+      ],
+      [
+       "Goles",
+       "FC Emmen: más de 0.5 goles",
+       0.8695
+      ],
+      [
+       "Córners",
+       "Más de 9.5 córners",
+       0.6052
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.7651
+      ]
+     ],
+     "nota": "Emmen, séptimo, ante un Helmond en la parte baja"
+    },
+    {
+     "partido": "Eldense – Andorra",
+     "liga": "Segunda División",
+     "fecha": "2026-12-14",
+     "hora": "13:30",
+     "seleccion": "Andorra: menos de 2.5 goles",
+     "prob": 0.8708,
+     "momio_justo": 1.15,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "aguante": 0.8198,
+     "cajas": [
+      [
+       "Resultado",
+       "Andorra o empate",
+       0.6059
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.7422
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6543
+      ],
+      [
+       "Tarjetas",
+       "Menos de 6.5 amarillas",
+       0.7676
+      ]
+     ],
+     "nota": "Duelo por la permanencia en el Nuevo Pepico Amat"
+    }
+   ],
+   "prob": 0.7002,
+   "momio_justo": 1.43,
+   "fragiles": 0
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "FC Volendam – FC Eindhoven",
+     "liga": "Eerste Divisie",
+     "fecha": "2026-12-14",
+     "hora": "13:00",
+     "seleccion": "FC Volendam o empate",
+     "prob": 0.7683,
+     "momio_justo": 1.3,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "aguante": 0.5901,
+     "cajas": [
+      [
+       "Resultado",
+       "Gana FC Volendam",
+       0.5687
+      ],
+      [
+       "Goles",
+       "FC Volendam: más de 0.5 goles",
+       0.9051
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6225
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.7958
+      ]
+     ],
+     "nota": "Volendam parte como favorito ante Eindhoven"
+    },
+    {
+     "partido": "FC Emmen – Helmond Sport",
+     "liga": "Eerste Divisie",
+     "fecha": "2026-12-14",
+     "hora": "13:00",
+     "seleccion": "FC Emmen o empate",
+     "prob": 0.7441,
+     "momio_justo": 1.34,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "aguante": 0.5414,
+     "cajas": [
+      [
+       "Resultado",
+       "FC Emmen o Helmond Sport",
+       0.7795
+      ],
+      [
+       "Goles",
+       "FC Emmen: más de 0.5 goles",
+       0.8695
+      ],
+      [
+       "Córners",
+       "Más de 9.5 córners",
+       0.6052
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.7651
+      ]
+     ],
+     "nota": "Emmen, séptimo, ante un Helmond en la parte baja"
+    },
+    {
+     "partido": "Eldense – Andorra",
+     "liga": "Segunda División",
+     "fecha": "2026-12-14",
+     "hora": "13:30",
+     "seleccion": "Más de 1.5 goles",
+     "prob": 0.7422,
+     "momio_justo": 1.35,
+     "cuota": null,
+     "grupo": "Goles",
+     "aguante": 0.8449,
+     "cajas": [
+      [
+       "Resultado",
+       "Andorra o empate",
+       0.6059
+      ],
+      [
+       "Goles",
+       "Andorra: más de 0.5 goles",
+       0.7124
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6543
+      ],
+      [
+       "Tarjetas",
+       "Menos de 6.5 amarillas",
+       0.7676
+      ]
+     ],
+     "nota": "Duelo por la permanencia en el Nuevo Pepico Amat"
+    }
+   ],
+   "prob": 0.4243,
+   "momio_justo": 2.36,
+   "fragiles": 0
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "FC Emmen – Helmond Sport",
+     "liga": "Eerste Divisie",
+     "fecha": "2026-12-14",
+     "hora": "13:00",
+     "seleccion": "FC Emmen: más de 1.5 goles",
+     "prob": 0.5996,
+     "momio_justo": 1.67,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "aguante": 0.4623,
+     "cajas": [
+      [
+       "Resultado",
+       "FC Emmen o empate",
+       0.7441
+      ],
+      [
+       "Goles",
+       "FC Emmen: más de 0.5 goles",
+       0.8695
+      ],
+      [
+       "Córners",
+       "Más de 9.5 córners",
+       0.6052
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.7651
+      ]
+     ],
+     "nota": "Emmen, séptimo, ante un Helmond en la parte baja"
+    },
+    {
+     "partido": "FC Volendam – FC Eindhoven",
+     "liga": "Eerste Divisie",
+     "fecha": "2026-12-14",
+     "hora": "13:00",
+     "seleccion": "Gana FC Volendam",
+     "prob": 0.5687,
+     "momio_justo": 1.76,
+     "cuota": 1.6896551724137931,
+     "grupo": "Resultado",
+     "aguante": 0.3385,
+     "cajas": [
+      [
+       "Resultado",
+       "FC Volendam o empate",
+       0.7683
+      ],
+      [
+       "Goles",
+       "FC Volendam: más de 0.5 goles",
+       0.9051
+      ],
+      [
+       "Córners",
+       "Menos de 11.5 córners",
+       0.6225
+      ],
+      [
+       "Tarjetas",
+       "Menos de 4.5 amarillas",
+       0.7958
+      ]
+     ],
+     "nota": "Volendam parte como favorito ante Eindhoven"
+    },
+    {
+     "partido": "Eldense – Andorra",
+     "liga": "Segunda División",
+     "fecha": "2026-12-14",
+     "hora": "13:30",
+     "seleccion": "Andorra o empate",
+     "prob": 0.6059,
+     "momio_justo": 1.65,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "aguante": 0.8331,
+     "cajas": [
+      [
+       "Resultado",
+       "Eldense o Andorra",
+       0.7171
+      ],
+      [
+       "Goles",
+       "Más de 1.5 goles",
+       0.7422
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.6543
+      ],
+      [
+       "Tarjetas",
+       "Menos de 6.5 amarillas",
+       0.7676
+      ]
+     ],
+     "nota": "Duelo por la permanencia en el Nuevo Pepico Amat"
+    }
+   ],
+   "prob": 0.2066,
+   "momio_justo": 4.84,
+   "fragiles": 1
+  }
+ ],
+ "usa": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "North Texas @ Oklahoma State",
+     "liga": "NCAAW",
+     "fecha": "2026-12-14",
+     "hora": "18:30",
+     "seleccion": "Gana Oklahoma State",
+     "prob": 0.8862,
+     "momio_justo": 1.13,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Oklahoma State -12.5",
+       0.7008
+      ],
+      [
+       "Total",
+       "Más de 139.5",
+       0.611
+      ],
+      [
+       "Por equipo",
+       "Oklahoma State: más de 76.5",
+       0.6418
+      ]
+     ],
+     "nota": "Oklahoma State, amplio favorito en casa"
+    },
+    {
+     "partido": "Stetson @ Abilene Christian",
+     "liga": "NCAAW",
+     "fecha": "2026-12-14",
+     "hora": "18:00",
+     "seleccion": "Gana Abilene Christian",
+     "prob": 0.8758,
+     "momio_justo": 1.14,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Abilene Christian -12.5",
+       0.6796
+      ],
+      [
+       "Total",
+       "Más de 127.5",
+       0.6088
+      ],
+      [
+       "Por equipo",
+       "Abilene Christian: más de 69.5",
+       0.662
+      ]
+     ],
+     "nota": "Abilene Christian va por su 5.ª victoria seguida"
+    },
+    {
+     "partido": "Utah Mammoth @ Colorado Avalanche",
+     "liga": "NHL",
+     "fecha": "2026-12-14",
+     "hora": null,
+     "seleccion": "Colorado Avalanche +1.5",
+     "prob": 0.8129,
+     "momio_justo": 1.23,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Colorado Avalanche",
+       0.5791
+      ],
+      [
+       "Hándicap",
+       "Utah Mammoth +1.5",
+       0.6221
+      ],
+      [
+       "Total",
+       "Más de 5.5",
+       0.6562
+      ]
+     ],
+     "nota": "Colorado Avalanche parte con ventaja (58%)"
+    }
+   ],
+   "prob": 0.6309,
+   "momio_justo": 1.58
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "South Carolina State @ Georgia",
+     "liga": "NCAAW",
+     "fecha": "2026-12-14",
+     "hora": "10:00",
+     "seleccion": "Georgia -30.5",
+     "prob": 0.6872,
+     "momio_justo": 1.46,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Georgia -34.5",
+       0.5608
+      ],
+      [
+       "Total",
+       "Menos de 130.5",
+       0.6136
+      ],
+      [
+       "Por equipo",
+       "South Carolina State: menos de 49.5",
+       0.6355
+      ]
+     ],
+     "nota": "Georgia, amplio favorito en casa"
+    },
+    {
+     "partido": "Mississippi Valley State @ Arkansas State",
+     "liga": "NCAAW",
+     "fecha": "2026-12-14",
+     "hora": "19:00",
+     "seleccion": "Arkansas State -23.5",
+     "prob": 0.6825,
+     "momio_justo": 1.47,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Arkansas State -27.5",
+       0.5555
+      ],
+      [
+       "Total",
+       "Más de 139.5",
+       0.618
+      ],
+      [
+       "Por equipo",
+       "Arkansas State: más de 81.5",
+       0.6534
+      ]
+     ],
+     "nota": "Mississippi Valley State busca cortar 11 derrotas seguidas"
+    },
+    {
+     "partido": "Bethune-Cookman @ Florida",
+     "liga": "NCAAW",
+     "fecha": "2026-12-14",
+     "hora": "17:00",
+     "seleccion": "Bethune-Cookman: menos de 56.5",
+     "prob": 0.6511,
+     "momio_justo": 1.54,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Hándicap",
+       "Florida -19.5",
+       0.6923
+      ],
+      [
+       "Total",
+       "Menos de 133.5",
+       0.6302
+      ],
+      [
+       "Por equipo",
+       "Florida: más de 71.5",
+       0.6521
+      ]
+     ],
+     "nota": "Florida, amplio favorito en casa"
+    },
+    {
+     "partido": "Stetson @ Cincinnati",
+     "liga": "NCAAM",
+     "fecha": "2026-12-14",
+     "hora": "18:00",
+     "seleccion": "Stetson: menos de 65.5",
+     "prob": 0.6536,
+     "momio_justo": 1.53,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Hándicap",
+       "Cincinnati -18.5",
+       0.671
+      ],
+      [
+       "Total",
+       "Menos de 150.5",
+       0.6196
+      ],
+      [
+       "Por equipo",
+       "Cincinnati: más de 79.5",
+       0.6585
+      ]
+     ],
+     "nota": "Cincinnati va por su 8.ª victoria seguida"
+    },
+    {
+     "partido": "West Georgia @ Alabama",
+     "liga": "NCAAW",
+     "fecha": "2026-12-14",
+     "hora": "11:00",
+     "seleccion": "Menos de 149.5",
+     "prob": 0.62,
+     "momio_justo": 1.61,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Alabama -19.5",
+       0.6841
+      ],
+      [
+       "Total",
+       "Más de 139.5",
+       0.6188
+      ],
+      [
+       "Por equipo",
+       "Alabama: más de 79.5",
+       0.6549
+      ]
+     ],
+     "nota": "Alabama va por su 5.ª victoria seguida"
+    }
+   ],
+   "prob": 0.1237,
+   "momio_justo": 8.08
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "South Carolina State @ Georgia",
+     "liga": "NCAAW",
+     "fecha": "2026-12-14",
+     "hora": "10:00",
+     "seleccion": "Georgia -34.5",
+     "prob": 0.5608,
+     "momio_justo": 1.78,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Georgia -30.5",
+       0.6872
+      ],
+      [
+       "Total",
+       "Menos de 130.5",
+       0.6136
+      ],
+      [
+       "Por equipo",
+       "South Carolina State: menos de 49.5",
+       0.6355
+      ]
+     ],
+     "nota": "Georgia, amplio favorito en casa"
+    },
+    {
+     "partido": "Queens University @ Sacred Heart",
+     "liga": "NCAAM",
+     "fecha": "2026-12-14",
+     "hora": "10:00",
+     "seleccion": "Más de 164.5",
+     "prob": 0.602,
+     "momio_justo": 1.66,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Queens University +4.5",
+       0.6144
+      ],
+      [
+       "Total",
+       "Menos de 174.5",
+       0.6216
+      ],
+      [
+       "Por equipo",
+       "Queens University: más de 80.5",
+       0.6377
+      ]
+     ],
+     "nota": "Duelo parejo: ninguno pasa de 52%"
+    },
+    {
+     "partido": "Mississippi Valley State @ Arkansas State",
+     "liga": "NCAAW",
+     "fecha": "2026-12-14",
+     "hora": "19:00",
+     "seleccion": "Arkansas State -27.5",
+     "prob": 0.5555,
+     "momio_justo": 1.8,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Arkansas State -23.5",
+       0.6825
+      ],
+      [
+       "Total",
+       "Más de 139.5",
+       0.618
+      ],
+      [
+       "Por equipo",
+       "Arkansas State: más de 81.5",
+       0.6534
+      ]
+     ],
+     "nota": "Mississippi Valley State busca cortar 11 derrotas seguidas"
+    },
+    {
+     "partido": "Washington Wizards @ Boston Celtics",
+     "liga": "NBA",
+     "fecha": "2026-12-14",
+     "hora": "18:30",
+     "seleccion": "Washington Wizards: menos de 105.5",
+     "prob": 0.6197,
+     "momio_justo": 1.61,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Boston Celtics",
+       0.7791
+      ],
+      [
+       "Hándicap",
+       "Boston Celtics -7.5",
+       0.596
+      ],
+      [
+       "Total",
+       "Menos de 219.5",
+       0.5992
+      ],
+      [
+       "Por equipo",
+       "Boston Celtics: menos de 116.5",
+       0.6206
+      ]
+     ],
+     "nota": "Boston Celtics llega con poco descanso"
+    },
+    {
+     "partido": "Bethune-Cookman @ Florida",
+     "liga": "NCAAW",
+     "fecha": "2026-12-14",
+     "hora": "17:00",
+     "seleccion": "Menos de 128.5",
+     "prob": 0.5114,
+     "momio_justo": 1.96,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Florida -19.5",
+       0.6923
+      ],
+      [
+       "Total",
+       "Menos de 133.5",
+       0.6302
+      ],
+      [
+       "Por equipo",
+       "Bethune-Cookman: menos de 56.5",
+       0.6511
+      ]
+     ],
+     "nota": "Florida, amplio favorito en casa"
+    }
+   ],
+   "prob": 0.0594,
+   "momio_justo": 16.83
+  }
+ ]
+}
