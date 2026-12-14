@@ -31,7 +31,8 @@ function chipsForma(ps) {
 
 // rachas con un dato por partido en lugar de V/E/D: marcador (primer gol), rojas, amarillas o córners del partido
 const NUEVAS = new Set(['primer_gol', 'roja', 'amarillas', 'corners']);
-const QUE = { primer_gol: 'marcador final', roja: 'tarjetas rojas en el partido', amarillas: 'amarillas en el partido', corners: 'córners en el partido' };
+const QUE = { primer_gol: 'marcador final', roja: 'tarjetas rojas en el partido', amarillas: 'amarillas en el partido', corners: 'córners en el partido',
+  goles: 'goles', tiros: 'tiros', tiros_puerta: 'tiros a portería', faltas: 'faltas cometidas', tarjetas: 'amarillas', rojas: 'tarjetas rojas' };
 function chipsValor(vals, codigo) {
   const s = el('span', 'forma forma--valor');
   for (const x of vals) {
@@ -104,7 +105,7 @@ export async function formaEn(caja, local, visitante, antes = null) {
 
 // ---------- pestaña Tendencias ----------
 let t = null;
-let f = { tipo: '', liga: '', racha: '', orden: 'over25' };
+let f = { tipo: '', liga: '', ver: 'equipos', racha: '', orden: 'over25', ordenJ: 'g' };
 // equipo dentro del filtro de tipo de competencia y liga (9-dic-2026)
 const pasa = (x) => enTipo(f.tipo, x.liga) && (!f.liga || x.liga === f.liga);
 const COLS = [['pj', 'PJ', (x) => String(x.pj)], ['ppp', 'Pts/PJ', (x) => num(x.ppp, 2)], ['gf', 'GF/PJ', (x) => num(x.gf, 2)], ['gc', 'GC/PJ', (x) => num(x.gc, 2)],
@@ -121,20 +122,57 @@ function pintarControles() {
   sl.append(new Option(todasTxt(f.tipo), ''), ...ligasDeTipo(t.ligas, f.tipo).map((l) => new Option(l, l)));
   sl.value = f.liga;
   st.onchange = () => { f.tipo = st.value; f.liga = ''; pintarTendencias(); };
+  // 14-dic-2026: equipos o jugadores, entre la liga y la racha
+  const sv = el('select', 'selector'); sv.id = 'td-ver';
+  sv.append(new Option('Equipos', 'equipos'));
+  if (t.jugadores) sv.append(new Option('Jugadores', 'jugadores'));
+  sv.value = f.ver;
+  sv.onchange = () => { f.ver = sv.value; f.racha = ''; pintarTendencias(); };
   const sr = el('select', 'selector'); sr.id = 'td-racha';
   sr.append(new Option('Todas las rachas', ''));
-  t.rachas.forEach((r) => sr.append(new Option(r.titulo, r.codigo)));
+  rachasVista().forEach((r) => sr.append(new Option(r.titulo, r.codigo)));
   sr.value = f.racha;
   sl.onchange = () => { f.liga = sl.value; pintarTendencias(); };
   sr.onchange = () => { f.racha = sr.value; pintarTendencias(); };
-  const c0 = el('div', 'campo'), c1 = el('div', 'campo'), c2 = el('div', 'campo');
+  const c0 = el('div', 'campo'), c1 = el('div', 'campo'), cv = el('div', 'campo'), c2 = el('div', 'campo');
   const l0 = el('label', null, 'Tipo de competencia'); l0.htmlFor = 'td-tipo';
   const l1 = el('label', null, 'Liga o copa'); l1.htmlFor = 'td-liga'; const l2 = el('label', null, 'Racha'); l2.htmlFor = 'td-racha';
-  c0.append(l0, st); c1.append(l1, sl); c2.append(l2, sr);
-  caja.replaceChildren(c0, c1, c2);
+  const lv = el('label', null, 'Equipos o jugadores'); lv.htmlFor = 'td-ver';
+  c0.append(l0, st); c1.append(l1, sl); cv.append(lv, sv); c2.append(l2, sr);
+  caja.replaceChildren(c0, c1, cv, c2);
+}
+
+const jug = () => f.ver === 'jugadores' && t.jugadores;
+const rachasVista = () => (jug() ? t.jugadores.rachas : t.rachas);
+
+function pintarRachasJug() {
+  const caja = $('[data-tend-rachas]');
+  const out = [];
+  for (const r of t.jugadores.rachas) {
+    if (f.racha && r.codigo !== f.racha) continue;
+    const js = r.jugadores.filter(pasa).slice(0, f.racha ? 40 : t.top);
+    if (!js.length && !f.liga) continue;
+    const s = el('section', 'pantalla racha-caja');
+    s.append(el('h3', null, r.titulo));
+    if (!js.length) { s.append(el('p', 'nota', 'Ningún jugador de esta liga llega con esta racha.')); out.push(s); continue; }
+    const ol = el('ol', 'racha-caja__lista');
+    for (const x of js) {
+      const li = el('li');
+      const n = el('b', 'racha-caja__n', String(x.n));
+      n.title = `${x.n} ${x.n === 1 ? 'partido jugado' : 'partidos jugados seguidos'}`;
+      const q = el('span', 'racha-caja__eq'); q.append(el('span', null, x.jugador), el('small', null, `${x.equipo} · ${x.liga}`));
+      li.append(n, q, chipsValor(x.vals.slice(0, 5), r.codigo));
+      ol.append(li);
+    }
+    s.append(ol);
+    out.push(s);
+  }
+  if (!out.length) { const v = el('div', 'vacio'); v.append(el('p', null, 'No hay rachas vigentes de jugadores con esos filtros.')); caja.replaceChildren(v); return; }
+  caja.replaceChildren(...out);
 }
 
 function pintarRachas() {
+  if (jug()) { pintarRachasJug(); return; }
   const caja = $('[data-tend-rachas]');
   const out = [];
   for (const r of t.rachas) {
@@ -195,13 +233,69 @@ function pintarTabla() {
   caja.replaceChildren(wrap, nota);
 }
 
-function pintarTendencias() { pintarControles(); pintarRachas(); pintarTabla(); }
+// ---------- temporada por jugador (14-dic-2026) ----------
+const COLS_J = [['pj', 'PJ', 'Partidos jugados'], ['g', 'Goles', 'Goles'], ['sh', 'Tiros', 'Tiros'], ['sot', 'A portería', 'Tiros a portería'],
+  ['fc', 'Faltas', 'Faltas cometidas'], ['yc', 'Amarillas', 'Tarjetas amarillas'], ['rc', 'Rojas', 'Tarjetas rojas']];
+let tempJ = null;
+function filasJug() {
+  if (!tempJ) {
+    const c = t.jugadores.campos;
+    tempJ = t.jugadores.temporada.map((r) => Object.fromEntries(c.map((k, i) => [k, r[i]])));
+  }
+  return tempJ;
+}
+
+function pintarTablaJug() {
+  const caja = $('[data-tend-tabla]');
+  const filas = filasJug().filter(pasa)
+    .sort((a, b) => b[f.ordenJ] - a[f.ordenJ] || b.pj - a.pj || a.jugador.localeCompare(b.jugador));
+  const tope = f.liga ? 100 : 30;
+  const wrap = el('div', 'tablewrap');
+  const tab = el('table', 'tabla-pos tabla-tend');
+  const th = el('thead'); const tr = el('tr');
+  const c0 = el('th', 'eq', 'Jugador'); c0.scope = 'col'; tr.append(c0);
+  for (const [k, txt, titulo] of COLS_J) {
+    const c = el('th', 'num'); c.scope = 'col';
+    const b = el('button', 'linkbtn', txt); b.type = 'button'; b.title = `Ordenar por ${titulo.toLowerCase()}`;
+    if (f.ordenJ === k) { c.setAttribute('aria-sort', 'descending'); b.classList.add('activo'); }
+    b.addEventListener('click', () => { f.ordenJ = k; pintarTablaJug(); });
+    c.append(b); tr.append(c);
+  }
+  th.append(tr);
+  const tb = el('tbody');
+  for (const x of filas.slice(0, tope)) {
+    const r = el('tr');
+    const c = el('th', 'eq'); c.scope = 'row'; c.append(el('span', null, x.jugador), el('small', null, ` ${x.equipo}${f.liga ? '' : ` · ${x.liga}`}`));
+    r.append(c);
+    for (const [k] of COLS_J) {
+      const td = el('td', `num${k === f.ordenJ ? ' fuerte' : ''}`, String(x[k]));
+      if (k !== 'pj' && x.pj) td.title = `${(x[k] / x.pj).toFixed(2)} por partido`;
+      r.append(td);
+    }
+    tb.append(r);
+  }
+  tab.append(th, tb); wrap.append(tab);
+  const quien = f.liga ? f.liga : (f.tipo ? todasTxt(f.tipo).toLowerCase() : 'todas las ligas');
+  const nota = el('p', 'nota', `Los ${Math.min(tope, filas.length)} primeros de ${filas.length} jugadores con 5 o más partidos esta temporada en ${quien}. Totales de la temporada; pasa el cursor sobre un número para verlo por partido.`);
+  caja.replaceChildren(wrap, nota);
+}
+
+const NOTA_EQ = 'Rachas vigentes en la liga (de 3 o más partidos; primer gol, amarillas y córners desde 2, y tarjeta roja desde 1) y los porcentajes de cada equipo en la temporada actual. Una racha describe lo que pasó; no asegura que siga.';
+const NOTA_JUG = 'Rachas vigentes de cada jugador, contadas en los partidos que jugó (de 3 o más; goles y amarillas desde 2, y tarjeta roja desde 1), y sus totales de la temporada: goles, tiros, tiros a portería, faltas y tarjetas. Una racha describe lo que pasó; no asegura que siga.';
+
+function pintarTendencias() {
+  if (f.ver === 'jugadores' && !t.jugadores) f.ver = 'equipos';
+  const n = $('[data-tend-nota]'); if (n) n.textContent = jug() ? NOTA_JUG : NOTA_EQ;
+  const h = $('[data-tend-h-tabla]'); if (h) h.textContent = jug() ? 'Temporada por jugador' : 'Temporada por equipo';
+  pintarControles(); pintarRachas();
+  if (jug()) pintarTablaJug(); else pintarTabla();
+}
 
 export async function vistaTendencias() {
   const caja = $('[data-tend-rachas]');
   if (!t) {
     caja.replaceChildren(Object.assign(el('div', 'esqueleto'), { innerHTML: '<span></span><span></span><span></span>' }));
-    try { t = await ctx.datos('tendencias'); } catch (e) { pendiente(caja, e, vistaTendencias, 'Las tendencias aparecen con la próxima actualización de datos del sitio. Vuelve a intentarlo en un rato.'); return; }
+    try { t = await ctx.datos('tendencias'); tempJ = null; } catch (e) { pendiente(caja, e, vistaTendencias, 'Las tendencias aparecen con la próxima actualización de datos del sitio. Vuelve a intentarlo en un rato.'); return; }
   }
   if (f.liga && !t.ligas.includes(f.liga)) f.liga = '';
   if (f.tipo && !t.ligas.some((l) => enTipo(f.tipo, l))) { f.tipo = ''; f.liga = ''; }

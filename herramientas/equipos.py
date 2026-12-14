@@ -236,12 +236,28 @@ def tendencias(datos: Path, hoy: date, top=12):
         cuenta = {}
         rachas[c] = [x for x in rachas[c] if cuenta.setdefault(x["liga"], [0]).__setitem__(0, cuenta[x["liga"]][0] + 1)
                      or cuenta[x["liga"]][0] <= POR_LIGA]
-    return {
+    out = {
         "ligas": sorted({LABEL[c] for c in activas}),
         "rachas": [{"codigo": c, "titulo": t, "equipos": rachas[c]} for c, t, _ in RACHAS],
         "temporada": sorted(temporada, key=lambda x: (x["liga"], x["equipo"])),
         "top": top,
     }
+    # 14-dic-2026: rachas y temporada por jugador (goles, tiros, tiros a portería, faltas, amarillas y rojas de ESPN)
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import eventos_espn as ee
+        import jugadores_tend as jt
+        inicio = {}
+        for liga in activas:
+            de = [r for r in filas if r["liga"] == liga]
+            act = de[-1]["temporada"] if de else None
+            fechas = [r["fecha"] for r in de if r["temporada"] == act]
+            if fechas:
+                inicio[liga] = min(fechas)
+        out["jugadores"] = jt.construir(datos, inicio, LABEL, ee.SLUG, hoy.year)
+    except Exception as e:  # sin ESPN el apartado de jugadores no sale; lo de equipos sigue igual
+        print("tendencias de jugadores no disponibles:", e)
+    return out
 
 
 if __name__ == "__main__":
