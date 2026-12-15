@@ -1,0 +1,147 @@
+{
+ "fecha": "2026-12-15",
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Ole Miss @ Norfolk State",
+    "liga": "NCAAW",
+    "fecha": "2026-12-15",
+    "hora": "18:00",
+    "seleccion": "Gana Ole Miss",
+    "prob": 0.9183,
+    "momio_justo": 1.09,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Ole Miss -15.5 (hándicap)",
+      0.69
+     ],
+     [
+      "Total",
+      "Menos de 129.5",
+      0.6187
+     ],
+     [
+      "Por equipo",
+      "Norfolk State: menos de 56.5",
+      0.641
+     ]
+    ],
+    "nota": "Ole Miss va por su 6.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "Gana Ole Miss",
+    "partido_id": "ncaaw-20261215-miss-norf",
+    "local": "Norfolk State",
+    "visitante": "Ole Miss"
+   },
+   {
+    "partido": "Northern Colorado @ Omaha",
+    "liga": "NCAAW",
+    "fecha": "2026-12-15",
+    "hora": "17:30",
+    "seleccion": "Gana Northern Colorado",
+    "prob": 0.8484,
+    "momio_justo": 1.18,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Northern Colorado -10.5 (hándicap)",
+      0.6889
+     ],
+     [
+      "Total",
+      "Menos de 130.5",
+      0.6152
+     ],
+     [
+      "Por equipo",
+      "Omaha: menos de 59.5",
+      0.6377
+     ]
+    ],
+    "nota": "Northern Colorado, amplio favorito como visitante",
+    "dep": "usa",
+    "mercado": "Gana Northern Colorado",
+    "partido_id": "ncaaw-20261215-unco-oma",
+    "local": "Omaha",
+    "visitante": "Northern Colorado"
+   },
+   {
+    "partido": "Carolina Hurricanes @ Columbus Blue Jackets",
+    "liga": "NHL",
+    "fecha": "2026-12-15",
+    "hora": "18:00",
+    "seleccion": "Carolina Hurricanes +1.5 (hándicap)",
+    "prob": 0.8321,
+    "momio_justo": 1.2,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Carolina Hurricanes",
+      0.6871
+     ],
+     [
+      "Hándicap",
+      "Columbus Blue Jackets +1.5 (hándicap)",
+      0.6061
+     ],
+     [
+      "Total",
+      "Más de 5.5",
+      0.6089
+     ]
+    ],
+    "nota": "Carolina Hurricanes va por su 5.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "Carolina Hurricanes +1.5 (hándicap)",
+    "partido_id": "nhl-20261215-car-cbj",
+    "local": "Columbus Blue Jackets",
+    "visitante": "Carolina Hurricanes"
+   },
+   {
+    "partido": "Toronto Maple Leafs @ Minnesota Wild",
+    "liga": "NHL",
+    "fecha": "2026-12-15",
+    "hora": "19:00",
+    "seleccion": "Minnesota Wild +1.5 (hándicap)",
+    "prob": 0.8178,
+    "momio_justo": 1.22,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Minnesota Wild",
+      0.6306
+     ],
+     [
+      "Hándicap",
+      "Toronto Maple Leafs +1.5 (hándicap)",
+      0.6321
+     ],
+     [
+      "Total",
+      "Menos de 6.5",
+      0.5875
+     ]
+    ],
+    "nota": "Minnesota Wild parte con ventaja (63%)",
+    "dep": "usa",
+    "mercado": "Minnesota Wild +1.5 (hándicap)",
+    "partido_id": "nhl-20261215-tor-min",
+    "local": "Minnesota Wild",
+    "visitante": "Toronto Maple Leafs"
+   }
+  ],
+  "prob": 0.5302,
+  "momio_justo": 1.89
+ }
+}
