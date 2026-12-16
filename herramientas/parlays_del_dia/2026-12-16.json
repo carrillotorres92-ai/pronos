@@ -1,0 +1,1002 @@
+{
+ "fecha": "2026-12-16",
+ "futbol_copas": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Arosa – Atlético de Madrid",
+     "liga": "Copa del Rey",
+     "fecha": "2026-12-16",
+     "hora": "14:00",
+     "seleccion": "Gana Atlético de Madrid",
+     "prob": 0.8942,
+     "momio_justo": 1.12,
+     "cuota": 1.0909090909090908,
+     "grupo": "Resultado",
+     "aguante": 0.6324,
+     "cajas": [
+      [
+       "Resultado",
+       "Arosa o Atlético de Madrid",
+       0.9298
+      ],
+      [
+       "Goles",
+       "Atlético de Madrid: más de 1.5 goles",
+       0.8456
+      ],
+      [
+       "Córners",
+       "Más de 7.5 córners",
+       0.6115
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8049
+      ]
+     ],
+     "nota": "El modelo espera 0.6 goles de Arosa y 3.2 de Atlético de Madrid."
+    },
+    {
+     "partido": "Castellon – Albacete",
+     "liga": "Copa del Rey",
+     "fecha": "2026-12-16",
+     "hora": "12:00",
+     "seleccion": "Castellon o empate",
+     "prob": 0.831,
+     "momio_justo": 1.2,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "aguante": 0.5956,
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Castellon",
+       0.6119
+      ],
+      [
+       "Goles",
+       "Albacete: menos de 2.5 goles",
+       0.9237
+      ],
+      [
+       "Córners",
+       "Más de 7.5 córners",
+       0.6453
+      ],
+      [
+       "Tarjetas",
+       "Más de 3.5 amarillas",
+       0.5645
+      ]
+     ],
+     "nota": "El modelo espera 1.9 goles de Castellon y 1.0 de Albacete."
+    },
+    {
+     "partido": "Reus FC Reddis – Real Sociedad",
+     "liga": "Copa del Rey",
+     "fecha": "2026-12-16",
+     "hora": "12:00",
+     "seleccion": "Real Sociedad: más de 0.5 goles",
+     "prob": 0.9277,
+     "momio_justo": 1.08,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "aguante": 0.8691,
+     "cajas": [
+      [
+       "Resultado",
+       "Real Sociedad o empate",
+       0.9179
+      ],
+      [
+       "Goles",
+       "Real Sociedad: más de 1.5 goles",
+       0.7385
+      ],
+      [
+       "Córners",
+       "Más de 7.5 córners",
+       0.6204
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7868
+      ]
+     ],
+     "nota": "El modelo espera 0.7 goles de Reus FC Reddis y 2.6 de Real Sociedad."
+    },
+    {
+     "partido": "Mirandes – Deportivo La Coruña",
+     "liga": "Copa del Rey",
+     "fecha": "2026-12-16",
+     "hora": "14:00",
+     "seleccion": "Mirandes +2.5",
+     "prob": 0.9092,
+     "momio_justo": 1.1,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "aguante": 0.9653,
+     "cajas": [
+      [
+       "Resultado",
+       "Deportivo La Coruña o empate",
+       0.7522
+      ],
+      [
+       "Goles",
+       "Deportivo La Coruña: menos de 2.5 goles",
+       0.7781
+      ],
+      [
+       "Córners",
+       "Más de 7.5 córners",
+       0.6285
+      ],
+      [
+       "Tarjetas",
+       "Más de 3.5 amarillas",
+       0.5629
+      ]
+     ],
+     "nota": "El modelo espera 1.4 goles de Mirandes y 1.5 de Deportivo La Coruña."
+    },
+    {
+     "partido": "Girona – Alavés",
+     "liga": "Copa del Rey",
+     "fecha": "2026-12-16",
+     "hora": "12:00",
+     "seleccion": "Girona +1.5",
+     "prob": 0.819,
+     "momio_justo": 1.22,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "aguante": 0.9336,
+     "cajas": [
+      [
+       "Resultado",
+       "Girona o empate",
+       0.6082
+      ],
+      [
+       "Goles",
+       "Alavés: menos de 2.5 goles",
+       0.8251
+      ],
+      [
+       "Córners",
+       "Más de 7.5 córners",
+       0.6193
+      ],
+      [
+       "Tarjetas",
+       "Más de 3.5 amarillas",
+       0.5741
+      ]
+     ],
+     "nota": "El modelo espera 1.4 goles de Girona y 1.4 de Alavés."
+    }
+   ],
+   "prob": 0.5133,
+   "momio_justo": 1.95,
+   "fragiles": 0
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "Arosa – Atlético de Madrid",
+     "liga": "Copa del Rey",
+     "fecha": "2026-12-16",
+     "hora": "14:00",
+     "seleccion": "Atlético de Madrid -1.5",
+     "prob": 0.7229,
+     "momio_justo": 1.38,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "aguante": 0.3867,
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Atlético de Madrid",
+       0.8942
+      ],
+      [
+       "Goles",
+       "Atlético de Madrid: más de 1.5 goles",
+       0.8456
+      ],
+      [
+       "Córners",
+       "Más de 7.5 córners",
+       0.6115
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8049
+      ]
+     ],
+     "nota": "El modelo espera 0.6 goles de Arosa y 3.2 de Atlético de Madrid."
+    },
+    {
+     "partido": "Reus FC Reddis – Real Sociedad",
+     "liga": "Copa del Rey",
+     "fecha": "2026-12-16",
+     "hora": "12:00",
+     "seleccion": "Gana Real Sociedad",
+     "prob": 0.7783,
+     "momio_justo": 1.28,
+     "cuota": 1.25,
+     "grupo": "Resultado",
+     "aguante": 0.4884,
+     "cajas": [
+      [
+       "Resultado",
+       "Real Sociedad o empate",
+       0.9179
+      ],
+      [
+       "Goles",
+       "Real Sociedad: más de 0.5 goles",
+       0.9277
+      ],
+      [
+       "Córners",
+       "Más de 7.5 córners",
+       0.6204
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7868
+      ]
+     ],
+     "nota": "El modelo espera 0.7 goles de Reus FC Reddis y 2.6 de Real Sociedad."
+    },
+    {
+     "partido": "Castellon – Albacete",
+     "liga": "Copa del Rey",
+     "fecha": "2026-12-16",
+     "hora": "12:00",
+     "seleccion": "Albacete: menos de 1.5 goles",
+     "prob": 0.7452,
+     "momio_justo": 1.34,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "aguante": 0.5427,
+     "cajas": [
+      [
+       "Resultado",
+       "Castellon o empate",
+       0.831
+      ],
+      [
+       "Goles",
+       "Albacete: menos de 2.5 goles",
+       0.9237
+      ],
+      [
+       "Córners",
+       "Más de 7.5 córners",
+       0.6453
+      ],
+      [
+       "Tarjetas",
+       "Más de 3.5 amarillas",
+       0.5645
+      ]
+     ],
+     "nota": "El modelo espera 1.9 goles de Castellon y 1.0 de Albacete."
+    },
+    {
+     "partido": "Girona – Alavés",
+     "liga": "Copa del Rey",
+     "fecha": "2026-12-16",
+     "hora": "12:00",
+     "seleccion": "Girona: más de 0.5 goles",
+     "prob": 0.7438,
+     "momio_justo": 1.34,
+     "cuota": null,
+     "grupo": "Goles por equipo",
+     "aguante": 0.9754,
+     "cajas": [
+      [
+       "Resultado",
+       "Girona o empate",
+       0.6082
+      ],
+      [
+       "Goles",
+       "Alavés: menos de 2.5 goles",
+       0.8251
+      ],
+      [
+       "Córners",
+       "Más de 7.5 córners",
+       0.6193
+      ],
+      [
+       "Tarjetas",
+       "Más de 3.5 amarillas",
+       0.5741
+      ]
+     ],
+     "nota": "El modelo espera 1.4 goles de Girona y 1.4 de Alavés."
+    },
+    {
+     "partido": "Mirandes – Deportivo La Coruña",
+     "liga": "Copa del Rey",
+     "fecha": "2026-12-16",
+     "hora": "14:00",
+     "seleccion": "Mirandes +1.5",
+     "prob": 0.7614,
+     "momio_justo": 1.31,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "aguante": 0.8852,
+     "cajas": [
+      [
+       "Resultado",
+       "Deportivo La Coruña o empate",
+       0.7522
+      ],
+      [
+       "Goles",
+       "Deportivo La Coruña: menos de 2.5 goles",
+       0.7781
+      ],
+      [
+       "Córners",
+       "Más de 7.5 córners",
+       0.6285
+      ],
+      [
+       "Tarjetas",
+       "Más de 3.5 amarillas",
+       0.5629
+      ]
+     ],
+     "nota": "El modelo espera 1.4 goles de Mirandes y 1.5 de Deportivo La Coruña."
+    }
+   ],
+   "prob": 0.2374,
+   "momio_justo": 4.21,
+   "fragiles": 1
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Castellon – Albacete",
+     "liga": "Copa del Rey",
+     "fecha": "2026-12-16",
+     "hora": "12:00",
+     "seleccion": "Gana Castellon",
+     "prob": 0.6119,
+     "momio_justo": 1.63,
+     "cuota": 1.5882352941176472,
+     "grupo": "Resultado",
+     "aguante": 0.3142,
+     "cajas": [
+      [
+       "Resultado",
+       "Castellon o empate",
+       0.831
+      ],
+      [
+       "Goles",
+       "Albacete: menos de 2.5 goles",
+       0.9237
+      ],
+      [
+       "Córners",
+       "Más de 7.5 córners",
+       0.6453
+      ],
+      [
+       "Tarjetas",
+       "Más de 3.5 amarillas",
+       0.5645
+      ]
+     ],
+     "nota": "El modelo espera 1.9 goles de Castellon y 1.0 de Albacete."
+    },
+    {
+     "partido": "Arosa – Atlético de Madrid",
+     "liga": "Copa del Rey",
+     "fecha": "2026-12-16",
+     "hora": "14:00",
+     "seleccion": "Atlético de Madrid -2.5",
+     "prob": 0.5074,
+     "momio_justo": 1.97,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "aguante": 0.1974,
+     "cajas": [
+      [
+       "Resultado",
+       "Gana Atlético de Madrid",
+       0.8942
+      ],
+      [
+       "Goles",
+       "Atlético de Madrid: más de 1.5 goles",
+       0.8456
+      ],
+      [
+       "Córners",
+       "Más de 7.5 córners",
+       0.6115
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.8049
+      ]
+     ],
+     "nota": "El modelo espera 0.6 goles de Arosa y 3.2 de Atlético de Madrid."
+    },
+    {
+     "partido": "Reus FC Reddis – Real Sociedad",
+     "liga": "Copa del Rey",
+     "fecha": "2026-12-16",
+     "hora": "12:00",
+     "seleccion": "Real Sociedad gana el 1er tiempo",
+     "prob": 0.5907,
+     "momio_justo": 1.69,
+     "cuota": null,
+     "grupo": "1er tiempo",
+     "cajas": [
+      [
+       "Resultado",
+       "Real Sociedad o empate",
+       0.9179
+      ],
+      [
+       "Goles",
+       "Real Sociedad: más de 0.5 goles",
+       0.9277
+      ],
+      [
+       "Córners",
+       "Más de 7.5 córners",
+       0.6204
+      ],
+      [
+       "Tarjetas",
+       "Menos de 5.5 amarillas",
+       0.7868
+      ]
+     ],
+     "nota": "El modelo espera 0.7 goles de Reus FC Reddis y 2.6 de Real Sociedad."
+    },
+    {
+     "partido": "Girona – Alavés",
+     "liga": "Copa del Rey",
+     "fecha": "2026-12-16",
+     "hora": "12:00",
+     "seleccion": "Girona o empate",
+     "prob": 0.6082,
+     "momio_justo": 1.64,
+     "cuota": null,
+     "grupo": "Doble oportunidad",
+     "aguante": 0.8021,
+     "cajas": [
+      [
+       "Resultado",
+       "Girona o Alavés",
+       0.7332
+      ],
+      [
+       "Goles",
+       "Alavés: menos de 2.5 goles",
+       0.8251
+      ],
+      [
+       "Córners",
+       "Más de 7.5 córners",
+       0.6193
+      ],
+      [
+       "Tarjetas",
+       "Más de 3.5 amarillas",
+       0.5741
+      ]
+     ],
+     "nota": "El modelo espera 1.4 goles de Girona y 1.4 de Alavés."
+    },
+    {
+     "partido": "Napoli – Fiorentina",
+     "liga": "Copa Italia",
+     "fecha": "2026-12-16",
+     "hora": "14:00",
+     "seleccion": "Más de 2.5 goles",
+     "prob": 0.6096,
+     "momio_justo": 1.64,
+     "cuota": null,
+     "grupo": "Goles",
+     "aguante": 0.6633,
+     "cajas": [
+      [
+       "Resultado",
+       "Napoli o Fiorentina",
+       0.7779
+      ],
+      [
+       "Goles",
+       "Napoli: más de 0.5 goles",
+       0.864
+      ],
+      [
+       "Córners",
+       "Menos de 10.5 córners",
+       0.669
+      ],
+      [
+       "Tarjetas",
+       "Más de 2.5 amarillas",
+       0.6068
+      ]
+     ],
+     "nota": "Napoli con bajas y rotación ante la Fiorentina"
+    }
+   ],
+   "prob": 0.068,
+   "momio_justo": 14.71,
+   "fragiles": 2
+  }
+ ],
+ "creado": {
+  "futbol_copas": "2026-12-16T09:16-06:00",
+  "usa": "2026-12-16T09:18-06:00"
+ },
+ "usa": [
+  {
+   "nombre": "Riesgo bajo",
+   "riesgo": "bajo",
+   "selecciones": [
+    {
+     "partido": "Elon @ Presbyterian",
+     "liga": "NCAAW",
+     "fecha": "2026-12-16",
+     "hora": "17:00",
+     "seleccion": "Gana Elon",
+     "prob": 0.9084,
+     "momio_justo": 1.1,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Elon -14.5",
+       0.694
+      ],
+      [
+       "Total",
+       "Menos de 133.5",
+       0.6202
+      ],
+      [
+       "Por equipo",
+       "Presbyterian: menos de 59.5",
+       0.6617
+      ]
+     ],
+     "nota": "Presbyterian busca cortar 8 derrotas seguidas"
+    },
+    {
+     "partido": "UMass Lowell @ Massachusetts",
+     "liga": "NCAAW",
+     "fecha": "2026-12-16",
+     "hora": "17:00",
+     "seleccion": "Gana Massachusetts",
+     "prob": 0.9186,
+     "momio_justo": 1.09,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Massachusetts -15.5",
+       0.6897
+      ],
+      [
+       "Total",
+       "Menos de 131.5",
+       0.6305
+      ],
+      [
+       "Por equipo",
+       "UMass Lowell: menos de 57.5",
+       0.6496
+      ]
+     ],
+     "nota": "Massachusetts, amplio favorito en casa"
+    },
+    {
+     "partido": "New York Islanders @ Colorado Avalanche",
+     "liga": "NHL",
+     "fecha": "2026-12-16",
+     "hora": "20:00",
+     "seleccion": "Colorado Avalanche +1.5",
+     "prob": 0.8679,
+     "momio_justo": 1.15,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Colorado Avalanche",
+       0.6933
+      ],
+      [
+       "Hándicap",
+       "New York Islanders +1.5",
+       0.5541
+      ],
+      [
+       "Total",
+       "Menos de 6.5",
+       0.5879
+      ]
+     ],
+     "nota": "New York Islanders llega con poco descanso"
+    },
+    {
+     "partido": "San Jose Sharks @ Vegas Golden Knights",
+     "liga": "NHL",
+     "fecha": "2026-12-16",
+     "hora": "21:00",
+     "seleccion": "Vegas Golden Knights +1.5",
+     "prob": 0.8301,
+     "momio_justo": 1.2,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Vegas Golden Knights",
+       0.6702
+      ],
+      [
+       "Hándicap",
+       "San Jose Sharks +1.5",
+       0.5956
+      ],
+      [
+       "Total",
+       "Más de 5.5",
+       0.6633
+      ]
+     ],
+     "nota": "Vegas Golden Knights parte con ventaja (67%)"
+    }
+   ],
+   "prob": 0.6012,
+   "momio_justo": 1.66
+  },
+  {
+   "nombre": "Riesgo medio",
+   "riesgo": "medio",
+   "selecciones": [
+    {
+     "partido": "Syracuse @ Le Moyne",
+     "liga": "NCAAW",
+     "fecha": "2026-12-16",
+     "hora": "17:00",
+     "seleccion": "Syracuse -19.5",
+     "prob": 0.7174,
+     "momio_justo": 1.39,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Syracuse -23.5",
+       0.5955
+      ],
+      [
+       "Total",
+       "Más de 128.5",
+       0.6085
+      ],
+      [
+       "Por equipo",
+       "Syracuse: más de 74.5",
+       0.6501
+      ]
+     ],
+     "nota": "Syracuse va por su 6.ª victoria seguida"
+    },
+    {
+     "partido": "Little Rock @ Texas",
+     "liga": "NCAAW",
+     "fecha": "2026-12-16",
+     "hora": "11:00",
+     "seleccion": "Texas -38.5",
+     "prob": 0.6799,
+     "momio_justo": 1.47,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Texas -42.5",
+       0.5525
+      ],
+      [
+       "Total",
+       "Menos de 134.5",
+       0.6198
+      ],
+      [
+       "Por equipo",
+       "Little Rock: menos de 47.5",
+       0.6359
+      ]
+     ],
+     "nota": "Texas va por su 13.ª victoria seguida"
+    },
+    {
+     "partido": "UAlbany @ South Carolina",
+     "liga": "NCAAW",
+     "fecha": "2026-12-16",
+     "hora": "18:00",
+     "seleccion": "South Carolina: más de 81.5",
+     "prob": 0.6445,
+     "momio_justo": 1.55,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Hándicap",
+       "South Carolina -32.5",
+       0.6897
+      ],
+      [
+       "Total",
+       "Más de 129.5",
+       0.6236
+      ],
+      [
+       "Por equipo",
+       "UAlbany: menos de 53.5",
+       0.6556
+      ]
+     ],
+     "nota": "South Carolina va por su 13.ª victoria seguida"
+    },
+    {
+     "partido": "Elon @ Presbyterian",
+     "liga": "NCAAW",
+     "fecha": "2026-12-16",
+     "hora": "17:00",
+     "seleccion": "Presbyterian: menos de 59.5",
+     "prob": 0.6617,
+     "momio_justo": 1.51,
+     "cuota": null,
+     "grupo": "Puntos por equipo",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Elon",
+       0.9084
+      ],
+      [
+       "Hándicap",
+       "Elon -14.5",
+       0.694
+      ],
+      [
+       "Total",
+       "Menos de 133.5",
+       0.6202
+      ],
+      [
+       "Por equipo",
+       "Elon: más de 69.5",
+       0.6435
+      ]
+     ],
+     "nota": "Presbyterian busca cortar 8 derrotas seguidas"
+    },
+    {
+     "partido": "Alcorn State @ Alabama",
+     "liga": "NCAAW",
+     "fecha": "2026-12-16",
+     "hora": "18:00",
+     "seleccion": "Menos de 133.5",
+     "prob": 0.6208,
+     "momio_justo": 1.61,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Alabama -27.5",
+       0.6998
+      ],
+      [
+       "Total",
+       "Más de 123.5",
+       0.6182
+      ],
+      [
+       "Por equipo",
+       "Alcorn State: menos de 52.5",
+       0.6484
+      ]
+     ],
+     "nota": "Alabama va por su 6.ª victoria seguida"
+    }
+   ],
+   "prob": 0.1291,
+   "momio_justo": 7.74
+  },
+  {
+   "nombre": "Riesgo alto",
+   "riesgo": "alto",
+   "selecciones": [
+    {
+     "partido": "Syracuse @ Le Moyne",
+     "liga": "NCAAW",
+     "fecha": "2026-12-16",
+     "hora": "17:00",
+     "seleccion": "Syracuse -23.5",
+     "prob": 0.5955,
+     "momio_justo": 1.68,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Hándicap",
+       "Syracuse -19.5",
+       0.7174
+      ],
+      [
+       "Total",
+       "Más de 128.5",
+       0.6085
+      ],
+      [
+       "Por equipo",
+       "Syracuse: más de 74.5",
+       0.6501
+      ]
+     ],
+     "nota": "Syracuse va por su 6.ª victoria seguida"
+    },
+    {
+     "partido": "Elon @ Presbyterian",
+     "liga": "NCAAW",
+     "fecha": "2026-12-16",
+     "hora": "17:00",
+     "seleccion": "Elon -18.5",
+     "prob": 0.5685,
+     "momio_justo": 1.76,
+     "cuota": null,
+     "grupo": "Hándicap",
+     "cajas": [
+      [
+       "Ganador",
+       "Gana Elon",
+       0.9084
+      ],
+      [
+       "Hándicap",
+       "Elon -14.5",
+       0.694
+      ],
+      [
+       "Total",
+       "Menos de 133.5",
+       0.6202
+      ],
+      [
+       "Por equipo",
+       "Presbyterian: menos de 59.5",
+       0.6617
+      ]
+     ],
+     "nota": "Presbyterian busca cortar 8 derrotas seguidas"
+    },
+    {
+     "partido": "Little Rock @ Texas",
+     "liga": "NCAAW",
+     "fecha": "2026-12-16",
+     "hora": "11:00",
+     "seleccion": "Menos de 134.5",
+     "prob": 0.6198,
+     "momio_justo": 1.61,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "Texas -38.5",
+       0.6799
+      ],
+      [
+       "Total",
+       "Más de 124.5",
+       0.6192
+      ],
+      [
+       "Por equipo",
+       "Little Rock: menos de 47.5",
+       0.6359
+      ]
+     ],
+     "nota": "Texas va por su 13.ª victoria seguida"
+    },
+    {
+     "partido": "UAlbany @ South Carolina",
+     "liga": "NCAAW",
+     "fecha": "2026-12-16",
+     "hora": "18:00",
+     "seleccion": "Más de 134.5",
+     "prob": 0.5043,
+     "momio_justo": 1.98,
+     "cuota": null,
+     "grupo": "Total de puntos",
+     "cajas": [
+      [
+       "Hándicap",
+       "South Carolina -32.5",
+       0.6897
+      ],
+      [
+       "Total",
+       "Más de 129.5",
+       0.6236
+      ],
+      [
+       "Por equipo",
+       "South Carolina: más de 81.5",
+       0.6445
+      ]
+     ],
+     "nota": "South Carolina va por su 13.ª victoria seguida"
+    },
+    {
+     "partido": "Alabama @ South Florida",
+     "liga": "NCAAM",
+     "fecha": "2026-12-16",
+     "hora": "18:00",
+     "seleccion": "Gana Alabama",
+     "prob": 0.5022,
+     "momio_justo": 1.99,
+     "cuota": null,
+     "grupo": "Ganador",
+     "cajas": [
+      [
+       "Hándicap",
+       "Alabama +4.5",
+       0.6338
+      ],
+      [
+       "Total",
+       "Más de 170.5",
+       0.6202
+      ],
+      [
+       "Por equipo",
+       "Alabama: más de 83.5",
+       0.6618
+      ]
+     ],
+     "nota": "Duelo parejo: ninguno pasa de 50%"
+    }
+   ],
+   "prob": 0.0531,
+   "momio_justo": 18.82
+  }
+ ]
+}

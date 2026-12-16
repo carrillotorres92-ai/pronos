@@ -1,0 +1,147 @@
+{
+ "fecha": "2026-12-16",
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Elon @ Presbyterian",
+    "liga": "NCAAW",
+    "fecha": "2026-12-16",
+    "hora": "17:00",
+    "seleccion": "Gana Elon",
+    "prob": 0.9084,
+    "momio_justo": 1.1,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Elon -14.5 (hándicap)",
+      0.694
+     ],
+     [
+      "Total",
+      "Menos de 133.5",
+      0.6202
+     ],
+     [
+      "Por equipo",
+      "Presbyterian: menos de 59.5",
+      0.6617
+     ]
+    ],
+    "nota": "Presbyterian busca cortar 8 derrotas seguidas",
+    "dep": "usa",
+    "mercado": "Gana Elon",
+    "partido_id": "ncaaw-20261216-elon-pres",
+    "local": "Presbyterian",
+    "visitante": "Elon"
+   },
+   {
+    "partido": "UMass Lowell @ Massachusetts",
+    "liga": "NCAAW",
+    "fecha": "2026-12-16",
+    "hora": "17:00",
+    "seleccion": "Gana Massachusetts",
+    "prob": 0.9186,
+    "momio_justo": 1.09,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Massachusetts -15.5 (hándicap)",
+      0.6897
+     ],
+     [
+      "Total",
+      "Menos de 131.5",
+      0.6305
+     ],
+     [
+      "Por equipo",
+      "UMass Lowell: menos de 57.5",
+      0.6496
+     ]
+    ],
+    "nota": "Massachusetts, amplio favorito en casa",
+    "dep": "usa",
+    "mercado": "Gana Massachusetts",
+    "partido_id": "ncaaw-20261216-uml-mass",
+    "local": "Massachusetts",
+    "visitante": "UMass Lowell"
+   },
+   {
+    "partido": "New York Islanders @ Colorado Avalanche",
+    "liga": "NHL",
+    "fecha": "2026-12-16",
+    "hora": "20:00",
+    "seleccion": "Colorado Avalanche +1.5 (hándicap)",
+    "prob": 0.8679,
+    "momio_justo": 1.15,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Colorado Avalanche",
+      0.6933
+     ],
+     [
+      "Hándicap",
+      "New York Islanders +1.5 (hándicap)",
+      0.5541
+     ],
+     [
+      "Total",
+      "Menos de 6.5",
+      0.5879
+     ]
+    ],
+    "nota": "New York Islanders llega con poco descanso",
+    "dep": "usa",
+    "mercado": "Colorado Avalanche +1.5 (hándicap)",
+    "partido_id": "nhl-20261216-nyi-col",
+    "local": "Colorado Avalanche",
+    "visitante": "New York Islanders"
+   },
+   {
+    "partido": "San Jose Sharks @ Vegas Golden Knights",
+    "liga": "NHL",
+    "fecha": "2026-12-16",
+    "hora": "21:00",
+    "seleccion": "Vegas Golden Knights +1.5 (hándicap)",
+    "prob": 0.8301,
+    "momio_justo": 1.2,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Vegas Golden Knights",
+      0.6702
+     ],
+     [
+      "Hándicap",
+      "San Jose Sharks +1.5 (hándicap)",
+      0.5956
+     ],
+     [
+      "Total",
+      "Más de 5.5",
+      0.6633
+     ]
+    ],
+    "nota": "Vegas Golden Knights parte con ventaja (67%)",
+    "dep": "usa",
+    "mercado": "Vegas Golden Knights +1.5 (hándicap)",
+    "partido_id": "nhl-20261216-sjs-vgk",
+    "local": "Vegas Golden Knights",
+    "visitante": "San Jose Sharks"
+   }
+  ],
+  "prob": 0.6012,
+  "momio_justo": 1.66
+ }
+}
