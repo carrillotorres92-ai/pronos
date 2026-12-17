@@ -1,0 +1,147 @@
+{
+ "fecha": "2026-12-17",
+ "usa": {
+  "nombre": "Riesgo bajo",
+  "riesgo": "bajo",
+  "selecciones": [
+   {
+    "partido": "Jackson State @ Auburn",
+    "liga": "NCAAW",
+    "fecha": "2026-12-17",
+    "hora": "16:00",
+    "seleccion": "Gana Auburn",
+    "prob": 0.9287,
+    "momio_justo": 1.08,
+    "cuota": null,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "Auburn -16.5 (hándicap)",
+      0.6881
+     ],
+     [
+      "Total",
+      "Menos de 122.5",
+      0.615
+     ],
+     [
+      "Por equipo",
+      "Jackson State: menos de 52.5",
+      0.6371
+     ]
+    ],
+    "nota": "Auburn, amplio favorito en casa",
+    "dep": "usa",
+    "mercado": "Gana Auburn",
+    "partido_id": "ncaaw-20261217-jkst-aub",
+    "local": "Auburn",
+    "visitante": "Jackson State"
+   },
+   {
+    "partido": "San Francisco 49ers @ Los Angeles Chargers",
+    "liga": "NFL",
+    "fecha": "2026-12-17",
+    "hora": "19:15",
+    "seleccion": "Gana San Francisco 49ers",
+    "prob": 0.8314,
+    "momio_justo": 1.2,
+    "cuota": 1.16,
+    "grupo": "Ganador",
+    "cajas": [
+     [
+      "Hándicap",
+      "San Francisco 49ers -8.5 (hándicap)",
+      0.5988
+     ],
+     [
+      "Total",
+      "Más de 46.5",
+      0.6024
+     ],
+     [
+      "Por equipo",
+      "San Francisco 49ers: más de 27.5",
+      0.6407
+     ]
+    ],
+    "nota": "Los Angeles Chargers ya no se juega nada",
+    "dep": "usa",
+    "mercado": "Gana San Francisco 49ers",
+    "partido_id": "nfl-20261217-sf-lac",
+    "local": "Los Angeles Chargers",
+    "visitante": "San Francisco 49ers"
+   },
+   {
+    "partido": "Calgary Flames @ Tampa Bay Lightning",
+    "liga": "NHL",
+    "fecha": "2026-12-17",
+    "hora": "18:00",
+    "seleccion": "Tampa Bay Lightning +1.5 (hándicap)",
+    "prob": 0.8344,
+    "momio_justo": 1.2,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Tampa Bay Lightning",
+      0.6699
+     ],
+     [
+      "Hándicap",
+      "Calgary Flames +1.5 (hándicap)",
+      0.6042
+     ],
+     [
+      "Total",
+      "Menos de 6.5",
+      0.57
+     ]
+    ],
+    "nota": "Tampa Bay Lightning parte con ventaja (67%)",
+    "dep": "usa",
+    "mercado": "Tampa Bay Lightning +1.5 (hándicap)",
+    "partido_id": "nhl-20261217-cgy-tbl",
+    "local": "Tampa Bay Lightning",
+    "visitante": "Calgary Flames"
+   },
+   {
+    "partido": "Carolina Hurricanes @ Utah Mammoth",
+    "liga": "NHL",
+    "fecha": "2026-12-17",
+    "hora": null,
+    "seleccion": "Carolina Hurricanes +1.5 (hándicap)",
+    "prob": 0.8193,
+    "momio_justo": 1.22,
+    "cuota": null,
+    "grupo": "Hándicap",
+    "cajas": [
+     [
+      "Ganador",
+      "Gana Carolina Hurricanes",
+      0.6348
+     ],
+     [
+      "Hándicap",
+      "Utah Mammoth +1.5 (hándicap)",
+      0.6145
+     ],
+     [
+      "Total",
+      "Más de 5.5",
+      0.6506
+     ]
+    ],
+    "nota": "Carolina Hurricanes va por su 6.ª victoria seguida",
+    "dep": "usa",
+    "mercado": "Carolina Hurricanes +1.5 (hándicap)",
+    "partido_id": "nhl-20261217-car-uta",
+    "local": "Utah Mammoth",
+    "visitante": "Carolina Hurricanes"
+   }
+  ],
+  "prob": 0.5278,
+  "momio_justo": 1.89
+ }
+}
