@@ -1,0 +1,73 @@
+/* Marca 2026-12: P de pixeles + Pixi de piezas redondeadas, con la paleta original (cielo azul noche, oro del título, ladrillo).
+ * Se carga después de site.css / app.css: cambia letra, bordes y piezas sin tocar la estructura de cada página. */
+:root {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Silkscreen", ui-monospace, monospace;
+  --px-s: 0.95rem; --px-m: 1.15rem; --px-l: 1.5rem; --px-xl: 2rem; --px-2xl: 2.4rem; --px-3xl: 3rem;
+  --text-display: clamp(2.4rem, 3vw + 1.2rem, 4.4rem);
+  --text-section: clamp(1.8rem, 2vw + 1rem, 3rem);
+  --px: 2px; --rule-hair: 1px; --radius-card: 14px; --radius-pill: 999px;
+  --color-mx: #fd9320; --color-mx-bg: #3b1206; --color-mx-ink: #ffd9a8;
+}
+body { font-family: var(--font-body); }
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; }
+
+/* título: el oro de siempre, en degradado amarillo-naranja con sombra de ladrillo */
+.titulo {
+  background: linear-gradient(180deg, var(--color-title-1) 40%, var(--color-title-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none; filter: drop-shadow(3px 3px 0 var(--color-title-shadow));
+}
+
+/* botones */
+.btn { border: 1px solid transparent; border-radius: 8px; font-weight: 600; box-shadow: 3px 3px 0 var(--color-title-shadow); }
+.btn--quiet { border-color: var(--color-rule); box-shadow: none; background: color-mix(in oklab, var(--color-paper-2) 85%, transparent); }
+.btn--quiet:hover { border-color: var(--color-muted); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-title-shadow); }
+.btn--quiet:active { box-shadow: none; }
+
+/* cartuchos: ahora tarjetas oscuras redondeadas con su pantalla de color */
+.cart { background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); box-shadow: none; padding: var(--space-md); }
+.cart::before { display: none; }
+.cart__screen { border: 0; border-radius: 10px; }
+.cart__plate { background: transparent; color: var(--color-ink); border: 0; padding: var(--space-2xs) 0 0; font-family: var(--font-display); font-weight: 600; font-size: var(--px-m); }
+.cart :focus-visible { outline-color: var(--color-focus); }
+.cart--sel { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+a.cart:hover, .cart:hover { border-color: var(--color-muted); }
+
+/* pantallas: panel redondeado, sin línea de barrido */
+.pantalla { border: 1px solid var(--color-rule); border-radius: var(--radius-card); box-shadow: none; }
+.pantalla::after { display: none; }
+
+/* barras 1X2: segmentos redondeados separados */
+.hp { border: 0; gap: 3px; background: transparent; }
+.hp > span { background-image: none; border-radius: 4px; }
+.hp__lab b { font-weight: 700; }
+td.fig, .fig { font-weight: 700; }
+
+/* formularios y avisos */
+.campo input, .campo select, select.selector { border: 1px solid var(--color-rule); border-radius: 8px; background: var(--color-paper-2); }
+.aviso { border: 1px solid var(--color-accent); border-radius: 10px; }
+th, td { border-bottom-width: 1px; }
+
+/* logo: P de pixeles crema con el punto amarillo + PixelPicks + sello MX naranja */
+body .wordmark, body a.wordmark:link, body a.wordmark:visited {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.03em;
+  text-transform: none; text-shadow: none; color: var(--color-ink); gap: 0.45em;
+}
+.wordmark__iso, .pie .wordmark .wordmark__iso { width: auto; height: 1.3em; image-rendering: auto; }
+.wordmark__mx {
+  margin-left: 0.1em; padding: 0.12em 0.32em; font-size: 0.6em; letter-spacing: 0;
+  background: var(--color-mx-bg); color: var(--color-mx-ink); border: 1.5px solid var(--color-mx); border-radius: 5px;
+  box-shadow: none; transform: rotate(-4deg); line-height: 1.2;
+}
+
+/* Pixi: piezas redondeadas, se suaviza al escalar */
+.pixi { image-rendering: auto; }
+
+/* lema en letra pixel, solo frases cortas */
+.lema { font-family: var(--font-outlier); text-transform: uppercase; letter-spacing: 0.3em; font-size: 0.8rem; color: var(--color-muted); }
+
+/* portada en el celular: el título en dos líneas, más grande (Outfit es más ancha que Jersey 15) */
+@media (max-width: 40rem) { .hero h1 { white-space: normal; font-size: clamp(2rem, 9.5vw, 3rem); max-width: 14ch; } }

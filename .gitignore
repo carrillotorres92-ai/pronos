@@ -1,4 +1,4 @@
-# capturas de las revisiones de diseño
+﻿# capturas de las revisiones de diseño
 public/.hallmark/
 .hallmark/
 # variables locales (nunca subir llaves)
@@ -6,7 +6,6 @@ public/.hallmark/
 *.env
 supabase/.temp/
 supabase/.branches/
-dist/
 __pycache__/
 *.pyc
 
