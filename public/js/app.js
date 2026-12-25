@@ -181,6 +181,30 @@ async function ficha(x) {
     const d = el('div'); d.append(el('dt', null, k), el('dd', null, v)); figs.append(d);
   }
   f.append(lab, figs);
+  if (x.break_even_local != null && x.break_even_empate != null && x.break_even_visita != null) {
+    const mkt = el('section', 'mercado-1x2');
+    mkt.append(el('h3', null, 'Mercado 1X2'));
+    const mt = el('table', 'momios');
+    mt.innerHTML = '<thead><tr><th scope="col">Resultado</th><th scope="col" class="num">Cuota</th><th scope="col" class="num">Break-even</th><th scope="col" class="num">Sin margen</th><th scope="col" class="num">Final</th></tr></thead>';
+    const mtb = el('tbody');
+    const fila = (nombre, cuota, be, sm, fin) => {
+      const tr = el('tr');
+      tr.append(el('th', null, nombre),
+        el('td', 'num momio', cuota != null ? momio(cuota) : '—'),
+        el('td', 'num', be != null ? pct(be) : '—'),
+        el('td', 'num', sm != null ? pct(sm) : '—'),
+        el('td', 'num', fin != null ? pct(fin) : '—'));
+      return tr;
+    };
+    mtb.append(
+      fila(x.local, x.cuota_local, x.break_even_local, x.p_sin_margen_local, x.p_local_aj),
+      fila('Empate', x.cuota_empate, x.break_even_empate, x.p_sin_margen_empate, x.p_empate_aj),
+      fila(x.visitante, x.cuota_visita, x.break_even_visita, x.p_sin_margen_visita, x.p_visita_aj)
+    );
+    mt.append(mtb); mkt.append(mt);
+    mkt.append(el('p', 'nota', 'Cuota: momio decimal del mercado. Break-even: 1 ÷ cuota (probabilidad mínima para no perder). Sin margen: probabilidad del mercado tras quitar el margen (Shin). Final: probabilidad publicada (modelo y mercado).'));
+    f.append(mkt);
+  }
   if (x.nota) f.append(el('p', 'nota', x.nota));
   enlaceAnalisis(f, x, 'analisis', (r) => r.tipo === 'partido' && r.liga === x.liga && r.local === x.local && r.visitante === x.visitante, (r) => `partido|${r.local}|${r.visitante}`);
   const sc = el('div', 'ficha__scroll'); sc.append(el('div', 'esqueleto'));
@@ -435,16 +459,24 @@ async function vistaResultados() {
     }
   } catch (e) { errorEn(ayer, e, vistaResultados); }
   try {
-    const rd = (await datos('rendimiento')).filter((r) => r.partidos >= 15);
+    const [rd, ic] = await Promise.all([
+      datos('rendimiento'),
+      datos('rendimiento_ic').catch(() => null),
+    ]);
+    const rd2 = rd.filter((r) => r.partidos >= 15);
+    const icligas = ic?.ligas ?? {};
     const t = el('table');
-    t.innerHTML = '<thead><tr><th scope="col">Liga</th><th scope="col" class="num">Partidos</th><th scope="col" class="num">Publicado</th><th scope="col" class="num">Casas</th></tr></thead>';
+    t.innerHTML = '<thead><tr><th scope="col">Liga</th><th scope="col" class="num">Partidos</th><th scope="col" class="num">Publicado</th><th scope="col" class="num">IC 95 %</th><th scope="col" class="num">Casas</th></tr></thead>';
     const tb = el('tbody');
-    for (const r of rd) {
+    for (const r of rd2) {
       const tr = el('tr'); const th = el('th', null, r.liga); th.scope = 'row';
-      tr.append(th, el('td', 'num', r.partidos), el('td', 'num fig', r.rps_final?.toFixed(3)), el('td', 'num', r.rps_mercado != null ? r.rps_mercado.toFixed(3) : 'sin cuotas'));
+      const icLiga = icligas[r.liga]?.rps;
+      const icTxt = icLiga?.ic95_lo != null && icLiga?.ic95_hi != null ? `[${icLiga.ic95_lo.toFixed(3)}, ${icLiga.ic95_hi.toFixed(3)}]` : '—';
+      tr.append(th, el('td', 'num', r.partidos), el('td', 'num fig', r.rps_final?.toFixed(3)), el('td', 'num', icTxt), el('td', 'num', r.rps_mercado != null ? r.rps_mercado.toFixed(3) : 'sin cuotas'));
       tb.append(tr);
     }
     t.append(tb); rend.replaceChildren(t);
+    rend.append(el('p', 'nota', 'IC 95 %: intervalo de confianza bootstrap por semana para el RPS publicado. «—»: menos de 3 semanas de datos.'));
   } catch (e) { errorEn(rend, e, vistaResultados); }
 }
 
